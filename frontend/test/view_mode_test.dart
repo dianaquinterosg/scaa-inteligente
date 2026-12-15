@@ -38,6 +38,40 @@ Future<void> press(WidgetTester tester, String text) async {
 
 void main() {
   testWidgets(
+    'Recomendaciones usa una tarjeta del mismo tamaño en administración',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(900, 1180));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(
+        ScaaApp(
+          adminAccess: FakeAdminAccess(),
+          profileStore: FakeStore(ProfileData(alias: 'Perfil de ensayo')),
+          catalogStore: FakeCatalog(),
+          routineStore: FakeRoutines(),
+        ),
+      );
+      expect(find.text('Recomendaciones'), findsNothing);
+      await enterAdministration(tester);
+
+      Finder card(String label) =>
+          find.ancestor(of: find.text(label), matching: find.byType(InkWell));
+      final recommendations = card('Recomendaciones');
+      expect(
+        tester.getSize(recommendations),
+        tester.getSize(card('Pictogramas')),
+      );
+      expect(tester.getSize(recommendations), tester.getSize(card('Rutinas')));
+      await tester.ensureVisible(recommendations);
+      await tester.tap(recommendations);
+      await tester.pumpAndSettle();
+      expect(find.text('SCAA · Recomendaciones'), findsOneWidget);
+      await tester.tap(find.byTooltip('Volver a visualización'));
+      await tester.pumpAndSettle();
+      expect(find.text('Recomendaciones'), findsNothing);
+    },
+  );
+
+  testWidgets(
     'La credencial errónea no carga perfil y perder sesión cierra la edición',
     (tester) async {
       final access = FakeAdminAccess();

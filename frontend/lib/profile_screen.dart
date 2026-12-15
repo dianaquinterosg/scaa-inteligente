@@ -179,6 +179,12 @@ class _ProfileGateState extends State<ProfileGate> with WidgetsBindingObserver {
     final changeMode = administration
         ? _exitAdministration
         : _enterAdministration;
+    final modeBanner = Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 340),
+        child: ScaaModeBanner(administration: administration),
+      ),
+    );
 
     return Scaffold(
       appBar: AppBar(
@@ -281,6 +287,10 @@ class _ProfileGateState extends State<ProfileGate> with WidgetsBindingObserver {
                 ),
                 const SizedBox(height: ScaaLayout.gap),
               ],
+              if (administration) ...[
+                modeBanner,
+                const SizedBox(height: ScaaLayout.section),
+              ],
               LayoutBuilder(
                 builder: (context, constraints) {
                   final sideBySide =
@@ -290,6 +300,7 @@ class _ProfileGateState extends State<ProfileGate> with WidgetsBindingObserver {
                       ? (constraints.maxWidth - gap) / 2
                       : constraints.maxWidth;
                   return Wrap(
+                    alignment: WrapAlignment.center,
                     spacing: gap,
                     runSpacing: gap,
                     children: [
@@ -336,35 +347,34 @@ class _ProfileGateState extends State<ProfileGate> with WidgetsBindingObserver {
                           ),
                         ),
                       ),
+                      if (administration && !_loading && !_failed)
+                        SizedBox(
+                          width: cardWidth,
+                          child: _WelcomeDestination(
+                            label: 'Recomendaciones',
+                            icon: Icons.lightbulb_outline,
+                            expanded: sideBySide,
+                            onTap: () => Navigator.push<void>(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => RecommendationsScreen(
+                                  catalog: widget.catalog,
+                                  load: RecommendationApi(widget.client).load,
+                                  onExitAdministration: _exitAdministration,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
                     ],
                   );
                 },
               ),
+              if (!administration) ...[
+                const SizedBox(height: ScaaLayout.section),
+                modeBanner,
+              ],
               const SizedBox(height: ScaaLayout.section),
-              Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 340),
-                  child: ScaaModeBanner(administration: administration),
-                ),
-              ),
-              const SizedBox(height: ScaaLayout.section),
-              if (administration && !_loading && !_failed)
-                Center(
-                  child: OutlinedButton.icon(
-                    onPressed: () => Navigator.push<void>(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => RecommendationsScreen(
-                          catalog: widget.catalog,
-                          load: RecommendationApi(widget.client).load,
-                          onExitAdministration: _exitAdministration,
-                        ),
-                      ),
-                    ),
-                    icon: const Icon(Icons.lightbulb_outline),
-                    label: const Text('Recomendaciones'),
-                  ),
-                ),
               if (_administration && profile != null)
                 LayoutBuilder(
                   builder: (context, constraints) {

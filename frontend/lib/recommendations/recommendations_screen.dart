@@ -135,6 +135,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                 icon: Icons.lightbulb_outline,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: ScaaLayout.gap,
                   children: [
                     const Text(
                       'Obtén sugerencias a partir del contexto confirmado del perfil.',
@@ -168,6 +169,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                           padding: const EdgeInsets.all(ScaaLayout.gap),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
+                            spacing: ScaaLayout.small,
                             children: [
                               SizedBox(
                                 height: 112,
@@ -185,6 +187,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                                 Text(attribution),
                               Wrap(
                                 spacing: ScaaLayout.small,
+                                runSpacing: ScaaLayout.small,
                                 children: [
                                   FilledButton.tonal(
                                     onPressed: enabled
