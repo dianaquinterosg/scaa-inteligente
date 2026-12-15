@@ -10,7 +10,7 @@
 | Integración API/BD | FastAPI, SQLite, transacciones, persistencia y FKs | `TestClient`/cliente ASGI, BD de test aislada | CU01–CU03 y migraciones probados |
 | Integración servicios externos controlada | Timeout/respuesta/error ARASAAC y adaptador IA | Fakes y transporte HTTP controlado | Error ARASAAC, timeout y salida inválida de Ollama probados |
 | Smoke test REAL | ARASAAC conectado e IA ejecutándose localmente | Script/endpoint manual con evidencias y datos sintéticos | ARASAAC real probado en CU02 y CU03. Inferencia Ollama real probada en CU03 con calidad semántica provisional |
-| Sistema E2E | Flutter→FastAPI→persistencia→consulta | Recorrido manual reproducible y capturas | HTTP CU01–CU03 probado. CU01 tiene aprobación visual y CU02 recorrido en simulador confirmado. Los escenarios manuales de CU03 fueron aprobados según la persona usuaria. La ruta API/SQLite de T16 se verificó durante la validación integral. El recorrido de interfaz sigue pendiente. |
+| Sistema E2E | Flutter→FastAPI→persistencia→consulta | Recorrido manual reproducible y capturas | HTTP CU01–CU03 probado. CU01 tiene aprobación visual y CU02 recorrido en simulador confirmado. Los escenarios manuales de CU03 fueron aprobados según la persona usuaria. La ruta API/SQLite de T16 se verificó durante la validación integral. [Recorrido de interfaz en simulador documentado](evidence/visual-validation/README.md#resultado-del-recorrido-en-ipad-simulado). |
 | Instalación release/demo | Arranque del backend y recorrido en simulador de iPad | [Procedimiento v0.3.0](development-setup.md#demo-v030-en-el-simulador-de-ipad) | API y SQLite demo comprobados. Validación final en Device Hub aprobada |
 
 ## 2. Casos mínimos concretos
@@ -32,7 +32,7 @@
 | T13 | CU03 / CA03.15 | Falla simulada de persistencia deja BD consistente y limpia temporales | Aprobado automáticamente | [CU03](evidence/iteration-3/results.md) |
 | T14 | CU03 / CA03.11 (P1) | IA caída → posibilidad de creación manual; si no se implementa, documentar brecha | Aprobado automáticamente | [CU03](evidence/iteration-3/results.md) |
 | T15 | CU02/CU03 / P1 | Editar/borrar con integridad: imagen usada no se elimina; borrar rutina conserva imagen | Aprobado con una rutina real y comprobación de conservación de imágenes | [CU03](evidence/iteration-3/results.md) |
-| T16 | E2E | Primera configuración → incorporar pictograma → rutina IA → revisar → guardar → recuperar | Flujo API/SQLite ejecutado con servicios reales. Recorrido completo desde Flutter pendiente | [Validación integral](evidence/iteration-5/mvp-validation.md) |
+| T16 | E2E | Primera configuración → incorporar pictograma → rutina IA → revisar → guardar → recuperar | Flujo API/SQLite ejecutado con servicios reales. Configuración, incorporación, propuesta, aprobación y consulta se observaron desde Flutter en simulador | [Validación integral](evidence/iteration-5/mvp-validation.md) |
 
 ### Regresión de Iteración 4
 

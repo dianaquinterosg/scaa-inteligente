@@ -27,8 +27,8 @@
 | RF03.6 | CU03 | CA03.8–CA03.9, CA03.13, CA03.15 | P0 | `RoutineApproval`, `RoutineRepository.save` | Confirmación, rollback y recuperación | Pruebas automáticas aprobadas. Escenarios manuales aprobados según la persona usuaria · [Iteración 3](evidence/iteration-3/results.md) |
 | RF03.7 | CU03 | CA03.10, CA03.12 | P1 | `RoutineRepository`, `RoutinesScreen` | Editar, borrar, conservar imágenes | Pruebas automáticas aprobadas. Escenarios manuales aprobados según la persona usuaria · [Iteración 3](evidence/iteration-3/results.md) |
 | RF03.8 | CU03 | CA03.11 | P1 | `routine_api.propose`, editor manual de `RoutinesScreen` | IA indisponible → edición manual | Pruebas automáticas aprobadas. Escenarios manuales aprobados según la persona usuaria · [Iteración 3](evidence/iteration-3/results.md) |
-| RF04.1–RF04.3 | CU04 | CA04.1–CA04.3 | P2 | `recommendations.recommend`, `RecommendationsScreen`, `PictogramEditor` | API, widgets, ARASAAC real con vocabulario fijo | Regresión aprobada y Ollama real por CPU con ARASAAC para tres perfiles. Recorrido UI y OE3 pendientes. [Validación](evidence/iteration-5/mvp-validation.md) |
-| RF05.1–RF05.2 | CU05 | CA05.1–CA05.2, CA-I4.2–CA-I4.3 | P2 | `PictogramScreen`, `RoutineViewer`, `SpeakLabel`, `SpeechOutput` | Widgets y API nativa | Consulta verificada. Audio en dispositivo pendiente |
+| RF04.1–RF04.3 | CU04 | CA04.1–CA04.3 | P2 | `recommendations.recommend`, `RecommendationsScreen`, `PictogramEditor` | API, widgets, ARASAAC real con vocabulario fijo | Regresión y sonda real por CPU con ARASAAC. En simulador se observaron sugerencias, revisión, aprobación e incorporación. Faltan escenarios manuales alternativos y evaluación formal de OE3. [Validación](evidence/iteration-5/mvp-validation.md) |
+| RF05.1–RF05.2 | CU05 | CA05.1–CA05.2, CA-I4.2–CA-I4.3 | P2 | `PictogramScreen`, `RoutineViewer`, `SpeakLabel`, `SpeechOutput` | Widgets y API nativa | Catálogo, filtros y visor verificados en iPad simulado en vertical. Voz audible confirmada en el recorrido. Pendientes VoiceOver, orientación horizontal en este incremento e iPad físico. [Registro](evidence/visual-validation/README.md#resultado-del-recorrido-en-ipad-simulado) |
 
 ## Refinamientos de la Iteración 4
 
@@ -81,7 +81,7 @@ La [regresión del rango 3–5 y revisión de candidatos](evidence/iteration-4/r
 
 ## Cobertura de la Iteración 5
 
-El [registro de la iteración](evidence/iteration-5/README.md) enlaza commits y resultados por criterio. El [protocolo OE1–OE4](quality-evaluation.md) define medición, referencia y umbrales. La validación manual y la evaluación con participantes se conservan como estados independientes.
+El [registro de la iteración](evidence/iteration-5/README.md) enlaza commits y resultados por criterio. El [protocolo OE1–OE4](quality-evaluation.md) define medición, referencia y umbrales. El [recorrido manual de iPad simulado](evidence/visual-validation/README.md#resultado-del-recorrido-en-ipad-simulado) aporta evidencia posterior. La [lista por escenario](evidence/iteration-5/manual-check.md) diferencia las condiciones observadas de las comprobaciones abiertas.
 
 
 La [validación integral del MVP](evidence/iteration-5/mvp-validation.md#requisitos-no-funcionales) registra también el estado de RNF01–RNF05, el tipo de evidencia y las condiciones pendientes. Las aprobaciones de incrementos anteriores se mantienen en sus registros.
@@ -93,7 +93,7 @@ La [validación integral del MVP](evidence/iteration-5/mvp-validation.md#requisi
 | OE1 → CU02 | RF02.1–RF02.9; CA02.1–CA02.19 y CA02.21–CA02.22 según origen | Catálogo, adaptador ARASAAC, editor y proveedor de imágenes | T04–T07 e I5-05. [Validación](evidence/iteration-5/mvp-validation.md#estado-de-cobertura) · [Comparación](evidence/iteration-5/quality/README.md) | Catálogo verificado y comparación preliminar de controles. Pendientes tiempos y ensayo real de imágenes. |
 | OE2 → CU03 | RF03.1–RF03.8 y CA03.1–CA03.15; RF-I4.5–RF-I4.6 y CA-I4.6–CA-I4.8 | Generador Ollama, asociación, repositorio y editor de rutinas | T08–T16 y sonda de Iteración 4. [Sonda real](evidence/iteration-5/mvp-validation.md#cu01cu03--persistencia-y-recuperación) · [Comparación](evidence/iteration-5/quality/README.md) | Generación y persistencia comprobadas. Faltan tiempos con personas y comparación externa completa. |
 | OE3 → CU04 | RF04.1–RF04.3 y CA04.1–CA04.3 | Generador de recomendaciones, repositorio de perfil, catálogo y pantalla de recomendaciones | I5-01 e I5-02. [Sonda y revisión](evidence/iteration-5/mvp-validation.md#cu04--evidencia-real-y-revisión-inicial) | Evidencia real con tres perfiles sintéticos. Pertinencia en contexto de uso pendiente. |
-| OE4 → CU01–CU05 | Flujos base, CA02.20, CA04.1–CA04.3, CA05.1–CA05.2 y RNF01 | Flutter, modos, visor y voz nativa | I5-03, I5-04 e I5-06. [Widgets y protocolo](evidence/iteration-5/quality/README.md) | Interacción controlada y código nativo comprobado. Autonomía con participantes y voz real pendientes. |
+| OE4 → CU01–CU05 | Flujos base, CA02.20, CA04.1–CA04.3, CA05.1–CA05.2 y RNF01 | Flutter, modos, visor y voz nativa | I5-03, I5-04 e I5-06. [Widgets y protocolo](evidence/iteration-5/quality/README.md) | Interacción controlada y código nativo comprobado. Voz audible confirmada en el simulador. Autonomía con participantes pendiente. |
 
 ## Cobertura transversal de requisitos no funcionales
 
@@ -101,7 +101,7 @@ La [validación integral del MVP](evidence/iteration-5/mvp-validation.md#requisi
 |---|---|---|
 | RNF01 · Usabilidad y accesibilidad | CU01–CU05. Modos, formularios, visor y voz. I4-01–I4-06, I5-03, I5-04 e I5-06. | [Validación](evidence/iteration-5/mvp-validation.md#requisitos-no-funcionales). Pendientes VoiceOver, iPad físico y tareas con participantes. |
 | RNF02 · Privacidad | CU01–CU05. Repositorio y adaptadores, contexto mínimo, voz en dispositivo y permisos de archivos. CA02.20, I5-01, I5-04. | [Controles y límites](evidence/iteration-5/mvp-validation.md#requisitos-no-funcionales). Verificar permisos existentes y red en cada despliegue. |
-| RNF03 · Compatibilidad | CU01–CU05. Flutter, API y módulos iOS. I5-03, I5-04 e I5-06. | [Swift y análisis](evidence/iteration-5/mvp-validation.md#regresión-de-cierre). Pendientes simulador e instalación física para el incremento. |
+| RNF03 · Compatibilidad | CU01–CU05. Flutter, API y módulos iOS. I5-03, I5-04 e I5-06. | [Swift y análisis](evidence/iteration-5/mvp-validation.md#regresión-de-cierre). Recorrido integrado comprobado en iPad simulado vertical. Instalación y conexión física pendientes. |
 | RNF04 · Mantenibilidad | CU01–CU05. Capas, repositorios y adaptadores. T01–T14 e I5-06. | [Arquitectura](architecture.md) · [Regresión](evidence/iteration-5/mvp-validation.md#regresión-de-cierre). Diseño y pruebas aislables verificables. |
 | RNF05 · Integridad | CU01–CU04. Transacciones y compensación. CA01.9, CA02.12, CA03.15, T03, T12–T15 e I5-02. | [Sonda, 409 y regresión de rollback](evidence/iteration-5/mvp-validation.md#requisitos-no-funcionales). Restauración operativa completa pendiente. |
 
@@ -110,9 +110,23 @@ La [validación integral del MVP](evidence/iteration-5/mvp-validation.md#requisi
 | Requisito y criterio | Casos y componentes | Prueba y estado |
 |---|---|---|
 | RS-01 · CA-S01 | CU01–CU04. `admin_cli`, `Administration.configure`, migración 005. | Configuración inicial, hash/salt y reemplazo verificados con almacenamiento sintético. |
-| RS-02 · CA-S02 | CU01–CU04 protegidos y CU05 disponible. Guardas FastAPI, proyección de rutinas y `ProfileGate`. | Peticiones directas sin Bearer, privacidad de perfil, rutas públicas y widgets. |
-| RS-03 · CA-S03 | CU01–CU05. `Administration`, `AdminSession`, `AdminDialog` y `ProfileGate`. | Expiración, revocación, reemplazo y retorno en pruebas. Cierre real en iPad pendiente. |
+| RS-02 · CA-S02 | CU01–CU04 protegidos y CU05 disponible. Guardas FastAPI, proyección de rutinas y `ProfileGate`. | Peticiones directas sin Bearer, privacidad de perfil, rutas públicas y widgets. En el simulador se observó el acceso autenticado y la consulta de pictogramas y rutinas tras volver a visualización. |
+| RS-03 · CA-S03 | CU01–CU05. `Administration`, `AdminSession`, `AdminDialog` y `ProfileGate`. | Expiración, revocación y reemplazo en pruebas. Cierre manual y retorno comprobados en el simulador. Pendiente comprobar el ciclo de segundo plano en iPad físico. |
 | RS-04 · CA-S04 | CU01–CU04. Contador y bloqueo almacenados por entorno. | 429, `Retry-After`, reinicio y desbloqueo verificados. |
 | RS-05 · CA-S05 | Todos. `Database.require_private`, middleware de transporte y cliente HTTP. | Rechazo de permisos abiertos y HTTP no local comprobado. TLS, confianza y red en iPad físico pendientes. |
 
 [Pruebas y checklist](evidence/administrative-security/README.md)
+
+
+## Evidencia de aceptación en iPad simulado
+
+| Caso | Criterios con evidencia del recorrido | Resultado y límites |
+|---|---|---|
+| CU01 | CA01.1 y CA01.8 | Se observó la configuración inicial, el guardado del perfil y su consulta. Las capturas públicas se limitan al formulario vacío. |
+| CU02 | CA02.1, CA02.3–CA02.4, CA02.7–CA02.8, CA02.13, CA02.16–CA02.17 y CA02.19 | Búsqueda real, revisión, aprobación y catálogo. Creación de categorías, asignación individual y filtros comprobados. Las pruebas de cardinalidad, duplicados y eliminación se conservan en los registros técnicos previos. |
+| CU03 | CA03.1–CA03.4 y CA03.8–CA03.9 | Descripción, generación, revisión, confirmación y reapertura por Flutter. Se conservaron las etiquetas propuestas. |
+| CU04 | CA04.1 y CA04.3 | Consulta, revisión y aprobación de una sugerencia. La deduplicación, el descarte y los casos de CA04.2 mantienen la evidencia técnica previa. |
+| CU05 | CA05.1–CA05.2 y CA-I4.2–CA-I4.3 | Catálogo filtrable sin edición y visor horizontal en orientación vertical. La voz audible fue confirmada manualmente. Falta verificar el conjunto de etiquetas por control, orientación horizontal y VoiceOver en el incremento. |
+| Seguridad | CA-S02–CA-S03, en la interfaz | Entrada en administración y cierre observados. Tras el cierre, la consulta siguió disponible y el alias y las acciones privadas dejaron de mostrarse. |
+
+[Resultados observados y capturas](evidence/visual-validation/README.md#resultado-del-recorrido-en-ipad-simulado)

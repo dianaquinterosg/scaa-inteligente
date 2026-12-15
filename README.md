@@ -42,7 +42,8 @@ Flutter (cliente) → FastAPI (API REST y reglas de negocio) → SQLite y archiv
 - [Arquitectura operacional objetivo](docs/operational-target.md)
 - [Instrumentos de evaluación OE1–OE4](docs/quality-evaluation.md)
 - [Evidencias de Iteración 5](docs/evidence/iteration-5/README.md)
-- [Verificación integral y guía para Device Hub](docs/evidence/iteration-5/mvp-validation.md)
+- [Verificación integral](docs/evidence/iteration-5/mvp-validation.md)
+- [Validación del simulador e índice visual](docs/evidence/visual-validation/README.md)
 - [Modelo de datos](docs/data-model.md)
 - [Plan inicial de iteraciones](docs/iteration-plan.md)
 - [Decisiones y cambios](docs/decisions.md)
@@ -59,7 +60,7 @@ Flutter (cliente) → FastAPI (API REST y reglas de negocio) → SQLite y archiv
 
 ## Estado de implementación
 
-La validación del MVP registró generación real de recomendaciones y rutinas con Qwen3 4B Instruct por CPU, ARASAAC real y recuperación desde SQLite. Síntesis y dictado cuentan con pruebas de widgets y comprobación del código nativo. La evaluación de OE1–OE4 es preliminar. Quedan la validación integrada del incremento en iPad, la generación con un modelo de imágenes y las mediciones con participantes. [Estado por requisito y evidencias](docs/evidence/iteration-5/mvp-validation.md)
+La validación del MVP registró generación real de recomendaciones y rutinas con Qwen3 4B Instruct por CPU, ARASAAC real y recuperación desde SQLite. El recorrido en iPad simulado comprobó acceso administrativo, perfil, pictogramas, rutinas y recomendaciones. La voz audible fue confirmada durante el recorrido. Quedan dictado real, VoiceOver, iPad físico, generación con un modelo de imágenes y mediciones con participantes. La evaluación de OE1–OE4 es preliminar. [Validación visual](docs/evidence/visual-validation/README.md) [Estado por requisito y evidencias](docs/evidence/iteration-5/mvp-validation.md)
 
 
 La Iteración 4 incorpora la bienvenida y los modos de visualización y administración, la consulta de pictogramas, el visor horizontal de rutinas, y el detalle de dependencias al intentar eliminar un pictograma. La demo utiliza Qwen3 4B Instruct con el perfil `linguistic`, que propone de tres a cinco pasos con revisión humana.

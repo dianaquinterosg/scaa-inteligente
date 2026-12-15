@@ -1,5 +1,7 @@
 # Validación integral del MVP
 
+El [recorrido posterior en iPad simulado](../visual-validation/README.md#resultado-del-recorrido-en-ipad-simulado) actualiza el estado manual. Las tablas siguientes conservan los resultados y las condiciones del ensayo integral inicial.
+
 La [regresión de Iteración 5](README.md) conserva el historial del incremento. Este registro añade la ejecución real con Qwen3 4B Instruct y ARASAAC, la revisión de permisos locales y los escenarios pendientes de aceptación. El SRS v0.2 sigue siendo la línea base.
 
 ## Estado de cobertura

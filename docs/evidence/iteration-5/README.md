@@ -42,7 +42,7 @@ El equipo comprobado es Apple M1 ARM64, con 16 GB de memoria y alrededor de 268 
 
 ## Seguimiento
 
-- [Validación manual en Device Hub](manual-check.md) e instalación en iPad físico pendientes.
+- [Recorrido documentado en Device Hub](../visual-validation/README.md) disponible. La [lista de pruebas manuales](manual-check.md) conserva las comprobaciones adicionales, incluida la instalación física.
 - Probar Ollama para CU04 desde la sesión normal de macOS y comprobar la pertinencia de recomendaciones con OE3.
 - Validar RF02.3 con el proveedor real antes de habilitarlo en la demo.
 - Registrar mediciones OE1–OE4 con el [formato de captura](oe-results.tsv).

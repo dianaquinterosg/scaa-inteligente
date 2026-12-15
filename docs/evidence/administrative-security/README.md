@@ -30,6 +30,8 @@ La sonda configura una credencial efímera, inicia Uvicorn en loopback y usa una
 
 ## Validación manual pendiente
 
+El [recorrido en iPad simulado](../visual-validation/README.md#resultado-del-recorrido-en-ipad-simulado) registró entrada en administración, cierre, retorno a visualización y acceso a recursos aprobados tras el cierre. La comprobación en iPad físico, las pruebas de segundo plano y la ejecución de dictado con permisos siguen abiertas.
+
 1. Configurar una [credencial sintética aislada](../../development-setup.md#configurar-la-credencial-administrativa) e iniciar la app en Device Hub. Abrir catálogo y rutinas y escuchar etiquetas sin autenticación.
 2. Verificar error de contraseña, acceso válido y creación o edición de perfil, incorporación de pictograma, edición de una rutina y acceso a recomendaciones dentro de administración.
 3. Probar cierre desde el inicio y desde un editor o módulo, salida al segundo plano y vencimiento. Confirmar retorno a visualización y desaparición del perfil privado. Verificar voz y dictado nativos en dispositivo como parte del recorrido de regresión.

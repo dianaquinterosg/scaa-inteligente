@@ -367,7 +367,7 @@ El [arranque aislado](#validar-la-iteración-5-en-el-simulador) inicia FastAPI y
 4. Para iPad físico, confirmar firma y equipo de desarrollo en Xcode, emparejar el dispositivo y comprobar que aparece en `flutter devices`. Conectar el Mac y el iPad a una LAN controlada. Configurar [HTTPS en la red privada](#https-para-ipad-físico). Desde el iPad, comprobar `/api/v1/health` antes de compilar con `flutter run -d ID_IPAD --dart-define=API_BASE_URL=https://NOMBRE_DEL_MAC:8443`. Mantener Ollama y el proveedor de imágenes en loopback y evitar exponer FastAPI públicamente.
 5. Al probar dictado, concede permisos de micrófono y reconocimiento, comprueba que el idioma admita reconocimiento local y verifica que el texto quede editable. Comprueba síntesis y VoiceOver con el checklist. Si el iPad no conecta, revisar la red local, firewall, dirección y restricciones aplicables al tráfico HTTP de desarrollo.
 
-La comprobación integral desde Flutter y la instalación física siguen pendientes para el incremento. [Checklist de aceptación](evidence/iteration-5/manual-check.md) · [Diagnóstico y monitorización](monitoring-maintenance.md)
+El recorrido integrado desde Flutter en el simulador está documentado en la [validación visual](evidence/visual-validation/README.md#resultado-del-recorrido-en-ipad-simulado). La instalación física sigue pendiente. [Checklist de aceptación](evidence/iteration-5/manual-check.md) · [Diagnóstico y monitorización](monitoring-maintenance.md)
 
 ## Configurar la credencial administrativa
 
