@@ -1,6 +1,7 @@
 @startuml
 !pragma layout smetana
 left to right direction
+title Casos de uso del MVP
 skinparam shadowing false
 actor "Persona usuaria" as User
 actor "Persona administradora\n(cuidadora)" as Admin

@@ -1,0 +1,43 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+title Componentes del MVP
+package "Cliente Flutter" {
+ component "Pantallas y editores" as UI
+ component "ProfileApi, CatalogApi,\nRoutineApi, RecommendationApi" as Client
+ component "BackendClient" as HTTP
+ UI --> Client
+ Client --> HTTP
+}
+component "Puentes nativos iOS\nDictation / SpeechOutput" as Voice
+UI --> Voice : canales de plataforma
+package "Backend FastAPI" {
+ component "Rutas REST y contratos Pydantic" as API
+ component "Perfil\nProfileRepository" as P
+ component "Catálogo\nCatalog" as C
+ component "Rutinas\nassociate / RoutineRepository" as R
+ component "Recomendaciones" as Rec
+ component "Adaptadores\nOllamaGenerator, ArasaacClient,\nLocalImageGenerator" as Ad
+ component "Database y migraciones" as DB
+ API --> P
+ API --> C
+ API --> R
+ API --> Rec
+ API --> Ad
+ R --> C : escritura compartida
+ Rec --> P : contexto
+ Rec --> C : deduplicación
+ P --> DB
+ C --> DB
+ R --> DB
+}
+HTTP --> API : HTTP/JSON
+database SQLite as SQL
+folder "Imágenes locales" as Files
+component "Ollama / sd-server optativo" as Models
+cloud ARASAAC as Remote
+DB --> SQL
+C --> Files
+Ad --> Models : loopback
+Ad --> Remote : HTTPS
+@enduml

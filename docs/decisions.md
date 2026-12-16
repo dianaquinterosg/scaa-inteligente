@@ -64,6 +64,8 @@ Commit/PR/tag:
 
 La [evaluación existente](evidence/iteration-4/generation-quality.md) compara dos configuraciones locales y registra salidas, condiciones y latencias. En los tres casos reservados, la variante candidata coincidió con el laboratorio y requirió corrección en dos casos según la revisión técnica. Las [pruebas lingüísticas](evidence/iteration-4/linguistic-routines.md) registran los resultados del refinamiento posterior. La comparación con APIs frontera queda como alternativa de diseño. Para reconsiderar, ejecutar OE2/OE3 y una comparación pareada con datos sintéticos, comprobar retención y obligaciones de datos y estimar costo total con volumen realista.
 
+«Local» describe dónde se ejecuta y controla la inferencia. «Frontera» describe una capacidad relativa. Las características pueden coexistir si la infraestructura permite alojar el modelo dentro del perímetro. Las ventajas potenciales de cada opción requieren mediciones para esa configuración. La evidencia disponible corresponde a variantes locales.
+
 ## ADR-026 · Usar voz nativa y mantener edición explícita
 
 En iOS, Speech transcribe únicamente cuando se puede exigir reconocimiento en dispositivo. Se solicitan permisos al activar dictado, el texto resultante se deja editable y la búsqueda o generación requiere su acción habitual. AVFoundation reproduce etiquetas en el visor y el catálogo. El audio no se guarda en SCAA. La disponibilidad de reconocimiento se comprueba en el dispositivo. [Permisos de Speech](https://developer.apple.com/documentation/speech/asking-permission-to-use-speech-recognition) · [Reconocimiento en dispositivo](https://developer.apple.com/documentation/speech/sfspeechrecognizer/supportsondevicerecognition)

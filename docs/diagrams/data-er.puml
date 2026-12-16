@@ -1,0 +1,59 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+hide circle
+title Modelo entidad-relación del MVP · SQLite 004
+entity profile {
+  * id : INTEGER <<PK>>
+  --
+  alias
+  created_at / updated_at
+}
+entity context_item {
+  * id : INTEGER <<PK>>
+  --
+  profile_id <<FK>>
+  type / value / value_key
+}
+entity pictogram {
+  * id : INTEGER <<PK>>
+  --
+  label / label_key
+  source / external_id
+  image_path / media_type
+  attribution / generation_provider
+}
+entity category {
+  * id : INTEGER <<PK>>
+  --
+  name / name_key
+}
+entity pictogram_category {
+  * pictogram_id <<PK,FK>>
+  * category_id <<PK,FK>>
+}
+entity routine {
+  * id : INTEGER <<PK>>
+  --
+  profile_id <<FK>>
+  name / description
+  created_at / updated_at
+}
+entity routine_step {
+  * id : INTEGER <<PK>>
+  --
+  routine_id <<FK>>
+  pictogram_id <<FK>>
+  position / label
+}
+profile ||--o{ context_item
+profile ||--o{ routine
+category ||--o{ pictogram_category
+pictogram ||--o{ pictogram_category
+routine ||--|{ routine_step
+pictogram ||--o{ routine_step
+note right of routine_step
+El mínimo de un paso por rutina
+se verifica al confirmar en la API.
+end note
+@enduml

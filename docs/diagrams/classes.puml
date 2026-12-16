@@ -1,0 +1,62 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+hide empty members
+title Clases y contratos seleccionados
+package Flutter {
+  interface ProfileStore
+  interface CatalogStore
+  interface RoutineStore
+  class ProfileApi
+  class CatalogApi
+  class RoutineApi
+  class BackendClient
+  class "ProfileGate" as Gate
+  class "PictogramScreen" as PS
+  class "RoutinesScreen" as RS
+  ProfileApi ..|> ProfileStore
+  CatalogApi ..|> CatalogStore
+  RoutineApi ..|> RoutineStore
+  Gate --> ProfileStore
+  PS --> CatalogStore
+  RS --> RoutineStore
+  ProfileApi --> BackendClient
+  CatalogApi --> BackendClient
+  RoutineApi --> BackendClient
+}
+package Python {
+  class ProfileRepository {
+    load()
+    save()
+  }
+  class Catalog {
+    list()
+    create()
+    update()
+    delete()
+    write_transaction()
+  }
+  class RoutineRepository {
+    list()
+    get()
+    save()
+    delete()
+  }
+  class Database {
+    connection()
+    initialize()
+  }
+  class PreparedImage {
+    validate()
+  }
+  ProfileRepository --> Database
+  RoutineRepository --> Database
+  RoutineRepository --> Catalog
+  Catalog --> Database
+  Catalog ..> PreparedImage
+}
+note bottom of BackendClient
+Las clases Dart consumen HTTP.
+Los repositorios pertenecen a FastAPI.
+end note
+@enduml

@@ -1,0 +1,31 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+title Despliegue implementado del MVP
+node "iPadOS" as Client {
+ artifact "Cliente Flutter" as UI
+ component "Speech / AVFoundation" as Voice
+ UI --> Voice : canales nativos
+}
+node "Mac Apple Silicon" as Mac {
+ node "Proceso Uvicorn" {
+  component "FastAPI" as API
+ }
+ node "Ollama" as Ollama
+ node "sd-server (optativo)" as SD
+ database "SQLite del entorno" as DB
+ folder "Archivos de pictogramas" as Files
+ API --> Ollama : HTTP loopback :11434
+ API ..> SD : HTTP loopback configurable
+ API --> DB : acceso local
+ API --> Files : acceso local
+}
+cloud "ARASAAC" as AR
+UI --> API : HTTP / API_BASE_URL
+API --> AR : HTTPS
+note bottom of Client
+En el simulador, cliente y backend
+se ejecutan en el mismo Mac.
+iPad físico requiere conectividad LAN.
+end note
+@enduml

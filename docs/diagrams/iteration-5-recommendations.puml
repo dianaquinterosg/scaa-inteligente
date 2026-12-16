@@ -6,7 +6,7 @@ database SQLite
 participant "Ollama local" as Ollama
 participant ARASAAC
 Admin -> Flutter : Obtener recomendaciones
-Flutter -> FastAPI : POST /recommendations
+Flutter -> FastAPI : POST /api/v1/recommendations
 FastAPI -> SQLite : Leer contexto confirmado
 alt Sin contexto
   FastAPI --> Flutter : no_context
@@ -18,7 +18,7 @@ else Hay contexto
   FastAPI --> Flutter : Sugerencias temporales
   opt Confirmar una sugerencia
     Admin -> Flutter : Revisar, editar y confirmar
-    Flutter -> FastAPI : POST /pictograms / confirmed=true
+    Flutter -> FastAPI : POST /api/v1/pictograms / confirmed=true
     FastAPI -> ARASAAC : Obtener imagen
     FastAPI -> SQLite : Incorporar pictograma aprobado
   end

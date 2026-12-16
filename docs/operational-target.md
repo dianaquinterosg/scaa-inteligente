@@ -1,6 +1,6 @@
 # Arquitectura operacional objetivo
 
-La [arquitectura implementada](architecture.md) utiliza un perfil, una instancia FastAPI, SQLite y archivos en el Mac anfitrión. El [diagrama objetivo](diagrams/target-operations.puml) describe un diseño para múltiples espacios de datos. Se mantiene como propuesta de evolución.
+La [arquitectura implementada](architecture.md) utiliza un perfil, una instancia FastAPI, SQLite y archivos en el Mac anfitrión. El [diagrama objetivo](diagrams/rendered/target-operations.svg) describe un diseño para múltiples espacios de datos. Se mantiene como propuesta de evolución.
 
 ## Separación y escalamiento
 
@@ -19,3 +19,22 @@ La [arquitectura implementada](architecture.md) utiliza un perfil, una instancia
 - Medir tasa de error, latencias p50/p95, saturación de API, presión de cola, disponibilidad del proveedor e integridad entre filas e imágenes. Usar identificadores de correlación sin datos personales y alertas de retraso y error.
 - Programar copias cifradas de datos, objetos y configuración. Ensayar restauraciones coordinadas y verificar pérdida y recuperación observadas respecto de objetivos de recuperación acordados antes de operar. Probar restauración de un único espacio y reconciliación de filas con archivos.
 - Antes de migrar, medir carga y definir objetivos de disponibilidad y recuperación. Validar migración de SQLite en copia, restricciones, desduplicación, recuperación e integridad de imágenes. El despliegue requiere aprobación y un plan de retorno.
+
+
+## Fronteras de despliegue y transición
+
+La propuesta separa la entrada pública, la API, la inferencia y la persistencia en unidades desplegables. La API verifica permisos por operación y mantiene el control de la confirmación de recursos. Los trabajadores consumen solicitudes desde la cola y devuelven resultados temporales al plano de datos. Los pesos y las cargas de inferencia permanecen en el perímetro de la plataforma. El almacenamiento de imágenes admite autorización independiente por espacio de datos.
+
+La migración podría validarse primero en una copia aislada del entorno, comprobando correspondencia de identificadores, claves foráneas, imágenes y procedencia. El paso a la nueva arquitectura requiere pruebas de disponibilidad, recuperación y aislamiento antes del cambio de tráfico. El [despliegue implementado](diagrams/rendered/deployment-current.svg) y sus [restricciones](architecture.md#despliegue-implementado) son la referencia de operación del MVP.
+
+## Dimensionamiento y operación concurrente
+
+Medir concurrencia, mezcla de lecturas y escrituras, errores, latencia p50/p95, inferencia en frío y caliente y profundidad de cola. Usar los resultados para fijar objetivos de servicio, cuotas, tiempos límite y objetivos de recuperación. El MVP carece de mediciones de capacidad concurrente para la arquitectura propuesta.
+
+| Recurso | Base de dimensionamiento |
+|---|---|
+| CPU y RAM de API y base | Uso por réplica, tamaño de índices, picos de memoria y conexiones concurrentes. Reservar margen para conmutación y mantenimiento. |
+| CPU, GPU y RAM de inferencia | Huella de pesos, memoria de contexto y pico por trabajo. Dimensionar por separado texto e imágenes. Limitar la cola según demanda observada, tiempo de servicio y objetivos. |
+| Almacenamiento y red | Crecimiento de filas, imágenes, réplicas y copias retenidas. Medir tráfico, lectura y rendimiento de restauración bajo carga. |
+
+Introducir identidad y espacios antes de aceptar múltiples usuarios. Ensayar en una copia la migración de SQLite e imágenes, comprobar identificadores, claves foráneas, aislamiento, procedencia y correspondencia de objetos. Probar saturación, escalamiento, conmutación y restauración. Conservar el respaldo del MVP y acordar condiciones de corte y reversión antes de mover tráfico. [Modelo físico](data-model.md) · [Diagrama objetivo](diagrams/rendered/target-operations.svg)

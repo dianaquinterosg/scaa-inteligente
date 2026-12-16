@@ -1,43 +1,30 @@
-# Arquitectura del MVP — diseño revisado v0.2
+# Diseño y arquitectura del MVP
 
 > El SRS v0.2 fija la línea base funcional. La versión v0.3.0 cerró CU01–CU03 y anticipó la consulta básica de CU05. La Iteración 5 incorpora recomendaciones, uso comunicativo, dictado y un adaptador optativo de imágenes. Ver [evidencias por iteración](evidence/README.md).
 
-## Componentes
+La referencia funcional parte de la Iteración 5 (`d7e2b5a`) y su [validación integral](evidence/iteration-5/mvp-validation.md) (`8caa72e`). La [evaluación cuantitativa preliminar](evidence/iteration-5/quality/README.md) (`5a5ca8a`) conserva las métricas y el alcance de la evidencia. En esa referencia, Ollama y ARASAAC cuentan con ejecución real. La síntesis audible, el dictado en iPad y la generación de imágenes con un modelo real conservan verificaciones pendientes.
 
-```mermaid
-flowchart TD
-    F[Flutter — cliente] -->|HTTP JSON| API[FastAPI]
-    API --> P[ProfileRepository · CU01]
-    API --> G[Catalog · CU02]
-    API --> R[routine_api · CU03]
-    R --> A[associate]
-    R --> I[OllamaGenerator]
-    I --> O[Adaptador Ollama — IA local]
-    G --> EXT[Adaptador ARASAAC — Internet]
-    A --> G
-    P --> DB[(SQLite)]
-    G --> DB
-    R --> RP[RoutineRepository]
-    RP --> DB
-    RP --> G
-    G --> FS[Archivos locales — imágenes]
-    A --> EXT
-```
+## Solución, componentes y alcance
 
-**Límite offline:** Ollama puede ejecutarse sin Internet en el equipo del backend; ARASAAC necesita Internet. Flutter en iPad físico necesita conectarse por red al backend. Los recursos aprobados almacenados localmente pueden reutilizarse cuando ARASAAC no esté disponible.
+SCAA Inteligente permite que una persona administradora prepare vocabulario y rutinas visuales para una persona usuaria de comunicación aumentativa y alternativa. Flutter presenta los flujos de administración y consulta. FastAPI verifica y coordina las operaciones. SQLite y los archivos del Mac conservan el contenido aprobado. Un sistema de IA local propone contenido sujeto a decisión humana.
 
-## Responsabilidades
+| Caso | Componentes y contribución |
+|---|---|
+| CU01 · Gestionar perfil y contexto | `ProfileGate`, `ProfileEditor` y `ProfileApi` capturan alias y contexto. `ProfilePayload` verifica el contrato y `ProfileRepository` conserva el conjunto confirmado. |
+| CU02 · Gestionar pictogramas | `PictogramScreen`, `PictogramEditor` y `CatalogApi` guían búsqueda, importación o propuesta IA, vista previa, edición, categoría y aprobación. Las rutas de catálogo, `Catalog`, `ArasaacClient` y `LocalImageGenerator` coordinan búsqueda, origen y almacenamiento. |
+| CU03 · Gestionar rutinas inteligentes | `RoutinesScreen`, `RoutineEditor` y `RoutineApi` permiten generar o crear manualmente, corregir la secuencia y confirmar cada pictograma. `routine_api`, `OllamaGenerator`, `associate` y `RoutineRepository` coordinan propuesta, asociación y escritura. |
+| CU04 · Gestionar recomendaciones contextuales | `RecommendationsScreen` y `RecommendationApi` solicitan vocabulario. `recommendations` usa contexto confirmado, Ollama y ARASAAC. La aceptación reutiliza el editor y la incorporación de CU02. |
+| CU05 · Usar contenido aprobado | `PictogramScreen` y `RoutineViewer` consultan contenido guardado y `SpeakLabel` invoca síntesis nativa. Se conserva navegación por categorías y secuencia horizontal. |
 
-En Iteración 1, `ProfileGate`/`ProfileEditor` y `ProfileApi` implementan el cliente de CU01; FastAPI expone GET/PUT `/api/v1/profile`. `ProfilePayload` concentra la validación del contrato y `ProfileRepository` el guardado atómico en SQLite. Es la realización inicial de las responsabilidades de perfil del diseño; no se añadieron servicios vacíos para representar componentes futuros. Ver [secuencia CU01](diagrams/cu01-sequence.puml).
+[Diagrama de contexto](diagrams/system-context.puml) · [Componentes](diagrams/components.puml) · [Clases y contratos](diagrams/classes.puml) · [Casos de uso](use-cases.md)
 
-- **Flutter:** presentación, edición guiada, validaciones de experiencia de usuario, vista previa/confirmación, navegación mínima.
-- **FastAPI:** contratos, validación independiente de frontend, coordinación de operaciones y errores.
-- **ProfileRepository y ProfilePayload:** CU01, perfil y contexto.
-- **Catalog, rutas de catálogo y ArasaacClient:** CU02, búsqueda local, integración ARASAAC, archivos, categorías y aprobación.
-- **routine_api, RoutineApproval y RoutineRepository:** CU03, propuestas, confirmación validada, consultas y persistencia final.
-- **associate:** aplicar comparación textual normalizada de acuerdo con la política siguiente; preseleccionar para revisión, **nunca aprobar autónomamente**. No requiere otro modelo de IA.
-- **OllamaGenerator:** generación en el servicio local con esquema JSON y validación Pydantic. Solo las pruebas controladas sustituyen el proveedor.
-- **SQLite/archivos:** metadatos y relaciones / imágenes; migraciones versionadas.
+## Patrones verificables
+
+- **Capas.** El cliente concentra presentación y estado de edición. `BackendClient` centraliza HTTP y JSON. Las rutas validan y coordinan. La persistencia y proveedores implementan sus operaciones en módulos propios.
+- **Repository.** `ProfileRepository` y `RoutineRepository` encapsulan SQLite y exponen operaciones del dominio. `Catalog` centraliza persistencia de pictogramas y categorías junto con su almacenamiento de imágenes.
+- **Adapter.** `OllamaGenerator`, `ArasaacClient` y `LocalImageGenerator` traducen contratos externos a operaciones usadas por FastAPI. Los canales de Flutter adaptan dictado y síntesis a Speech y AVFoundation.
+- **Composición y dependencias sustituibles.** `create_app` configura servicios compartidos en `app.state`. Flutter recibe interfaces como `CatalogStore`, `ProfileStore` y `RoutineStore`. Las pruebas sustituyen dependencias controladas sin requerir la red ni los datos de demo.
+- **Unidad de trabajo.** `Catalog.write_transaction` agrupa escrituras de catálogo y rutinas en una conexión SQLite y registra imágenes nuevas para compensar fallos. Consulte [transacciones y recuperación](data-model.md#migraciones-archivos-y-recuperación).
 
 ### Separación de modos y visor
 
@@ -45,9 +32,9 @@ En Iteración 1, `ProfileGate`/`ProfileEditor` y `ProfileApi` implementan el cli
 
 [Flujo de modos y consulta](diagrams/iteration-4-modes.puml).
 
-## Política inicial verificable de asociación de pictogramas (CU03 / RF03.3)
+## Política de asociación de pictogramas (CU03 / RF03.3)
 
-Se requiere un algoritmo **simple y reproducible** para la entrega del 60 %, sin atribuirle precisión semántica que todavía no se ha evaluado:
+La asociación usa reglas deterministas. La configuración de demostración aplica el [perfil lingüístico](#perfil-lingüístico-de-cu03). El flujo base opera así.
 
 1. **Normalización solo para comparación:** aplicar `trim`, espacios repetidos → uno, conversión a minúsculas y, para matching, comparación sin tildes; conservar etiquetas originales para la UI. Validar que el `search_term` de IA sea texto no vacío y de longitud acotada antes de consultar servicios.
 2. **Local primero:** comparar `search_term` normalizado con etiquetas de pictogramas **ya aprobados**; rango de prioridad `exacta > prefijo > contiene`. Si el máximo nivel incluye **un único resultado**, preseleccionarlo. Si incluye más de uno, **no desempatar por ID**: mostrar alternativas y dejar asociación pendiente de decisión del administrador.
@@ -126,15 +113,11 @@ El modelo propone palabras/pasos, **no selecciona definitivamente imágenes ni a
 4. El rollback y la reconciliación de archivos se probaron con fallos controlados. El comportamiento ante fallos del dispositivo de almacenamiento sigue siendo una limitación operativa.
 5. Compatibilidad real con iPad físico y conectividad al backend.
 
-## UML e instalación de la entrega
+## Diagramas, instalación y evidencias
 
-- [Diagrama de casos de uso](diagrams/use-cases.puml) y [secuencia de CU03](diagrams/cu03-sequence.puml): archivos fuente PlantUML para incorporar a la presentación; no representan ejecución verificada.
-- [Plan de pruebas](test-plan.md): escenarios unitarios, de integración y evidencia de inferencia real.
-- La guía exacta de instalación **se redactará a partir del procedimiento probado**. El entorno «demo/release» debe distinguirse de desarrollo y de test, con variables de configuración y base de datos propias. No confundir build de demostración con una producción pública desplegada.
+El [catálogo de diagramas](diagrams/README.md) enlaza fuentes editables y SVG. La [guía de desarrollo](development-setup.md) documenta arranque, configuración y entorno de pruebas. El [plan de pruebas](test-plan.md), la [validación integral](evidence/iteration-5/mvp-validation.md) y la [evaluación preliminar](evidence/iteration-5/quality/README.md) registran resultados observados y pendientes.
 
-La [implementación de CU02](evidence/iteration-2/design.md) incorpora el catálogo, el adaptador ARASAAC y el almacenamiento de imágenes junto a la base de cada entorno.
-
-## Variante lingüística experimental de CU03
+## Perfil lingüístico de CU03
 
 El perfil `linguistic` envía un esquema compacto a Ollama con nombre, orden y etiqueta. Valida de tres a cinco posiciones consecutivas y deriva `search_term` de `label`. La respuesta al cliente conserva ambos campos. El límite de edición y confirmación de rutinas es doce.
 
@@ -162,3 +145,17 @@ El [diagrama de contexto](diagrams/system-context.puml) representa el sistema in
 ## Validación operacional del MVP
 
 Qwen3 4B Instruct ejecutó CU04 y CU03 con el motor Ollama en un proceso de prueba por CPU. Una sonda Swift independiente confirmó que la sesión de ejecución no obtuvo un dispositivo Metal. La configuración de proceso de la sonda se documenta por separado de los parámetros funcionales del modelo. El backend crea los nuevos directorios y archivos de datos con acceso restringido al propietario. El acceso desde un iPad físico requiere definir el alcance de red del despliegue, según RNF02 y RNF03. [Evidencia y límites operacionales](evidence/iteration-5/mvp-validation.md)
+
+
+## Despliegue implementado
+
+| Elemento | Configuración y restricción |
+|---|---|
+| Cliente | Flutter para iPadOS, con permiso de red local. El simulador de iPad se ejecuta en el Mac. `API_BASE_URL` define la URL usada por Flutter. Speech se exige en dispositivo. Un idioma o dispositivo sin reconocimiento local conserva entrada escrita. AVFoundation sintetiza etiquetas desde iOS. |
+| Anfitrión | Entorno comprobado Apple Silicon M1 ARM64, 16 GB. Python 3.13.7, Flutter 3.47.1, Dart 3.13.1, Xcode 27.2 y Ollama 0.40.17 constituyen el inventario comprobado. |
+| API y datos | Uvicorn/FastAPI en loopback en la demo. Por defecto, cliente en puerto 8000. El recorrido de demo usa 8015. SQLite y archivos en el directorio del entorno en el Mac. |
+| Inferencia y red | Ollama en loopback, normalmente 11434. Qwen3 4B Instruct con perfil `linguistic` es la configuración de la demo y de las pruebas reales por CPU. `sd-server` en loopback es opcional. ARASAAC usa HTTPS por Internet desde FastAPI. |
+| Operación y fallos | Si falla Ollama, CU03 ofrece crear manualmente y CU04 informa el error. Si ARASAAC falla, se conservan catálogo e importación y puede haber recomendaciones parciales. Un fallo de imagen generada conserva la posibilidad de volver a buscar o importar. La consulta y síntesis del contenido aprobado conservan su flujo cuando cae la inferencia. |
+| iPad físico | Necesita backend accesible en la red local y URL del Mac, además de permisos y firma. La instalación física queda pendiente. Los modos de cliente evitan cambios accidentales. La exposición fuera de loopback requiere protección de red del entorno. |
+
+[Despliegue actual](diagrams/deployment-current.puml) · [Instalación reproducible](development-setup.md) · [Arquitectura objetivo](operational-target.md)

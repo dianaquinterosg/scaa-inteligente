@@ -1,28 +1,23 @@
 @startuml
 !pragma layout smetana
 left to right direction
+title Contexto de SCAA Inteligente
 skinparam shadowing false
 actor "Persona usuaria" as User
 actor "Persona administradora" as Admin
-node "iPad o simulador" {
-  component "Aplicación Flutter" as App
-  component "Speech y AVFoundation\nde iOS" as Voice
+rectangle "SCAA Inteligente" {
+  component "Aplicación Flutter\niPad o simulador" as App
+  component "FastAPI\nMac anfitrión" as API
+  App --> API : consultar, generar y confirmar
 }
-node "Mac anfitrión" {
-  component "API FastAPI" as API
-  database "SQLite" as DB
-  folder "Imágenes aprobadas" as Files
-  component "Ollama\nInferencia de texto local" as Ollama
-  component "sd-server\nInferencia de imagen opcional" as SD
-}
-cloud "ARASAAC" as Catalog
+component "Speech y AVFoundation\nEn el dispositivo iOS" as Voice
+component "Ollama\nInferencia de texto en el Mac" as Ollama
+component "sd-server\nInferencia de imagen optativa en el Mac" as SD
+cloud "ARASAAC\nServicio externo" as Catalog
 User --> App : consultar y escuchar
 Admin --> App : configurar, revisar y aprobar
-App --> Voice : voz a texto editable\ny etiqueta a audio
-App --> API : HTTP JSON, imágenes\ny confirmaciones
-API --> DB : perfil, categorías, pictogramas y rutinas
-API --> Files : leer y guardar archivos aprobados
-API --> Ollama : loopback, contexto mínimo\ny salida estructurada
-API ..> SD : loopback, etiqueta y propuesta\nsi está configurado
-API --> Catalog : consulta de términos e imágenes\nsin alias ni perfil completo
+App --> Voice : transcribir y sintetizar
+API --> Ollama : contexto confirmado y propuestas
+API ..> SD : descripción e imagen temporal
+API --> Catalog : términos e imágenes
 @enduml

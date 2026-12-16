@@ -1,0 +1,36 @@
+@startuml
+skinparam shadowing false
+title Actividad · Incorporar un pictograma
+start
+:Elegir búsqueda o importación;
+if (¿Importación?) then (sí)
+  :Seleccionar archivo propio;
+else (búsqueda)
+  :Buscar en catálogo y consultar ARASAAC cuando corresponda;
+  if (¿Recurso adecuado?) then (sí)
+    if (¿Ya está aprobado?) then (sí)
+      :Reutilizar la referencia existente;
+      stop
+    endif
+    :Elegir candidato de ARASAAC;
+  else (no)
+    if (¿Proveedor configurado y generación solicitada?) then (sí)
+      :Solicitar imagen temporal;
+      if (¿Propuesta disponible?) then (no)
+        :Informar fallo o cancelación y ofrecer otra vía;
+        stop
+      endif
+    else (no)
+      :Volver a buscar o importar;
+      stop
+    endif
+  endif
+endif
+:Revisar imagen, etiqueta y categorías;
+if (¿Aprobar y guardar?) then (sí)
+  :Validar origen e incorporar al catálogo;
+else (no)
+  :Descartar propuesta;
+endif
+stop
+@enduml

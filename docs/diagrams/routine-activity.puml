@@ -1,0 +1,27 @@
+@startuml
+skinparam shadowing false
+title Actividad · Crear una rutina
+start
+:Elegir generación asistida o edición manual;
+if (¿Generar?) then (sí)
+  :Describir la rutina y solicitar propuesta;
+  if (¿Propuesta válida?) then (sí)
+    :Revisar pasos y pictogramas candidatos;
+  else (no)
+    :Informar el fallo y ofrecer editor manual;
+  endif
+endif
+repeat
+  :Editar pasos, elegir y aprobar pictogramas;
+  if (¿Cancelar?) then (sí)
+    :Descartar el borrador;
+    stop
+  endif
+repeat while (¿Faltan datos o aprobaciones?) is (sí) not (no)
+if (¿Confirmar guardado?) then (sí)
+  :Persistir la rutina y recuperar la secuencia aprobada;
+else (no)
+  :Conservar el borrador en edición;
+endif
+stop
+@enduml

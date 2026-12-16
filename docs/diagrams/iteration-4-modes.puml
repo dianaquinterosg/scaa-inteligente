@@ -1,25 +1,32 @@
 @startuml
-title Iteración 4 — Modos locales y consulta de una rutina
+title CU05 — Modos locales y uso de una rutina
 actor "Persona usuaria" as U
+actor "Persona administradora" as Admin
 participant "Flutter" as F
 participant "FastAPI" as API
+participant "AVFoundation" as Voice
 
 U -> F : iniciar aplicación
 F --> U : mostrar modo visualización
 opt acceso deliberado a administración
-  U -> F : abrir acceso de administración
-  F --> U : pedir confirmación
+  Admin -> F : abrir acceso de administración
+  F --> Admin : pedir confirmación
   alt confirmar
-    U -> F : confirmar acceso
-    F --> U : mostrar administración y habilitar editores
-    U -> F : volver a visualización
-    F --> U : cerrar acceso de administración
+    Admin -> F : confirmar acceso
+    F --> Admin : mostrar administración y habilitar editores
+    Admin -> F : volver a visualización
+    F --> Admin : cerrar acceso de administración
   else cancelar
-    F --> U : conservar visualización
+    F --> Admin : conservar visualización
   end
 end
 U -> F : seleccionar rutina guardada
 F -> API : GET /api/v1/routines/{id}
 API --> F : rutina y pasos en orden
 F --> U : mostrar paso e imagen en secuencia horizontal
+opt Escuchar etiqueta de un paso
+  U -> F : tocar Escuchar en el paso
+  F -> Voice : enviar etiqueta por canal de plataforma
+  Voice --> U : reproducir síntesis
+end
 @enduml

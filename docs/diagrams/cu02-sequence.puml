@@ -5,6 +5,7 @@ participant "Flutter" as F
 participant "FastAPI" as API
 database SQLite as DB
 participant ARASAAC as A
+participant "sd-server optativo" as S
 participant "Archivos locales" as FS
 U -> F : ingresar descripción
 F -> API : buscar
@@ -26,6 +27,15 @@ alt revisar candidato remoto
   A --> F : imagen a través de la API
 else importar imagen propia
   U -> F : elegir archivo y revisar vista previa
+else generar imagen al no hallar alternativa adecuada
+  F -> API : POST /api/v1/pictograms/generate
+  API -> S : iniciar y consultar trabajo
+  alt imagen válida
+    S --> API : imagen temporal
+    API --> F : bytes y prueba de origen
+  else fallo o cancelación
+    API --> F : conservar la alternativa de búsqueda o importación
+  end
 end
 U -> F : editar etiqueta y categorías opcionales
 alt rechazar

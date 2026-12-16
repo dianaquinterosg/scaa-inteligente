@@ -1,119 +1,50 @@
-# Modelo de datos del MVP — diseño conceptual v0.2
+# Diseño de datos del MVP
 
-**Estado:** Profile y ContextItem implementados y probados automáticamente en Iteración 1. Pictogram, Category y PictogramCategory se incorporaron en la migración 002 de CU02. Routine y RoutineStep se incorporaron en la migración 003 de CU03.
+El esquema implementado es SQLite 004. El [diagrama entidad-relación](diagrams/data-er.puml) muestra los registros persistentes. La [arquitectura](architecture.md) explica cómo se coordinan con Flutter y los adaptadores. La versión v0.2 conserva la línea base de requisitos.
 
-```mermaid
-erDiagram
-    PROFILE ||--o{ CONTEXT_ITEM : tiene
-    PROFILE ||--o{ ROUTINE : crea
-    CATEGORY ||--o{ PICTOGRAM_CATEGORY : agrupa
-    PICTOGRAM ||--o{ PICTOGRAM_CATEGORY : pertenece
-    ROUTINE ||--|{ ROUTINE_STEP : contiene
-    PICTOGRAM ||--o{ ROUTINE_STEP : utiliza
-    PROFILE {
-      int id PK
-      string alias
-      datetime created_at
-      datetime updated_at
-    }
-    CONTEXT_ITEM {
-      int id PK
-      int profile_id FK
-      string type
-      string value
-    }
-    CATEGORY {
-      int id PK
-      string name
-    }
-    PICTOGRAM {
-      int id PK
-      string label
-      string source
-      string generation_provider
-      string external_id
-      string image_path
-      string attribution
-    }
-    PICTOGRAM_CATEGORY {
-      int pictogram_id PK, FK
-      int category_id PK, FK
-    }
-    ROUTINE {
-      int id PK
-      int profile_id FK
-      string name
-      string description
-      datetime created_at
-      datetime updated_at
-    }
-    ROUTINE_STEP {
-      int id PK
-      int routine_id FK
-      int pictogram_id FK
-      int position
-      string label
-    }
-```
+## Modelo conceptual y lógico
 
-## Entidades y decisiones
+- Un perfil único contiene cero o más intereses, actividades y rutinas frecuentes declaradas. Estas últimas aportan contexto a la IA. Una rutina visual es otra entidad y contiene de uno a doce pasos al confirmarse.
+- Un pictograma aprobado puede pertenecer a cero o más categorías y aparecer en distintos pasos o repetirse en la misma rutina. Una categoría puede agrupar muchos pictogramas. Cada paso referencia exactamente un pictograma.
+- Las propuestas de rutina, recomendaciones y vistas previas de imágenes se manejan como datos transitorios. Su aprobación crea filas definitivas mediante el flujo apropiado. CU04 reutiliza catálogo y CU05 consulta recursos aprobados.
 
-| Entidad | Atributos/restricciones importantes |
+| Tabla | Columnas físicas | Claves, relaciones y restricciones |
+|---|---|---|
+| `profile` | `id INTEGER`, `alias TEXT`, `created_at TEXT`, `updated_at TEXT` | PK `id` con valor 1. Alias de 1–50 caracteres. Las marcas se inicializan en SQLite y el repositorio actualiza `updated_at`. |
+| `context_item` | `id INTEGER`, `profile_id INTEGER`, `type TEXT`, `value TEXT`, `value_key TEXT` | PK `id` · FK a perfil con cascada · tipo `INTEREST`, `ACTIVITY` o `ROUTINE` · valor de 1–50 · unicidad de `(profile_id,type,value_key)`. |
+| `category` | `id INTEGER`, `name TEXT`, `name_key TEXT` | PK `id` · nombre de 1–50 y clave normalizada única. |
+| `pictogram` | `id INTEGER`, `label TEXT`, `label_key TEXT`, `source TEXT`, `external_id INTEGER?`, `image_path TEXT`, `media_type TEXT`, `attribution TEXT?`, `generation_provider TEXT?` | PK autoincremental · etiqueta de 1–100 · ruta única · par `(source,external_id)` único cuando la referencia existe. ARASAAC requiere ID positivo y atribución. Las imágenes propias o generadas se guardan con `source=CUSTOM` y referencia externa nula. |
+| `pictogram_category` | `pictogram_id INTEGER`, `category_id INTEGER` | PK compuesta y ambas FKs con cascada. Índice por categoría. Borrar una categoría disocia los recursos. |
+| `routine` | `id INTEGER`, `profile_id INTEGER`, `name TEXT`, `description TEXT`, `created_at TEXT`, `updated_at TEXT` | PK autoincremental · FK de perfil restringida · nombre de 1–100 y descripción de hasta 500, que admite cadena vacía. |
+| `routine_step` | `id INTEGER`, `routine_id INTEGER`, `pictogram_id INTEGER`, `position INTEGER`, `label TEXT` | PK `id` · FK de rutina con cascada y FK de pictograma restringida · índice por pictograma · posición de 1–12 única por rutina y etiqueta obligatoria de 1–100. |
+
+Por ejemplo, «Agua» puede asociarse con «Alimentación» e «Higiene» mediante dos filas de la tabla de unión y aparecer varias veces mediante referencias de pasos distintos. Borrar una categoría elimina solo sus asociaciones.
+
+El signo `?` indica columnas que admiten `NULL`. El [DDL versionado](../backend/scaa_backend/migrations/) define la representación física.
+
+## CRUD y responsabilidades
+
+| Caso / componente | Operaciones de aplicación | Garantías de SQLite |
+|---|---|---|
+| CU01 · `ProfileRepository` | GET consulta y PUT crea o reemplaza alias y contexto. Pydantic valida y la aplicación calcula la clave normalizada. El menú permite editar o quitar elementos de contexto al guardar el conjunto. | Claves, tipo, longitudes, unicidad y commit atómico del perfil y sus elementos. |
+| CU02 · `Catalog` y `catalog_api` | Buscar, consultar imágenes y categorías, crear tras aprobación, cambiar etiqueta/asociaciones y eliminar. La aplicación verifica formato/tamaño, atribución y prueba de procedencia. | Unicidad de referencia ARASAAC, ruta y categoría normalizada, FKs del N:M y restricciones de origen. |
+| CU03 · `RoutineRepository` y `RoutineApproval` | Crear, consultar, reemplazar y borrar. La API exige confirmación de rutina, orden consecutivo, al menos un paso y aprobación de la imagen de cada paso. | Existencia de recursos, rango y unicidad de posición. Cascada de pasos al eliminar rutina y restricción al eliminar un recurso en uso. |
+| CU04 · `recommendations` y editor de CU02 | Consultar contexto confirmado, depurar propuestas y usar la operación de alta del catálogo al aceptar. Rechazar descarta la sugerencia. | Persistencia e integridad del recurso al aprobar. |
+| CU05 · `CatalogStore` y `RoutineStore` | Consultar recursos y rutinas guardados. La voz se reproduce desde el dispositivo. | Integridad de las relaciones recuperadas. La lectura del archivo corresponde al catálogo. |
+
+`Catalog.delete` busca las rutinas dependientes dentro de `BEGIN IMMEDIATE` y comunica el 409 estructurado con IDs y nombres. La FK refuerza la restricción. La aplicación calcula las claves de comparación y aplica las reglas de aprobación. SQLite conserva claves y relaciones incluso si una operación interna intenta saltarse esas reglas. Véase la [evidencia de integridad](evidence/iteration-5/mvp-validation.md#requisitos-no-funcionales).
+
+## Migraciones, archivos y recuperación
+
+| Versión | Cambio |
 |---|---|
-| `Profile` | Único perfil activo en este MVP; alias 1–50 |
-| `ContextItem` | `type` en `INTEREST`, `ACTIVITY`, `ROUTINE`; valor 1–50; combinación única de perfil, tipo y valor normalizado |
-| `Category` | Nombre 1–50, único tras normalización |
-| `Pictogram` | Origen `ARASAAC` o `CUSTOM`, etiqueta, ruta de imagen gestionada por servidor, referencia externa y atribución cuando aplique |
-| `PictogramCategory` | Relación N:M, clave compuesta (`pictogram_id`, `category_id`); **categoría opcional** |
-| `Routine` | Nombre no vacío, perfil propietario; debe persistirse con ≥1 paso |
-| `RoutineStep` | Posición única por rutina, un pictograma existente por paso, etiqueta contextual opcional; mismo pictograma puede repetirse |
+| 001 | Perfil y contexto. |
+| 002 | Catálogo, categorías y asociación N:M. |
+| 003 | Rutinas, pasos, FKs e índice de dependencias. |
+| 004 | Proveedor de generación opcional sin reconstruir tablas. |
 
-## Restricciones de integridad
+`migrate` aplica scripts en orden y registra la versión con `PRAGMA user_version` dentro de la transacción. Una base más reciente se rechaza. Cada conexión activa `PRAGMA foreign_keys = ON`. Los entornos tienen registros y archivos separados. El fichero SQLite es `<SCAA_DATA_ROOT>/<SCAA_ENV>/scaa.sqlite3` y las imágenes residen en `pictograms/` dentro del mismo entorno. Los nuevos directorios de entorno e imágenes se crean con modo máximo 0700 y sus archivos con 0600 en macOS. Revisar permisos de rutas existentes al desplegar.
 
-- `UNIQUE(source, external_id)` cuando `external_id` no sea `NULL`, evitando duplicados ARASAAC.
-- `UNIQUE(routine_id, position)`; todas las posiciones deben ser números válidos; la secuencia ordenada es visible en CU03.
-- `FOREIGN KEY (pictogram_id)` de pasos con eliminación restringida; eliminar rutina sí elimina sus pasos.
-- Eliminar categoría quita sus relaciones con `PictogramCategory` y **no** elimina pictogramas.
-- No agregar pictogramas externos candidatos durante preselección de CU03; persistir solo al confirmar.
-- Los nombres normalizados pueden almacenarse en columnas técnicas o verificarse en servicio más índice único; implementar coherentemente en SQLite.
-- Activar y comprobar `PRAGMA foreign_keys = ON` en conexiones SQLite.
+El backend valida bytes, administra nombres UUID y admite PNG, JPEG o WebP estáticos de hasta 5 MiB y 16 megapíxeles. El archivo y la transacción SQL comparten una unidad de trabajo coordinada por `Catalog.write_transaction`. La descarga externa se hace antes de abrirla. Se crea el archivo en exclusión y se sincroniza antes del commit. Si falla la operación, el código revierte filas y compensa archivos nuevos. En un borrado, el archivo se renombra a `.deleted` antes del commit y se restaura ante rollback. Después de confirmar se limpia. Al arrancar, `recover_files` restaura archivos pendientes de borrado que conservan referencia y retira residuos gestionados sin referencia. Los archivos ausentes sin copia no se regeneran en ese proceso. Respaldar y restaurar la base y el directorio como un conjunto coherente con las escrituras detenidas.
 
-## Distinciones semánticas
-
-`ContextItem(type='ROUTINE')` significa **preferencia declarada** como «mañana»; `Routine` significa **secuencia visual editada y validada** en CU03. No confundir ambas entidades ni asumir que son el mismo recurso.
-
-## Ejemplo N:M
-
-«Agua» es un solo registro `Pictogram`; puede asociarse con «Alimentación» e «Higiene» mediante dos filas `PictogramCategory` y aparecer en dos pasos de una rutina mediante referencias de `RoutineStep`.
-
-## Realización en SQLite
-
-CU01 utiliza sqlite3 y migraciones SQL numeradas, registradas mediante PRAGMA user_version (ADR-018). La migración `backend/scaa_backend/migrations/001_profile_context.sql` crea el perfil único y sus elementos de contexto. La clave `value_key` utiliza casefold y un índice único por perfil, tipo y valor normalizado. CU02 y CU03 comparten el almacenamiento administrado de archivos según ADR-020.
-
-El contrato de perfil devuelve solo `id`, `alias`, `interests`, `activities` y `frequent_routines`. Los metadatos operacionales internos de la tabla no se exportan como registros documentales. `ContextItem(type='ROUTINE')` sigue representando contexto declarado; no es una rutina visual de CU03.
-
-## Escenarios de integridad a verificar
-
-| Escenario | Resultado esperado |
-|---|---|
-| Pictograma «Agua» en «Alimentación» y «Higiene» | Un solo `Pictogram`, dos filas de `PictogramCategory` |
-| Borrar categoría «Higiene» | Se elimina la asociación, no el pictograma ni la categoría «Alimentación» |
-| Dos pasos con el mismo pictograma | Permitidos en una o varias rutinas, con posiciones diferentes |
-| Borrar pictograma referenciado | Rechazado por FK o regla de servicio |
-| Propuesta CU03 no confirmada | No aparecen nuevas rutinas ni pictogramas en tablas definitivas |
-| Confirmar rutina con pictograma externo | Crear recurso validado y pasos en transacción; limpiar archivo temporal ante error |
-
-**Aclaración:** `Pictogram` almacenado equivale a recurso aprobado; el modelo no contiene una «aprobación» automática. Una preselección de ARASAAC es dato transitorio, no una fila definitiva.
-
-La [implementación de CU02](evidence/iteration-2/design.md) detalla la representación del origen, la atribución, el archivo local y las asociaciones.
-
-La migración `003_routines.sql` conserva perfil y catálogo. `routine_step` impone posiciones 1 a 12 únicas por rutina, admite repetir el pictograma, usa `ON DELETE RESTRICT` para el recurso y `ON DELETE CASCADE` al eliminar la rutina. `RoutineRepository` devuelve pasos ordenados y coordina los nuevos archivos con la unidad de escritura del catálogo. [Detalles de CU03](evidence/iteration-3/design.md).
-
-## Iteración 5 · Procedencia de imagen generada
-
-La migración `004_generated_pictograms.sql` añade `pictogram.generation_provider`, nullable, sin recrear tablas. Las filas existentes conservan su valor de `source`. Un pictograma generado se guarda como imagen propia de origen trazable en SQLite (`source=CUSTOM` y `generation_provider=stable-diffusion.cpp`), y la API proyecta `source=AI` y el proveedor. La restricción de la nueva columna impide asignar el proveedor a un recurso ARASAAC. Los bytes solo se escriben mediante la transacción compartida después de la confirmación. Propuestas de imagen y vocabulario son efímeras. La migración mantiene las referencias de pasos y categorías.
-
-
-## Permisos locales de almacenamiento
-
-En macOS los nuevos directorios de entorno e imágenes se crean con permisos de propietario, y los archivos nuevos de SQLite e imágenes tienen modo máximo `0600`. Los permisos previamente definidos para rutas existentes se conservan. La verificación de despliegue debe revisar esas rutas y coordinar las copias de la base y sus archivos. [RNF02 y RNF05](evidence/iteration-5/mvp-validation.md#requisitos-no-funcionales)
+Para imágenes generadas, SQLite mantiene `source=CUSTOM` con `generation_provider=stable-diffusion.cpp` y la API proyecta `source=AI`. La prueba de origen vincula los bytes al proceso de FastAPI que emitió la propuesta y se valida al confirmar. [ADR-027](decisions.md#adr-027--habilitar-generación-de-imágenes-mediante-adaptador-optativo) · [Evidencias de persistencia](evidence/iteration-5/README.md)
