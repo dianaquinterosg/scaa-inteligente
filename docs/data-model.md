@@ -30,6 +30,7 @@ erDiagram
       int id PK
       string label
       string source
+      string generation_provider
       string external_id
       string image_path
       string attribution
@@ -107,3 +108,7 @@ El contrato de perfil devuelve solo `id`, `alias`, `interests`, `activities` y `
 La [implementación de CU02](evidence/iteration-2/design.md) detalla la representación del origen, la atribución, el archivo local y las asociaciones.
 
 La migración `003_routines.sql` conserva perfil y catálogo. `routine_step` impone posiciones 1 a 12 únicas por rutina, admite repetir el pictograma, usa `ON DELETE RESTRICT` para el recurso y `ON DELETE CASCADE` al eliminar la rutina. `RoutineRepository` devuelve pasos ordenados y coordina los nuevos archivos con la unidad de escritura del catálogo. [Detalles de CU03](evidence/iteration-3/design.md).
+
+## Iteración 5 · Procedencia de imagen generada
+
+La migración `004_generated_pictograms.sql` añade `pictogram.generation_provider`, nullable, sin recrear tablas. Las filas existentes conservan su valor de `source`. Un pictograma generado se guarda como imagen propia de origen trazable en SQLite (`source=CUSTOM` y `generation_provider=stable-diffusion.cpp`), y la API proyecta `source=AI` y el proveedor. La restricción de la nueva columna impide asignar el proveedor a un recurso ARASAAC. Los bytes solo se escriben mediante la transacción compartida después de la confirmación. Propuestas de imagen y vocabulario son efímeras. La migración mantiene las referencias de pasos y categorías.

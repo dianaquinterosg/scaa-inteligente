@@ -1,6 +1,6 @@
 # Arquitectura del MVP — diseño revisado v0.2
 
-> El SRS v0.2 fija el alcance. CU01–CU03 están implementados con evidencia de pruebas. CU04 y CU05 integral siguen previstos. La Iteración 4 incorpora visualización básica como avance parcial de CU05. Ver [evidencias por iteración](evidence/README.md).
+> El SRS v0.2 fija la línea base funcional. La versión v0.3.0 cerró CU01–CU03 y anticipó la consulta básica de CU05. La Iteración 5 incorpora recomendaciones, uso comunicativo, dictado y un adaptador optativo de imágenes. Ver [evidencias por iteración](evidence/README.md).
 
 ## Componentes
 
@@ -139,3 +139,21 @@ La [implementación de CU02](evidence/iteration-2/design.md) incorpora el catál
 El perfil `linguistic` envía un esquema compacto a Ollama con nombre, orden y etiqueta. Valida de tres a cinco posiciones consecutivas y deriva `search_term` de `label`. La respuesta al cliente conserva ambos campos. El límite de edición y confirmación de rutinas es doce.
 
 Este perfil conserva el catálogo aprobado como primera fuente y envía la etiqueta exacta a ARASAAC si falta coincidencia local. Las consultas idénticas se reutilizan y se conserva el límite concurrente de tres. Se valida primero la etiqueta literal del primer candidato. Si difiere, se revisan las etiquetas y palabras clave de los siguientes resultados en el orden del proveedor. Para esa comparación se conservan los verbos y las preposiciones y se ignoran las diferencias de artículos. Una búsqueda sin coincidencias deja el paso para selección manual. La política se aplica únicamente al perfil `linguistic`, incluso cuando la configuración local de otro ensayo solicita filtro contextual. [Evidencias del ensayo lingüístico](evidence/iteration-4/linguistic-routines.md)
+
+
+## Iteración 5 · Componentes y contratos
+
+El [diagrama de contexto](diagrams/system-context.puml) representa el sistema instalado con FastAPI, SQLite, archivos y Ollama en el Mac anfitrión. Flutter se ejecuta en el iPad o simulador. El reconocimiento y reproducción de voz corresponden al dispositivo iOS. La [arquitectura operacional objetivo](operational-target.md) describe la evolución para múltiples usuarios y recursos aislados.
+
+| Método | Ruta | Resultado |
+|---|---|---|
+| POST | `/api/v1/recommendations` | Obtiene contexto confirmado y solicita a Ollama hasta seis expresiones. Excluye etiquetas ya guardadas, consulta ARASAAC para las restantes y presenta coincidencias con etiquetas o palabras clave. Devuelve `suggestions` y estado `ok`, `no_context` o `partial_unavailable`. Ollama inválido, ausente o con timeout devuelve 502, 503 o 504. |
+| GET | `/api/v1/pictograms/search` | Conserva búsqueda local primero. Cuando ARASAAC responde y el proveedor de imágenes está configurado, incluye `generation_available`. |
+| POST | `/api/v1/pictograms/generate` | Acepta `label` y devuelve una imagen temporal como `image_base64` y `generation_proof`. El adaptador consulta el trabajo local y solicita cancelación si el cliente se desconecta o se consume el timeout. |
+| POST | `/api/v1/pictograms` | Recibe confirmación humana y una referencia ARASAAC o bytes de imagen. Una prueba de origen válida identifica una imagen generada. Las imágenes propias y ARASAAC conservan sus contratos. |
+
+**CU04.** El alias no se envía a Ollama. La consulta toma hasta ocho elementos por tipo de contexto para limitar el volumen. La API evita repetir etiquetas normalizadas e IDs ARASAAC del catálogo y de la misma solicitud. Hasta tres búsquedas externas simultáneas preservan el orden de presentación. Rechazar o salir descarta la sugerencia de la pantalla. El [editor compartido](diagrams/iteration-5-recommendations.puml) convierte una sugerencia aceptada en un recurso del catálogo mediante confirmación.
+
+**CU05 y dictado.** Flutter usa canales de plataforma con Speech y AVFoundation para dictar en español de España y reproducir etiquetas. La modalidad de dictado conserva el campo textual y los controles habituales de envío. La reproducción está disponible en modo visualización sin mutaciones de API. La administración continúa siendo una separación de interfaz.
+
+**RF02.3.** El generador de imágenes es independiente de Ollama. El [ADR-027](decisions.md#adr-027--habilitar-generación-de-imágenes-mediante-adaptador-optativo) y el [procedimiento](development-setup.md#proveedor-optativo-de-imágenes-ia) describen activación y requisitos de verificación. Los artefactos generados requieren revisión de imagen, etiqueta, categorías y origen antes de incorporarse.

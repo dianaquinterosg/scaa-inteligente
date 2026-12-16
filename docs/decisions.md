@@ -49,3 +49,25 @@ Commit/PR/tag:
 - Modelo local, memoria/latencia, confiabilidad de estructura JSON y criterios para detectar asociaciones ambiguas.
 - Licenciamiento/atribución aplicables al almacenamiento y distribución de imágenes ARASAAC.
 - Instalación reproducible en un entorno de release/demo y accesibilidad desde iPad.
+
+## ADR-025 · Mantener inferencia de texto local para el MVP
+
+**Decisión.** Usar un modelo pequeño servido por Ollama en el Mac anfitrión. La configuración validada de CU03 sigue siendo Qwen3 4B Instruct con perfil `linguistic` en la demo. CU04 utiliza un prompt de vocabulario y el mismo modelo que esté configurado, con contexto confirmado, esquema Pydantic y revisión humana. El modelo de rutinas y sus parámetros se conservan.
+
+| Dimensión | Modelo pequeño local | Modelo frontera mediante API |
+|---|---|---|
+| Privacidad | El contexto de IA permanece dentro del entorno local. ARASAAC recibe solo términos de búsqueda. | Requiere definir qué datos pueden salir, retención, jurisdicción, contrato y medidas de minimización. |
+| Conectividad y autonomía | Inferencia sin Internet, con disponibilidad del Mac y conectividad entre cliente y backend. ARASAAC mantiene su dependencia de Internet. | Depende además de Internet, credenciales, cuotas y disponibilidad del proveedor. |
+| Costos | Aprovecha el equipo existente. El costo depende de memoria, energía, operación y capacidad ociosa. | Puede evitar equipamiento de inferencia. El costo depende de volumen, precio por uso y transferencia. |
+| Calidad | Las evidencias muestran mejoras entre variantes y errores semánticos que requieren revisión. | Una capacidad mayor puede ayudar en instrucciones complejas. La pertinencia y el cumplimiento del esquema requieren evaluación con las mismas tareas. |
+| Latencia y escala | Latencia depende de carga, modelo y memoria del anfitrión. Se puede evolucionar hacia trabajadores de inferencia separados y una cola acotada. | Añade latencia de red y límites del proveedor. El rendimiento y la capacidad real requieren medición bajo carga. |
+
+La [evaluación existente](evidence/iteration-4/generation-quality.md) compara dos configuraciones locales y registra salidas, condiciones y latencias. En los tres casos reservados, la variante candidata coincidió con el laboratorio y requirió corrección en dos casos según la revisión técnica. Las [pruebas lingüísticas](evidence/iteration-4/linguistic-routines.md) registran los resultados del refinamiento posterior. La comparación con APIs frontera queda como alternativa de diseño. Para reconsiderar, ejecutar OE2/OE3 y una comparación pareada con datos sintéticos, comprobar retención y obligaciones de datos y estimar costo total con volumen realista.
+
+## ADR-026 · Usar voz nativa y mantener edición explícita
+
+En iOS, Speech transcribe únicamente cuando se puede exigir reconocimiento en dispositivo. Se solicitan permisos al activar dictado, el texto resultante se deja editable y la búsqueda o generación requiere su acción habitual. AVFoundation reproduce etiquetas en el visor y el catálogo. El audio no se guarda en SCAA. La disponibilidad de reconocimiento se comprueba en el dispositivo. [Permisos de Speech](https://developer.apple.com/documentation/speech/asking-permission-to-use-speech-recognition) · [Reconocimiento en dispositivo](https://developer.apple.com/documentation/speech/sfspeechrecognizer/supportsondevicerecognition)
+
+## ADR-027 · Habilitar generación de imágenes mediante adaptador optativo
+
+El backend acepta únicamente un `sd-server` local explícitamente configurado y usa su contrato de trabajos cancelables. Cada propuesta pasa por el editor de CU02. La aprobación valida la prueba de origen emitida por el backend para esos bytes y guarda la imagen con su proveedor. La prueba de origen vive durante el proceso de FastAPI. La activación requiere modelo y licencia revisados, más evidencia de memoria, latencia y pertinencia visual en el hardware objetivo. [API oficial de stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp/blob/master/examples/server/api.md)

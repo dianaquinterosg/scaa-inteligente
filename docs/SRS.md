@@ -150,3 +150,16 @@ El estado de administración vive en memoria del cliente. El incremento incorpor
 | RF-I4.6 | RF03.3, RF03.5, RF03.6 | Buscar primero en recursos locales aprobados. Ante ausencia de coincidencia local, enviar la etiqueta exacta a ARASAAC y sugerir el primer resultado si su etiqueta coincide exactamente. Si difiere, revisar los siguientes candidatos por etiqueta o palabras clave. Si falta una coincidencia pertinente, permitir elegir manualmente. Mantener la aprobación humana antes de guardar. |
 
 En el ensayo, la etiqueta usa español de España y un infinitivo sin pronombres enclíticos. Contiene solo el verbo cuando basta por sí mismo. En los demás casos, conserva el artículo, sustantivo y las preposiciones necesarias. El objetivo experimental de latencia es menos de diez segundos con el modelo precargado. La pertinencia visual requiere revisión manual.
+
+
+## Incremento de alcance · Iteración 5
+
+La línea base v0.2 identifica CU04, CU05, dictado y RF02.3 como alcance posterior al incremento inicial. La Iteración 5 especifica su comportamiento verificable en los [casos de uso](use-cases.md#criterios-de-la-iteración-5). El [estado de cobertura](traceability.md#cobertura-de-la-iteración-5) se mantiene separado de la especificación.
+
+| Requisito | Extensión o precisión |
+|---|---|
+| RF04.1 | Generar vocabulario representable con pictogramas a partir de intereses, actividades y rutinas confirmados. Limitar las sugerencias a recursos pertinentes que aún no estén incorporados. |
+| RF04.2–RF04.3 | Mostrar etiqueta e imagen y permitir revisar, rechazar o confirmar la incorporación de cada propuesta. Solo la confirmación escribe en el catálogo. |
+| RF05.1–RF05.2 | Conservar la bienvenida y el acceso por categoría a pictogramas aprobados y rutinas ordenadas. Permitir escuchar cada etiqueta en la interfaz comunicativa, cuando el dispositivo disponga de síntesis. |
+| RF02.10 | Admitir dictado de búsqueda en administración cuando el dispositivo permita reconocimiento en español. Conservar edición, entrada textual, confirmación de búsqueda y manejo de permisos y cancelación. |
+| RF02.3 | Tras consultar el catálogo y ARASAAC, ofrecer generación optativa si los resultados no resuelven la necesidad. Permitir revisión de imagen, etiqueta y categorías, y guardar la procedencia únicamente al aprobar. |

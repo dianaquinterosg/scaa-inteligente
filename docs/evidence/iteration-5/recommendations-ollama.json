@@ -1,0 +1,10 @@
+{
+  "scenario": "Ollama y ARASAAC reales",
+  "model": "qwen3:4b-instruct",
+  "http_status": 503,
+  "seconds": 0.556,
+  "result": {
+    "detail": "Ollama no está disponible."
+  },
+  "catalog_count_before_approval": 0
+}

@@ -1,0 +1,28 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+actor "Persona usuaria" as User
+actor "Persona administradora" as Admin
+node "iPad o simulador" {
+  component "Aplicación Flutter" as App
+  component "Speech y AVFoundation\nde iOS" as Voice
+}
+node "Mac anfitrión" {
+  component "API FastAPI" as API
+  database "SQLite" as DB
+  folder "Imágenes aprobadas" as Files
+  component "Ollama\nInferencia de texto local" as Ollama
+  component "sd-server\nInferencia de imagen opcional" as SD
+}
+cloud "ARASAAC" as Catalog
+User --> App : consultar y escuchar
+Admin --> App : configurar, revisar y aprobar
+App --> Voice : voz a texto editable\ny etiqueta a audio
+App --> API : HTTP JSON, imágenes\ny confirmaciones
+API --> DB : perfil, categorías, pictogramas y rutinas
+API --> Files : leer y guardar archivos aprobados
+API --> Ollama : loopback, contexto mínimo\ny salida estructurada
+API ..> SD : loopback, etiqueta y propuesta\nsi está configurado
+API --> Catalog : consulta de términos e imágenes\nsin alias ni perfil completo
+@enduml

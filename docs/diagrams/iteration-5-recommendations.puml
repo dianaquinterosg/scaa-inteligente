@@ -1,0 +1,26 @@
+@startuml
+actor "Persona administradora" as Admin
+participant Flutter
+participant FastAPI
+database SQLite
+participant "Ollama local" as Ollama
+participant ARASAAC
+Admin -> Flutter : Obtener recomendaciones
+Flutter -> FastAPI : POST /recommendations
+FastAPI -> SQLite : Leer contexto confirmado
+alt Sin contexto
+  FastAPI --> Flutter : no_context
+else Hay contexto
+  FastAPI -> Ollama : Generar vocabulario JSON
+  FastAPI -> FastAPI : Validar con Pydantic
+  FastAPI -> SQLite : Excluir etiquetas e IDs incorporados
+  FastAPI -> ARASAAC : Buscar expresiones candidatas
+  FastAPI --> Flutter : Sugerencias temporales
+  opt Confirmar una sugerencia
+    Admin -> Flutter : Revisar, editar y confirmar
+    Flutter -> FastAPI : POST /pictograms / confirmed=true
+    FastAPI -> ARASAAC : Obtener imagen
+    FastAPI -> SQLite : Incorporar pictograma aprobado
+  end
+end
+@enduml

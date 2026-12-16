@@ -1,7 +1,7 @@
 # Casos de uso — versión 0.2
 
 **Actor principal común:** Administrador (familiar/cuidador/profesional).  
-**Estado:** CU01–CU03 especificados y comprometidos para la entrega del 60 %; CU04–CU05 identificados, pendientes de especificación detallada para una iteración posterior.  
+**Estado:** La línea base inicial comprometió CU01–CU03. La Iteración 5 desarrolla CU04 y CU05 y extiende CU02. El estado de pruebas se registra en la [matriz de trazabilidad](traceability.md).
 **Nota:** Los ejemplos ilustran comportamiento esperado, no evidencia de funcionalidad ya construida. Los criterios **P0** priorizan un flujo end-to-end; los **P1** son requisitos complementarios comprometidos cuyo incumplimiento debe reportarse, y los **P2** son posteriores al 60 %. Ver [UML de casos de uso](diagrams/use-cases.puml) y [secuencia CU03](diagrams/cu03-sequence.puml).
 
 ## CU01 — Gestionar perfil y contexto
@@ -168,13 +168,25 @@
 - **CA03.14:** Una misma imagen puede aparecer en múltiples pasos.
 - **CA03.15:** No persistir candidatos ARASAAC preseleccionados antes de aprobación de rutina.
 
-## CU04 — Gestionar recomendaciones contextuales [posterior]
+## CU04 — Gestionar recomendaciones contextuales
 
-**Definición preliminar:** Administrador solicita/revisa recomendaciones basadas en contexto autorizado y acepta o rechaza contenido. Vinculado a RF04.1–RF04.3 y OE3. Pendiente expandir flujos, excepciones y criterios antes de implementar.
+**Actor principal:** Persona administradora. **Actores de apoyo:** ARASAAC como fuente de pictogramas. **Requisitos:** RF04.1–RF04.3. **Precondición:** administración activa. Para generar propuestas es necesario contar con contexto confirmado.
 
-## CU05 — Navegar y utilizar contenido validado [posterior]
+1. Abrir Recomendaciones y solicitar vocabulario.
+2. SCAA genera expresiones con Ollama a partir de intereses, actividades y rutinas frecuentes confirmadas. Excluye coincidencias incorporadas y busca imágenes en ARASAAC.
+3. La persona inspecciona etiqueta e imagen, rechaza una sugerencia o abre la revisión individual.
+4. La persona revisa etiqueta y categorías y confirma la incorporación. El catálogo conserva el pictograma aprobado.
 
-**Definición preliminar:** Acceder al contenido previamente validado desde una interfaz destinada al uso comunicativo. Vinculado a RF05.1–RF05.2. Las pantallas de administración incluidas en CU02/CU03 son soporte mínimo y no certifican CU05 completo.
+Si el contexto está vacío, la pantalla indica dónde completarlo. Si la búsqueda queda vacía, informa que no hay sugerencias nuevas. Si Ollama o ARASAAC fallan, se permite reintentar y revisar los resultados que se hayan obtenido. Cancelar revisión o rechazar descarta la sugerencia sin guardar.
+
+## CU05 — Usar contenido aprobado
+
+**Actores:** Persona usuaria y persona administradora en visualización. **Requisitos:** RF05.1–RF05.2.
+
+1. Desde la bienvenida, abrir Pictogramas o Rutinas.
+2. En Pictogramas, seleccionar una categoría y localizar un recurso aprobado. Activar Escuchar para reproducir su etiqueta.
+3. En Rutinas, abrir una secuencia guardada, desplazarse horizontalmente si es necesario y activar Escuchar en el paso deseado.
+4. Si la voz no está disponible, conservar la consulta visual y mostrar un mensaje. La interfaz de consulta mantiene las imágenes, los textos y el orden en ambas orientaciones.
 
 ## Matriz de prioridad de criterios de aceptación — entrega del 60 %
 
@@ -216,3 +228,16 @@ La experiencia de visualización permite consultar secuencias guardadas. El alca
 | CA-I4.6 | RF-I4.5 | Una inferencia produce entre tres y cinco pasos consecutivos. Los pasos contienen orden y etiqueta. Pydantic valida la estructura y el servidor conserva la etiqueta intacta en `search_term`. Las etiquetas se revisan según las reglas lingüísticas del SRS. El editor y la confirmación de rutinas admiten doce pasos. |
 | CA-I4.7 | RF-I4.6 | Una coincidencia local pertinente tiene prioridad. Si falta, se consulta por la etiqueta exacta con artículos y preposiciones, una vez por texto idéntico. El primer resultado se sugiere si su etiqueta coincide exactamente. Si difiere, se revisan los siguientes en orden. La ausencia de coincidencia deja el paso pendiente de aprobación y selección manual. |
 | CA-I4.8 | RF-I4.5–RF-I4.6 | Para cinco rutinas cotidianas, se registran tiempos de inferencia, consulta local, ARASAAC, asociación y respuesta total, además de etiquetas, consultas, IDs y palabras clave. La pertinencia visual se confirma durante la revisión manual. |
+
+## Criterios de la Iteración 5
+
+| Criterio | Requisito | Resultado verificable |
+|---|---|---|
+| CA04.1 | RF04.1 | Las sugerencias usan solo intereses, actividades y rutinas confirmados. Excluyen duplicados del catálogo y ofrecen imagen con etiqueta. |
+| CA04.2 | RF04.1 | El sistema diferencia ausencia de contexto, resultados vacíos, salida inválida y servicios indisponibles. Conserva los resultados obtenidos si solo fallan algunas consultas de ARASAAC. |
+| CA04.3 | RF04.2–RF04.3 | Rechazar, cancelar y abandonar propuestas deja intacto el catálogo. La aceptación abre revisión individual y solo la confirmación guarda imagen y metadatos aprobados. |
+| CA05.1 | RF05.1 | Desde la bienvenida, el catálogo aprobado se puede filtrar por categoría y permite reproducir la etiqueta de un pictograma en visualización. |
+| CA05.2 | RF05.2 | El visor mantiene el orden, ambas orientaciones y el desplazamiento. Cada control reproduce su propia etiqueta de paso sin editar la rutina. |
+| CA02.20 | RF02.10 | El dictado inserta texto editable. Envío explícito, cancelación, error y permisos mantienen disponible la entrada textual. |
+| CA02.21 | RF02.3 | La generación está disponible con proveedor configurado tras consultar recursos existentes. Muestra una propuesta visual con etiqueta y categorías editables y permite desistir o reintentar ante fallos. |
+| CA02.22 | RF02.3 | La confirmación incorpora la propuesta con su procedencia. Cancelación, timeout, fallo o prueba de origen inválida dejan intacto el catálogo. |

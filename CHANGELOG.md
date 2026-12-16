@@ -1,5 +1,15 @@
 # Registro de cambios
 
+## Iteración 5 — Incremento en main
+
+- Recomendaciones de vocabulario con revisión individual y aprobación en el catálogo.
+- Reproducción de etiquetas del catálogo y de los pasos de rutinas en visualización.
+- Dictado editable en búsqueda de pictogramas y descripción de rutinas, según disponibilidad del reconocimiento local de iOS.
+- Adaptador optativo para generar propuestas de pictogramas y migración aditiva para conservar el origen. Validación con un modelo de imágenes real pendiente.
+- Revisión UML, decisión de inferencia local, arquitectura operacional objetivo e instrumentos reproducibles OE1–OE4.
+
+[Evidencias de Iteración 5](docs/evidence/iteration-5/README.md)
+
 ## v0.3.0 — Incremento de Iteración 4
 
 - Bienvenida adaptada a iPad y separación entre visualización y administración.

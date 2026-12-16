@@ -78,7 +78,7 @@ Desde la raíz:
 
 Durante la comprobación inicial se utilizó `backend/.env.example` directamente con `--env-file`; no se necesita información secreta. Se comprobó HTTP 200 en `http://127.0.0.1:8000/api/v1/health`, con estado y SQLite disponibles. La API expone GET y PUT `/api/v1/profile` para CU01; Para CU02, las rutas de pictogramas y categorías se describen en el [contrato](evidence/iteration-2/design.md).
 
-`SCAA_ENV` admite `dev`, `test` o `demo`. Bajo `SCAA_DATA_ROOT` se crea un directorio por entorno y una base `scaa.sqlite3` distinta. Por defecto se utiliza `.localdata/` en la raíz. Al iniciar se aplican las migraciones 001 de perfil, 002 de catálogo y 003 de rutinas, según la versión de la base. Las conexiones activan claves foráneas y cierran la transacción con commit o rollback.
+`SCAA_ENV` admite `dev`, `test` o `demo`. Bajo `SCAA_DATA_ROOT` se crea un directorio por entorno y una base `scaa.sqlite3` distinta. Por defecto se utiliza `.localdata/` en la raíz. Al iniciar se aplican las migraciones 001 de perfil, 002 de catálogo, 003 de rutinas y 004 de procedencia de imágenes, según la versión de la base. Las conexiones activan claves foráneas y cierran la transacción con commit o rollback.
 
 La demo usa `SCAA_ENV=demo` y las pruebas utilizan directorios temporales aislados.
 
@@ -218,3 +218,38 @@ curl -fsS http://127.0.0.1:11434/api/generate \
 ```
 
 Conserva Flutter apuntando al mismo puerto. El perfil genera de tres a cinco pasos. Comprueba si el primer pictograma coincide o si se seleccionó una alternativa. Para regresar al ensayo breve anterior, usa `OLLAMA_PROMPT_PROFILE=concise` y `SCAA_ROUTINE_EXTERNAL_MATCH=contextual`. Para regresar a los valores predeterminados usa `OLLAMA_MODEL=qwen2.5:1.5b`, `OLLAMA_PROMPT_PROFILE=baseline` y `SCAA_ROUTINE_EXTERNAL_MATCH=provider`.
+
+## Validar la Iteración 5 en el simulador
+
+Desde la raíz del repositorio, ejecutar con un directorio de datos separado. Ollama debe estar disponible en el puerto indicado y tener instalado `qwen3:4b-instruct`.
+
+```sh
+SCAA_I5_DATA=$(mktemp -d)
+SCAA_ENV=test SCAA_DATA_ROOT="$SCAA_I5_DATA" \
+  OLLAMA_BASE_URL=http://127.0.0.1:11434 \
+  OLLAMA_MODEL=qwen3:4b-instruct OLLAMA_PROMPT_PROFILE=linguistic \
+  .venv/bin/python -m uvicorn scaa_backend.main:app --app-dir backend \
+  --env-file backend/.env.example --host 127.0.0.1 --port 8015
+```
+
+En la terminal de Flutter, desde `frontend`, arrancar con el simulador iniciado. Si existe un `flutter run` anterior, terminarlo antes de ejecutar, para que iOS compile los canales nativos nuevos.
+
+```sh
+flutter devices
+flutter run -d A8EF03DC-81E7-4B9A-AD7E-F9E4235468FC \
+  --dart-define=API_BASE_URL=http://localhost:8015
+```
+
+Abrir el [checklist de validación manual](evidence/iteration-5/manual-check.md). El dictado depende de permisos, micrófono, idioma y disponibilidad del reconocimiento local. Cualquier texto dictado queda editable antes de buscar o generar.
+
+### Proveedor optativo de imágenes IA
+
+El proveedor debe implementar la [API nativa de stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp/blob/master/examples/server/api.md), con un modelo de imagen local configurado y probado, y escucha exclusiva en loopback. Revisar la licencia del modelo y la pertinencia visual de las imágenes antes de habilitarlo para uso habitual. El ejemplo establece las variables que se agregan al comando de FastAPI después de comprobar el proveedor.
+
+```sh
+export SCAA_IMAGE_PROVIDER_URL=http://127.0.0.1:1234
+export SCAA_IMAGE_TIMEOUT=90
+curl -fsS "$SCAA_IMAGE_PROVIDER_URL/sdcpp/v1/models/status"
+```
+
+La base aplica la migración 004 al arrancar. Antes de usar un directorio existente, conservar copia de la base y sus imágenes si se necesita volver a un backend anterior. Desde Pictogramas, abrir resultados de ARASAAC después de revisar el catálogo local y seleccionar **Ningún resultado me sirve · Generar con IA**. La opción aparece cuando se configuró el proveedor y la búsqueda externa respondió. Revisar la imagen, etiqueta y categorías y confirmar la incorporación al catálogo.

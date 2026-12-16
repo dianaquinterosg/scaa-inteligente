@@ -1,0 +1,37 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+title Arquitectura operacional objetivo
+actor "Personas usuarias y administradoras" as Users
+node "Perímetro de la plataforma" {
+  component "Entrada TLS y balanceador" as LB
+  component "Identidad y autorización" as Auth
+}
+node "Servicios de aplicación" {
+  component "API sin estado\nRéplicas en distintos dominios de fallo" as API
+  queue "Cola de inferencia" as Queue
+  component "Trabajadores de inferencia\nModelos dentro del perímetro" as Workers
+}
+node "Plano de datos" {
+  database "Base relacional gestionada\nPrimario y réplicas" as DB
+  storage "Almacén privado de imágenes" as Images
+  storage "Copias cifradas y versionadas" as Backups
+}
+component "Observabilidad y alertas" as Monitor
+cloud "ARASAAC" as Arasaac
+Users --> LB
+LB --> Auth : verificar identidad
+LB --> API : tráfico autorizado
+API --> DB : operaciones por espacio de datos
+API --> Images : objetos con acceso limitado
+API --> Queue : trabajos y cancelaciones
+Queue --> Workers : ejecución acotada
+Workers --> DB : estado y resultados temporales
+API --> Arasaac : términos e imágenes
+DB --> Backups
+Images --> Backups
+LB ..> Monitor
+API ..> Monitor
+Workers ..> Monitor
+DB ..> Monitor
+@enduml

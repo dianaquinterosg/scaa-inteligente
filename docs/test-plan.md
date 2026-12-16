@@ -74,3 +74,17 @@ Los registros documentales excluyen metadatos temporales. Los resultados se asoc
 ## 6. Verificación de objetivos de calidad y usabilidad
 
 OE1/OE2 requieren comparar tareas equivalentes del proceso de referencia y del prototipo en condiciones definidas y registrar **tiempo e interacciones**. OE4 requiere participantes y tareas de usabilidad con asistencia observada. No usar porcentajes como «resultados» mientras no hayan sido medidos.
+
+
+## 7. Verificación de Iteración 5
+
+| Prueba | CA | Escenario |
+|---|---|---|
+| I5-01 | CA04.1–CA04.2 | Validar contexto confirmado, ausencia de alias, duplicados, consulta externa, resultado parcial, timeout y formato inválido. Ejecutar sonda con ARASAAC real y después con Ollama real. |
+| I5-02 | CA04.3 | Rechazar y cancelar revisión sin persistencia. Confirmar una sugerencia con ARASAAC real en SQLite temporal y recuperar el archivo. |
+| I5-03 | CA05.1–CA05.2 | Verificar textos enviados al canal de voz en catálogo y visor, orden en ambas orientaciones y ocultación de acciones de edición. Escuchar desde Device Hub. |
+| I5-04 | CA02.20 | Introducir dictado simulado por canal, editar el texto, cancelar sin sobrescribir y denegar permisos. Confirmar micrófono y voz local en el dispositivo. |
+| I5-05 | CA02.21–CA02.22 | Usar transporte de prueba para confirmar cancelación, timeout, datos inválidos, revisión compartida, origen y persistencia explícita. Ejecutar con un modelo real antes de aprobar RF02.3. |
+| I5-06 | CU01–CU05 | Ejecutar regresión de backend, widgets, análisis y comprobación Swift. Recorrer [checklist Device Hub](evidence/iteration-5/manual-check.md). |
+
+[Resultados y pendientes](evidence/iteration-5/README.md) · [Instrumentos reproducibles OE1–OE4](quality-evaluation.md).

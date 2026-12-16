@@ -17,17 +17,17 @@ La personalización de recursos de comunicación aumentativa y alternativa puede
 - **CU02:** buscar/reutilizar pictogramas, consultar ARASAAC, importar imágenes propias, validar, categorizar y administrar los recursos.
 - **CU03:** describir una rutina, generar pasos con IA local, preseleccionar pictogramas y revisar/guardar una rutina visual completa.
 
-**Iteraciones posteriores hacia el MVP completo:**
-- **CU04:** recomendaciones contextuales y su aceptación/rechazo.
-- **CU05:** navegación y uso integral del contenido validado.
-- Generación de imágenes/pictogramas mediante IA, después de probar su viabilidad y adecuación visual (extensión de RF02). La carga de imágenes propias **no reemplaza definitivamente** esta funcionalidad.
-- Entrada por voz y mejoras de asociación contextual, según priorización.
+**Incremento de Iteración 5:**
+- **CU04:** sugerencias de vocabulario a partir del contexto confirmado. La persona administradora revisa, acepta o rechaza cada propuesta.
+- **CU05:** catálogo y visor de rutinas aprobadas con reproducción de etiquetas mediante la voz del dispositivo.
+- **CU02:** dictado editable para búsqueda, reutilizado en la creación de rutinas. Está disponible cuando iOS puede transcribir en el dispositivo.
+- **RF02.3:** adaptador configurado bajo demanda para propuestas de imagen generadas en el equipo anfitrión. La comprobación con un modelo real queda pendiente.
 
 La equivalencia «3 de 5 casos de uso = 60 %» identifica el alcance planificado del incremento. La cobertura real se verifica por requisito y criterio de aceptación con las pruebas registradas.
 
 ## Arquitectura
 
-Flutter (cliente) → FastAPI (API REST y reglas de negocio) → SQLite y archivos locales; FastAPI integra ARASAAC (servicio externo) y Ollama para generar propuestas de CU03. «IA local» significa inferencia en el equipo que ejecuta el backend, **no necesariamente en el iPad**; un dispositivo físico necesita acceso de red al backend.
+Flutter (cliente) → FastAPI (API REST y reglas de negocio) → SQLite y archivos locales; FastAPI integra ARASAAC (servicio externo) y Ollama para generar propuestas de CU03 y CU04. Los servicios de voz se ejecutan en iOS. «IA local» significa inferencia en el equipo que ejecuta el backend, **no necesariamente en el iPad**; un dispositivo físico necesita acceso de red al backend.
 
 ## Documentación
 
@@ -36,6 +36,10 @@ Flutter (cliente) → FastAPI (API REST y reglas de negocio) → SQLite y archiv
 - [Diagrama UML de casos de uso](docs/diagrams/use-cases.puml)
 - [Secuencia UML de CU03](docs/diagrams/cu03-sequence.puml)
 - [Arquitectura](docs/architecture.md)
+- [Contexto del sistema](docs/diagrams/system-context.puml)
+- [Arquitectura operacional objetivo](docs/operational-target.md)
+- [Instrumentos de evaluación OE1–OE4](docs/quality-evaluation.md)
+- [Evidencias de Iteración 5](docs/evidence/iteration-5/README.md)
 - [Modelo de datos](docs/data-model.md)
 - [Plan inicial de iteraciones](docs/iteration-plan.md)
 - [Decisiones y cambios](docs/decisions.md)
@@ -46,6 +50,9 @@ Flutter (cliente) → FastAPI (API REST y reglas de negocio) → SQLite y archiv
 - [Registro de cambios documentales](CHANGELOG.md)
 
 ## Estado de implementación
+
+La Iteración 5 dispone de pruebas automatizadas para recomendaciones, síntesis, dictado y revisión de imágenes mediante proveedor opcional. La [validación en Device Hub](docs/evidence/iteration-5/manual-check.md), la pertinencia con participantes y la instalación en iPad físico figuran en el registro de esta iteración.
+
 
 La Iteración 4 incorpora la bienvenida y los modos de visualización y administración, la consulta de pictogramas, el visor horizontal de rutinas, y el detalle de dependencias al intentar eliminar un pictograma. La demo utiliza Qwen3 4B Instruct con el perfil `linguistic`, que propone de tres a cinco pasos con revisión humana.
 

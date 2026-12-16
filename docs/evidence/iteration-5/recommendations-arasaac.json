@@ -1,0 +1,35 @@
+{
+  "scenario": "ARASAAC real con vocabulario fijo",
+  "model": null,
+  "http_status": 200,
+  "seconds": 1.051,
+  "result": {
+    "suggestions": [
+      {
+        "external_id": 2348,
+        "label": "pintar",
+        "image_url": "/api/v1/pictograms/arasaac/2348/image",
+        "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+        "keywords": [
+          "pintar",
+          "colorear"
+        ]
+      },
+      {
+        "external_id": 7141,
+        "label": "leer",
+        "image_url": "/api/v1/pictograms/arasaac/7141/image",
+        "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+        "keywords": [
+          "leer"
+        ]
+      }
+    ],
+    "status": "ok"
+  },
+  "catalog_count_before_approval": 0,
+  "approval_status": 201,
+  "stored_image_status": 200,
+  "stored_image_bytes": 10972,
+  "catalog_count_after_approval": 1
+}

@@ -9,7 +9,8 @@
 | RF01.3 | CU01 | CA01.4–CA01.7, CA01.9 | P0 | `ProfilePayload`, validadores de `ProfileEditor`, transacción de `ProfileRepository.save` | Entradas, límites, duplicados y rollback real SQLite | [Pruebas aprobadas](evidence/iteration-1/cu01/acceptance.json); API `89647a9`, Flutter `f81d180` |
 | RF02.1 | CU02 | CA02.1 | P0 | `PictogramScreen`, `Catalog.list` | Búsqueda textual en UI/API | Aprobado automáticamente · [Iteración 2](evidence/iteration-2/results.md) |
 | RF02.2 | CU02 | CA02.2–CA02.3, CA02.10 | P0 | `Catalog`, `ArasaacClient`, `PictogramScreen` | Local primero; ARASAAC real y mock/error | Aprobado automáticamente · [Iteración 2](evidence/iteration-2/results.md) |
-| RF02.3 | CU02 (extensión futura) | Por definir | P2 | ImageGenerator futuro | Calidad visual/integración IA por planificar | Posterior al 60 % |
+| RF02.3 | CU02 | CA02.21–CA02.22 | P2 | `LocalImageGenerator`, `PictogramEditor`, migración 004 | Adaptador HTTP y widgets | Pruebas controladas. Generación real y pertinencia visual pendientes |
+| RF02.10 | CU02 | CA02.20 | P2 | `DictationButton`, `Dictation` iOS | Widgets y API nativa | Widget verificado. Dispositivo pendiente |
 | RF02.4 | CU02 | CA02.5–CA02.6 | P0 | `choosePictogramFile`, `image_format` | Archivo válido, inválido y tamaño máximo | Aprobado automáticamente. Importación de un PNG desde Archivos confirmada por la persona usuaria · [Iteración 2](evidence/iteration-2/results.md) |
 | RF02.5 | CU02 | CA02.4, CA02.7 | P0 | `PictogramEditor`, `PictogramApproval` | No guardar sin confirmación; etiqueta editable | Aprobado automáticamente · [Iteración 2](evidence/iteration-2/results.md) |
 | RF02.6 | CU02 | CA02.8–CA02.9 | P0 | `Catalog`, archivos locales | Persistencia y no duplicado ARASAAC | Aprobado automáticamente · [Iteración 2](evidence/iteration-2/results.md) |
@@ -26,8 +27,8 @@
 | RF03.6 | CU03 | CA03.8–CA03.9, CA03.13, CA03.15 | P0 | `RoutineApproval`, `RoutineRepository.save` | Confirmación, rollback y recuperación | Pruebas automáticas aprobadas. Escenarios manuales aprobados según la persona usuaria · [Iteración 3](evidence/iteration-3/results.md) |
 | RF03.7 | CU03 | CA03.10, CA03.12 | P1 | `RoutineRepository`, `RoutinesScreen` | Editar, borrar, conservar imágenes | Pruebas automáticas aprobadas. Escenarios manuales aprobados según la persona usuaria · [Iteración 3](evidence/iteration-3/results.md) |
 | RF03.8 | CU03 | CA03.11 | P1 | `routine_api.propose`, editor manual de `RoutinesScreen` | IA indisponible → edición manual | Pruebas automáticas aprobadas. Escenarios manuales aprobados según la persona usuaria · [Iteración 3](evidence/iteration-3/results.md) |
-| RF04.1–RF04.3 | CU04 | Por definir | P2 | RecommendationService futuro | Pertinencia ≥70 % tras implementación | Posterior al 60 % |
-| RF05.1–RF05.2 | CU05 | CA-I4.2–CA-I4.3 para la porción visual | P2 | `PictogramScreen` en visualización y `RoutineViewer` | Navegación de catálogo y lectura de secuencias aprobadas | Implementación parcial anticipada · [Iteración 4](evidence/iteration-4/README.md). CU05 integral permanece planificado. |
+| RF04.1–RF04.3 | CU04 | CA04.1–CA04.3 | P2 | `recommendations.recommend`, `RecommendationsScreen`, `PictogramEditor` | API, widgets, ARASAAC real con vocabulario fijo | Regresión aprobada. Inferencia real de CU04 y OE3 pendientes |
+| RF05.1–RF05.2 | CU05 | CA05.1–CA05.2, CA-I4.2–CA-I4.3 | P2 | `PictogramScreen`, `RoutineViewer`, `SpeakLabel`, `SpeechOutput` | Widgets y API nativa | Consulta verificada. Audio en dispositivo pendiente |
 
 ## Refinamientos de la Iteración 4
 
@@ -77,3 +78,7 @@ Para RF01.1–RF01.3 / CA01.1–CA01.10, la [regresión de CU01 con el diseño S
 | RF-I4.5–RF-I4.6 | CA-I4.8 | Sonda de propuesta con Ollama y ARASAAC reales | [Regla de candidatos y latencias](evidence/iteration-4/routine-label-fallback.md). Validación final en Device Hub aprobada según la persona usuaria |
 
 La [regresión del rango 3–5 y revisión de candidatos](evidence/iteration-4/routine-label-fallback.md) amplía CA-I4.6–CA-I4.8. Conserva la verificación de la edición manual de doce pasos y la trazabilidad de las propuestas y sugerencias que requieren revisión.
+
+## Cobertura de la Iteración 5
+
+El [registro de la iteración](evidence/iteration-5/README.md) enlaza commits y resultados por criterio. El [protocolo OE1–OE4](quality-evaluation.md) define medición, referencia y umbrales. La validación manual y la evaluación con participantes se conservan como estados independientes.
