@@ -112,3 +112,8 @@ La migración `003_routines.sql` conserva perfil y catálogo. `routine_step` imp
 ## Iteración 5 · Procedencia de imagen generada
 
 La migración `004_generated_pictograms.sql` añade `pictogram.generation_provider`, nullable, sin recrear tablas. Las filas existentes conservan su valor de `source`. Un pictograma generado se guarda como imagen propia de origen trazable en SQLite (`source=CUSTOM` y `generation_provider=stable-diffusion.cpp`), y la API proyecta `source=AI` y el proveedor. La restricción de la nueva columna impide asignar el proveedor a un recurso ARASAAC. Los bytes solo se escriben mediante la transacción compartida después de la confirmación. Propuestas de imagen y vocabulario son efímeras. La migración mantiene las referencias de pasos y categorías.
+
+
+## Permisos locales de almacenamiento
+
+En macOS los nuevos directorios de entorno e imágenes se crean con permisos de propietario, y los archivos nuevos de SQLite e imágenes tienen modo máximo `0600`. Los permisos previamente definidos para rutas existentes se conservan. La verificación de despliegue debe revisar esas rutas y coordinar las copias de la base y sus archivos. [RNF02 y RNF05](evidence/iteration-5/mvp-validation.md#requisitos-no-funcionales)

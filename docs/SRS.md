@@ -163,3 +163,6 @@ La línea base v0.2 identifica CU04, CU05, dictado y RF02.3 como alcance posteri
 | RF05.1–RF05.2 | Conservar la bienvenida y el acceso por categoría a pictogramas aprobados y rutinas ordenadas. Permitir escuchar cada etiqueta en la interfaz comunicativa, cuando el dispositivo disponga de síntesis. |
 | RF02.10 | Admitir dictado de búsqueda en administración cuando el dispositivo permita reconocimiento en español. Conservar edición, entrada textual, confirmación de búsqueda y manejo de permisos y cancelación. |
 | RF02.3 | Tras consultar el catálogo y ARASAAC, ofrecer generación optativa si los resultados no resuelven la necesidad. Permitir revisión de imagen, etiqueta y categorías, y guardar la procedencia únicamente al aprobar. |
+
+
+La [validación integral del MVP](evidence/iteration-5/mvp-validation.md) registra RF y RNF con evidencia real, controlada y de dispositivo. Los objetivos OE1–OE4 y sus metas permanecen en la sección 7.

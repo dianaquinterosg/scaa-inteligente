@@ -10,7 +10,7 @@
 | Integración API/BD | FastAPI, SQLite, transacciones, persistencia y FKs | `TestClient`/cliente ASGI, BD de test aislada | CU01–CU03 y migraciones probados |
 | Integración servicios externos controlada | Timeout/respuesta/error ARASAAC y adaptador IA | Fakes y transporte HTTP controlado | Error ARASAAC, timeout y salida inválida de Ollama probados |
 | Smoke test REAL | ARASAAC conectado e IA ejecutándose localmente | Script/endpoint manual con evidencias y datos sintéticos | ARASAAC real probado en CU02 y CU03. Inferencia Ollama real probada en CU03 con calidad semántica provisional |
-| Sistema E2E | Flutter→FastAPI→persistencia→consulta | Recorrido manual reproducible y capturas | HTTP CU01–CU03 probado. CU01 tiene aprobación visual y CU02 recorrido en simulador confirmado. Los escenarios manuales de CU03 fueron aprobados según la persona usuaria. T16 sigue pendiente. |
+| Sistema E2E | Flutter→FastAPI→persistencia→consulta | Recorrido manual reproducible y capturas | HTTP CU01–CU03 probado. CU01 tiene aprobación visual y CU02 recorrido en simulador confirmado. Los escenarios manuales de CU03 fueron aprobados según la persona usuaria. La ruta API/SQLite de T16 se verificó durante la validación integral. El recorrido de interfaz sigue pendiente. |
 | Instalación release/demo | Arranque del backend y recorrido en simulador de iPad | [Procedimiento v0.3.0](development-setup.md#demo-v030-en-el-simulador-de-ipad) | API y SQLite demo comprobados. Validación final en Device Hub aprobada |
 
 ## 2. Casos mínimos concretos
@@ -32,7 +32,7 @@
 | T13 | CU03 / CA03.15 | Falla simulada de persistencia deja BD consistente y limpia temporales | Aprobado automáticamente | [CU03](evidence/iteration-3/results.md) |
 | T14 | CU03 / CA03.11 (P1) | IA caída → posibilidad de creación manual; si no se implementa, documentar brecha | Aprobado automáticamente | [CU03](evidence/iteration-3/results.md) |
 | T15 | CU02/CU03 / P1 | Editar/borrar con integridad: imagen usada no se elimina; borrar rutina conserva imagen | Aprobado con una rutina real y comprobación de conservación de imágenes | [CU03](evidence/iteration-3/results.md) |
-| T16 | E2E | Primera configuración → incorporar pictograma → rutina IA → revisar → guardar → recuperar | Sin registro específico del escenario completo | [Validación final en Device Hub](evidence/iteration-4/README.md) |
+| T16 | E2E | Primera configuración → incorporar pictograma → rutina IA → revisar → guardar → recuperar | Flujo API/SQLite ejecutado con servicios reales. Recorrido completo desde Flutter pendiente | [Validación integral](evidence/iteration-5/mvp-validation.md) |
 
 ### Regresión de Iteración 4
 
@@ -88,3 +88,7 @@ OE1/OE2 requieren comparar tareas equivalentes del proceso de referencia y del p
 | I5-06 | CU01–CU05 | Ejecutar regresión de backend, widgets, análisis y comprobación Swift. Recorrer [checklist Device Hub](evidence/iteration-5/manual-check.md). |
 
 [Resultados y pendientes](evidence/iteration-5/README.md) · [Instrumentos reproducibles OE1–OE4](quality-evaluation.md).
+
+## 8. Resultados de validación integral
+
+La [sonda real del MVP](evidence/iteration-5/mvp-validation.md) cubre la generación de CU03 y CU04, confirmación explícita, persistencia, recuperación y conflicto referencial con SQLite temporal. Complementa las pruebas controladas de fallos y los resultados previos. I5-03 e I5-04 requieren ejecución nativa en el dispositivo, e I5-05 requiere un proveedor real. Registrar la condición de cada escenario con el [checklist](evidence/iteration-5/manual-check.md). OE1–OE4 se miden con el [protocolo de evaluación](quality-evaluation.md).

@@ -7,6 +7,8 @@
 - Dictado editable en búsqueda de pictogramas y descripción de rutinas, según disponibilidad del reconocimiento local de iOS.
 - Adaptador optativo para generar propuestas de pictogramas y migración aditiva para conservar el origen. Validación con un modelo de imágenes real pendiente.
 - Revisión UML, decisión de inferencia local, arquitectura operacional objetivo e instrumentos reproducibles OE1–OE4.
+- Validación real de recomendaciones y rutinas con Qwen3 4B Instruct por CPU, ARASAAC y SQLite temporal. La aceptación en iPad y la generación real de imágenes quedan pendientes.
+- Los nuevos directorios de entorno e imágenes y sus archivos de datos restringen el acceso al propietario.
 
 [Evidencias de Iteración 5](docs/evidence/iteration-5/README.md)
 

@@ -1,5 +1,7 @@
 # Iteración 5 · Flujos del MVP y revisión de calidad
 
+La [validación integral posterior](mvp-validation.md) añade ejecución real de Ollama por CPU para CU04 y CU03, regresión y un registro actualizado de pendientes. Los resultados de implementación inicial se conservan a continuación.
+
 ## Alcance y estado
 
 | Funcionalidad | Criterios | Implementación | Evidencia y límite |

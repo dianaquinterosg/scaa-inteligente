@@ -40,6 +40,7 @@ Flutter (cliente) → FastAPI (API REST y reglas de negocio) → SQLite y archiv
 - [Arquitectura operacional objetivo](docs/operational-target.md)
 - [Instrumentos de evaluación OE1–OE4](docs/quality-evaluation.md)
 - [Evidencias de Iteración 5](docs/evidence/iteration-5/README.md)
+- [Verificación integral y guía para Device Hub](docs/evidence/iteration-5/mvp-validation.md)
 - [Modelo de datos](docs/data-model.md)
 - [Plan inicial de iteraciones](docs/iteration-plan.md)
 - [Decisiones y cambios](docs/decisions.md)
@@ -51,7 +52,7 @@ Flutter (cliente) → FastAPI (API REST y reglas de negocio) → SQLite y archiv
 
 ## Estado de implementación
 
-La Iteración 5 dispone de pruebas automatizadas para recomendaciones, síntesis, dictado y revisión de imágenes mediante proveedor opcional. La [validación en Device Hub](docs/evidence/iteration-5/manual-check.md), la pertinencia con participantes y la instalación en iPad físico figuran en el registro de esta iteración.
+La validación del MVP registró generación real de recomendaciones y rutinas con Qwen3 4B Instruct por CPU, ARASAAC real y recuperación desde SQLite. Síntesis y dictado cuentan con pruebas de widgets y comprobación del código nativo. La validación en dispositivo, la generación con un modelo de imágenes y las mediciones OE1–OE4 siguen pendientes. [Estado por requisito y evidencias](docs/evidence/iteration-5/mvp-validation.md)
 
 
 La Iteración 4 incorpora la bienvenida y los modos de visualización y administración, la consulta de pictogramas, el visor horizontal de rutinas, y el detalle de dependencias al intentar eliminar un pictograma. La demo utiliza Qwen3 4B Instruct con el perfil `linguistic`, que propone de tres a cinco pasos con revisión humana.

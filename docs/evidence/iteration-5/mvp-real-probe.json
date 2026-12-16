@@ -1,0 +1,530 @@
+{
+  "model": "qwen3:4b-instruct",
+  "routine_prompt_profile": "linguistic",
+  "ollama_url": "http://127.0.0.1:11445",
+  "initial_profile_status": 404,
+  "cu04": {
+    "profiles": {
+      "higiene": {
+        "http_status": 200,
+        "seconds": 7.074,
+        "result": {
+          "suggestions": [
+            {
+              "external_id": 8389,
+              "label": "burbuja",
+              "image_url": "/api/v1/pictograms/arasaac/8389/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+              "keywords": [
+                "burbuja",
+                "pompa de jabón"
+              ]
+            },
+            {
+              "external_id": 9830,
+              "label": "manos",
+              "image_url": "/api/v1/pictograms/arasaac/9830/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+              "keywords": [
+                "manos"
+              ]
+            },
+            {
+              "external_id": 2694,
+              "label": "cepillo",
+              "image_url": "/api/v1/pictograms/arasaac/2694/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+              "keywords": [
+                "cepillo",
+                "cepillo de dientes",
+                "cepillo dental"
+              ]
+            },
+            {
+              "external_id": 6479,
+              "label": "dormir",
+              "image_url": "/api/v1/pictograms/arasaac/6479/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+              "keywords": [
+                "dormir"
+              ]
+            },
+            {
+              "external_id": 6929,
+              "label": "baño",
+              "image_url": "/api/v1/pictograms/arasaac/6929/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+              "keywords": [
+                "cuarto de baño",
+                "baño"
+              ]
+            }
+          ],
+          "status": "ok"
+        }
+      },
+      "escuela": {
+        "http_status": 200,
+        "seconds": 5.953,
+        "result": {
+          "suggestions": [
+            {
+              "external_id": 8088,
+              "label": "dibujar",
+              "image_url": "/api/v1/pictograms/arasaac/8088/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+              "keywords": [
+                "dibujar"
+              ]
+            },
+            {
+              "external_id": 7141,
+              "label": "leer",
+              "image_url": "/api/v1/pictograms/arasaac/7141/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+              "keywords": [
+                "leer"
+              ]
+            },
+            {
+              "external_id": 16743,
+              "label": "jugar al fútbol",
+              "image_url": "/api/v1/pictograms/arasaac/16743/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+              "keywords": [
+                "fútbol",
+                "jugar al fútbol"
+              ]
+            }
+          ],
+          "status": "ok"
+        }
+      },
+      "juego": {
+        "http_status": 200,
+        "seconds": 5.34,
+        "result": {
+          "suggestions": [
+            {
+              "external_id": 26403,
+              "label": "rompecabezas",
+              "image_url": "/api/v1/pictograms/arasaac/26403/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+              "keywords": [
+                "rompecabezas"
+              ]
+            },
+            {
+              "external_id": 7202,
+              "label": "perro",
+              "image_url": "/api/v1/pictograms/arasaac/7202/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+              "keywords": [
+                "perro",
+                "can",
+                "perra"
+              ]
+            },
+            {
+              "external_id": 4935,
+              "label": "bloques",
+              "image_url": "/api/v1/pictograms/arasaac/4935/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+              "keywords": [
+                "bloques de construcción",
+                "construcciones",
+                "bloques",
+                "juego de construcciones"
+              ]
+            },
+            {
+              "external_id": 2872,
+              "label": "ordenar",
+              "image_url": "/api/v1/pictograms/arasaac/2872/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+              "keywords": [
+                "ordenar"
+              ]
+            },
+            {
+              "external_id": 4694,
+              "label": "merendar",
+              "image_url": "/api/v1/pictograms/arasaac/4694/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+              "keywords": [
+                "merendar"
+              ]
+            },
+            {
+              "external_id": 29951,
+              "label": "pasear",
+              "image_url": "/api/v1/pictograms/arasaac/29951/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+              "keywords": [
+                "pasear"
+              ]
+            }
+          ],
+          "status": "ok"
+        }
+      }
+    },
+    "profile_without_context": {
+      "http_status": 200,
+      "seconds": 0.002,
+      "result": {
+        "suggestions": [],
+        "status": "no_context"
+      }
+    },
+    "empty_context_skips_inference": true,
+    "catalog_before_approval": 0,
+    "unconfirmed_status": 422,
+    "approval": {
+      "http_status": 201,
+      "seconds": 0.855,
+      "result": {
+        "id": 1,
+        "label": "burbuja",
+        "source": "ARASAAC",
+        "external_id": 8389,
+        "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+        "category_ids": [],
+        "image_url": "/api/v1/pictograms/1/image"
+      }
+    },
+    "catalog_after_approval": 1,
+    "duplicate_approval_status": 409,
+    "repeat_with_catalogued_suggestion": {
+      "http_status": 200,
+      "seconds": 12.795,
+      "result": {
+        "suggestions": [
+          {
+            "external_id": 9830,
+            "label": "manos",
+            "image_url": "/api/v1/pictograms/arasaac/9830/image",
+            "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+            "keywords": [
+              "manos"
+            ]
+          },
+          {
+            "external_id": 2694,
+            "label": "cepillo",
+            "image_url": "/api/v1/pictograms/arasaac/2694/image",
+            "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+            "keywords": [
+              "cepillo",
+              "cepillo de dientes",
+              "cepillo dental"
+            ]
+          },
+          {
+            "external_id": 6479,
+            "label": "dormir",
+            "image_url": "/api/v1/pictograms/arasaac/6479/image",
+            "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+            "keywords": [
+              "dormir"
+            ]
+          },
+          {
+            "external_id": 6929,
+            "label": "baño",
+            "image_url": "/api/v1/pictograms/arasaac/6929/image",
+            "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+            "keywords": [
+              "cuarto de baño",
+              "baño"
+            ]
+          }
+        ],
+        "status": "ok"
+      }
+    },
+    "approved_reference_repeated": false
+  },
+  "cu01_cu02_cu03": {
+    "catalog_search": {
+      "local": 0,
+      "remote_status": "available"
+    },
+    "stored_image_status": 200,
+    "stored_image_source": "ARASAAC",
+    "category_contains_reference": true,
+    "catalog_before_proposal": 2,
+    "proposal": {
+      "http_status": 200,
+      "seconds": 9.082,
+      "result": {
+        "description": "Lavarse las manos",
+        "name": "Lavar las manos",
+        "steps": [
+          {
+            "order": 1,
+            "label": "echar el jabón",
+            "search_term": "echar el jabón",
+            "association": "arasaac",
+            "candidates": [
+              {
+                "external_id": 37409,
+                "label": "echar jabón",
+                "image_url": "/api/v1/pictograms/arasaac/37409/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              },
+              {
+                "external_id": 39211,
+                "label": "echar jabón",
+                "image_url": "/api/v1/pictograms/arasaac/39211/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              },
+              {
+                "external_id": 35729,
+                "label": "echar jabón",
+                "image_url": "/api/v1/pictograms/arasaac/35729/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              }
+            ],
+            "selected": {
+              "external_id": 37409,
+              "label": "echar jabón",
+              "image_url": "/api/v1/pictograms/arasaac/37409/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+            },
+            "approved": false
+          },
+          {
+            "order": 2,
+            "label": "lavar las manos",
+            "search_term": "lavar las manos",
+            "association": "arasaac",
+            "candidates": [
+              {
+                "external_id": 8975,
+                "label": "lavar las manos",
+                "image_url": "/api/v1/pictograms/arasaac/8975/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              }
+            ],
+            "selected": {
+              "external_id": 8975,
+              "label": "lavar las manos",
+              "image_url": "/api/v1/pictograms/arasaac/8975/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+            },
+            "approved": false
+          },
+          {
+            "order": 3,
+            "label": "secar las manos",
+            "search_term": "secar las manos",
+            "association": "arasaac",
+            "candidates": [
+              {
+                "external_id": 30520,
+                "label": "secar",
+                "image_url": "/api/v1/pictograms/arasaac/30520/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              },
+              {
+                "external_id": 37049,
+                "label": "secar",
+                "image_url": "/api/v1/pictograms/arasaac/37049/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              }
+            ],
+            "selected": {
+              "external_id": 30520,
+              "label": "secar",
+              "image_url": "/api/v1/pictograms/arasaac/30520/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+            },
+            "approved": false
+          }
+        ]
+      }
+    },
+    "catalog_after_proposal": 2,
+    "routines_after_proposal": 0,
+    "confirmation_source": "Propuesta con selección en todos los pasos; aprobación de prueba",
+    "stored_routine": {
+      "id": 1,
+      "name": "Lavar las manos",
+      "description": "Lavarse las manos",
+      "steps": [
+        {
+          "order": 1,
+          "label": "echar el jabón",
+          "pictogram": {
+            "id": 3,
+            "label": "echar jabón",
+            "source": "ARASAAC",
+            "external_id": 37409,
+            "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+            "category_ids": [],
+            "image_url": "/api/v1/pictograms/3/image"
+          }
+        },
+        {
+          "order": 2,
+          "label": "lavar las manos",
+          "pictogram": {
+            "id": 4,
+            "label": "lavar las manos",
+            "source": "ARASAAC",
+            "external_id": 8975,
+            "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+            "category_ids": [],
+            "image_url": "/api/v1/pictograms/4/image"
+          }
+        },
+        {
+          "order": 3,
+          "label": "secar las manos",
+          "pictogram": {
+            "id": 5,
+            "label": "secar",
+            "source": "ARASAAC",
+            "external_id": 30520,
+            "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA",
+            "category_ids": [],
+            "image_url": "/api/v1/pictograms/5/image"
+          }
+        }
+      ]
+    },
+    "referential_conflict": {
+      "http_status": 409,
+      "seconds": 0.004,
+      "result": {
+        "detail": {
+          "message": "Retira este pictograma de las rutinas que lo usan antes de eliminarlo.",
+          "code": "pictogram_in_use",
+          "routines": [
+            {
+              "id": 1,
+              "name": "Lavar las manos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "restart": {
+    "health_status": 200,
+    "profile_preserved": true,
+    "routine_preserved": true
+  },
+  "sqlite": {
+    "schema": 4,
+    "integrity": "ok",
+    "foreign_key_violations": 0
+  },
+  "ollama_calls": [
+    {
+      "input": {
+        "interests": [
+          "jugar con burbujas",
+          "cantar"
+        ],
+        "activities": [
+          "lavarse las manos",
+          "cepillarse los dientes"
+        ],
+        "frequent_routines": [
+          "prepararse para dormir",
+          "bañarse"
+        ]
+      },
+      "http_status": 200,
+      "done": true,
+      "output": "{\n  \"labels\": [\n    \"burbuja\",\n    \"canto\",\n    \"manos\",\n    \"cepillo\",\n    \"dormir\",\n    \"baño\"\n  ]\n}",
+      "total_duration_seconds": 5.152,
+      "load_duration_seconds": 0.001,
+      "eval_duration_seconds": 2.971
+    },
+    {
+      "input": {
+        "interests": [
+          "dibujar",
+          "leer"
+        ],
+        "activities": [
+          "pintar con acuarelas",
+          "jugar al fútbol"
+        ],
+        "frequent_routines": [
+          "preparar la mochila",
+          "tomar desayuno"
+        ]
+      },
+      "http_status": 200,
+      "done": true,
+      "output": "{\n  \"labels\": [\n    \"dibujar\",\n    \"leer\",\n    \"pintar con acuarelas\",\n    \"jugar al fútbol\",\n    \"preparar la mochila\",\n    \"tomar desayuno\"\n  ]\n}",
+      "total_duration_seconds": 4.252,
+      "load_duration_seconds": 0.001,
+      "eval_duration_seconds": 3.453
+    },
+    {
+      "input": {
+        "interests": [
+          "rompecabezas",
+          "animales"
+        ],
+        "activities": [
+          "jugar con bloques",
+          "ordenar juguetes"
+        ],
+        "frequent_routines": [
+          "merendar",
+          "pasear al perro"
+        ]
+      },
+      "http_status": 200,
+      "done": true,
+      "output": "{\n  \"labels\": [\n    \"rompecabezas\",\n    \"perro\",\n    \"bloques\",\n    \"ordenar\",\n    \"merendar\",\n    \"pasear\"\n  ]\n}",
+      "total_duration_seconds": 3.722,
+      "load_duration_seconds": 0.001,
+      "eval_duration_seconds": 3.002
+    },
+    {
+      "input": {
+        "interests": [
+          "jugar con burbujas",
+          "cantar"
+        ],
+        "activities": [
+          "lavarse las manos",
+          "cepillarse los dientes"
+        ],
+        "frequent_routines": [
+          "prepararse para dormir",
+          "bañarse"
+        ]
+      },
+      "http_status": 200,
+      "done": true,
+      "output": "{\n  \"labels\": [\n    \"burbuja\",\n    \"canto\",\n    \"manos\",\n    \"cepillo\",\n    \"dormir\",\n    \"baño\"\n  ]\n}",
+      "total_duration_seconds": 10.782,
+      "load_duration_seconds": 0.002,
+      "eval_duration_seconds": 6.71
+    },
+    {
+      "input": {
+        "description": "Lavarse las manos",
+        "context": {
+          "activities": [
+            "lavarse las manos"
+          ]
+        }
+      },
+      "http_status": 200,
+      "done": true,
+      "output": "{\"name\":\"Lavar las manos\",\"steps\":[{\"label\":\"echar el jabón\",\"order\":1},{\"label\":\"lavar las manos\",\"order\":2},{\"label\":\"secar las manos\",\"order\":3}]}",
+      "total_duration_seconds": 8.287,
+      "load_duration_seconds": 0.001,
+      "eval_duration_seconds": 2.751
+    }
+  ]
+}

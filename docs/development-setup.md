@@ -253,3 +253,70 @@ curl -fsS "$SCAA_IMAGE_PROVIDER_URL/sdcpp/v1/models/status"
 ```
 
 La base aplica la migración 004 al arrancar. Antes de usar un directorio existente, conservar copia de la base y sus imágenes si se necesita volver a un backend anterior. Desde Pictogramas, abrir resultados de ARASAAC después de revisar el catálogo local y seleccionar **Ningún resultado me sirve · Generar con IA**. La opción aparece cuando se configuró el proveedor y la búsqueda externa respondió. Revisar la imagen, etiqueta y categorías y confirmar la incorporación al catálogo.
+
+## Validación integral del MVP
+
+Ejecutar desde Terminal del sistema en la raíz del proyecto. Abrir Ollama y comprobar el endpoint habitual antes de la sonda con SQLite temporal.
+
+```sh
+cd /Users/diana/Documents/Codex/scaa-inteligente
+open -a Ollama
+curl -fsS http://127.0.0.1:11434/api/version
+mkdir -p work/mvp-closure
+PYTHONPATH=backend .venv/bin/python backend/scripts/probe_mvp.py \
+  > work/mvp-closure/probe-mvp.json
+```
+
+Si falla la carga de Metal, comprobar el resultado desde Terminal del sistema y revisar [el registro del servidor de Ollama](https://docs.ollama.com/troubleshooting). En un puerto separado puede repetirse la configuración probada por CPU, conservando el modelo y los parámetros del producto. En una terminal dedicada:
+
+```sh
+OLLAMA_HOST=127.0.0.1:11445 OLLAMA_MODELS="$HOME/.ollama/models" \
+  OLLAMA_NOPRUNE=true OLLAMA_NO_CLOUD=1 OLLAMA_LLM_LIBRARY=cpu \
+  LLAMA_ARG_DEVICE=none LLAMA_ARG_KV_OFFLOAD=0 \
+  /Applications/Ollama.app/Contents/Resources/ollama serve
+```
+
+En una segunda terminal, desde la raíz:
+
+```sh
+PYTHONPATH=backend .venv/bin/python backend/scripts/probe_mvp.py \
+  --ollama-url http://127.0.0.1:11445 > work/mvp-closure/probe-mvp-cpu.json
+```
+
+Para verificar la interfaz, seguir la [puesta en marcha con datos temporales](#validar-la-iteración-5-en-el-simulador) y el [checklist](evidence/iteration-5/manual-check.md). Si el backend de prueba usa la instancia CPU, sustituir su `OLLAMA_BASE_URL` por `http://127.0.0.1:11445`. Para comprobar los permisos de un entorno existente, revisar quién puede acceder a sus directorios de datos, SQLite e imágenes antes de exponer el backend a otro dispositivo. El desarrollo local utiliza loopback.
+
+### Ensayo con Stable Diffusion 1.5
+
+Candidato de validación local para Apple Silicon. Revisar la [licencia del checkpoint](https://huggingface.co/Comfy-Org/stable-diffusion-1.5) y autorizar la descarga de aproximadamente 2,18 GB antes de ejecutar. Guardar servidor, checkpoint e imágenes de prueba en `work/`.
+
+```sh
+scaa_sd="$PWD/work/mvp-closure/stable-diffusion"
+mkdir -p "$scaa_sd/bin" "$scaa_sd/models/checkpoints"
+curl -fL --retry 2 -o "$scaa_sd/server.zip" \
+  'https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1248-c48ce01/sd-master-c48ce01-bin-Darwin-macOS-26.7.3-arm64.zip'
+curl -fL --retry 2 -o "$scaa_sd/models/checkpoints/v1-5-fp16.safetensors" \
+  'https://huggingface.co/Comfy-Org/stable-diffusion-1.5/resolve/main/v1-5-pruned-emaonly-fp16.safetensors'
+(
+  cd "$scaa_sd"
+  printf '%s\n' \
+    '433e0b33288585e8db454cf8800b99713cc50ce34ced434c72a74e81e8070e55  server.zip' \
+    'e9476a13728cd75d8279f6ec8bad753a66a1957ca375a1464dc63b37db6e3916  models/checkpoints/v1-5-fp16.safetensors' \
+    | shasum -a 256 -c - &&
+  ditto -x -k server.zip bin
+)
+"$scaa_sd/bin/sd-server" --version
+```
+
+En una terminal dedicada, arrancar el proveedor con el modelo local. Comenzar por Metal desde la sesión normal de macOS. Si el backend de Metal no está disponible, probar `--backend cpu` y medir el tiempo efectivo. Mantener el endpoint en loopback.
+
+```sh
+"$scaa_sd/bin/sd-server" \
+  --listen-ip 127.0.0.1 --listen-port 1234 \
+  --model-dir "$scaa_sd/models" --output-dir "$scaa_sd/output" \
+  --model "$scaa_sd/models/checkpoints/v1-5-fp16.safetensors" \
+  --backend metal
+```
+
+Confirmar que `curl -fsS http://127.0.0.1:1234/sdcpp/v1/models/status` devuelve un modelo configurado. Añadir `SCAA_IMAGE_PROVIDER_URL=http://127.0.0.1:1234` y `SCAA_IMAGE_TIMEOUT=120` a las variables del backend temporal de pruebas. Ejecutar I5-M05 con conceptos sintéticos, por ejemplo «taza azul con asa amarilla». Medir primero con Ollama sin un modelo residente y luego con Qwen3 residente. Registrar modelo, dispositivo, carga, latencia, pertinencia, defectos visuales y resultado de cancelar o aprobar. Usar una prueba independiente con `SCAA_IMAGE_TIMEOUT=1` para comprobar expiración y recuperación.
+
+[Distribución estable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1248-c48ce01) · [Guía del servidor](https://github.com/leejet/stable-diffusion.cpp/blob/master/examples/server/README.md)

@@ -157,3 +157,8 @@ El [diagrama de contexto](diagrams/system-context.puml) representa el sistema in
 **CU05 y dictado.** Flutter usa canales de plataforma con Speech y AVFoundation para dictar en español de España y reproducir etiquetas. La modalidad de dictado conserva el campo textual y los controles habituales de envío. La reproducción está disponible en modo visualización sin mutaciones de API. La administración continúa siendo una separación de interfaz.
 
 **RF02.3.** El generador de imágenes es independiente de Ollama. El [ADR-027](decisions.md#adr-027--habilitar-generación-de-imágenes-mediante-adaptador-optativo) y el [procedimiento](development-setup.md#proveedor-optativo-de-imágenes-ia) describen activación y requisitos de verificación. Los artefactos generados requieren revisión de imagen, etiqueta, categorías y origen antes de incorporarse.
+
+
+## Validación operacional del MVP
+
+Qwen3 4B Instruct ejecutó CU04 y CU03 con el motor Ollama en un proceso de prueba por CPU. Una sonda Swift independiente confirmó que la sesión de ejecución no obtuvo un dispositivo Metal. La configuración de proceso de la sonda se documenta por separado de los parámetros funcionales del modelo. El backend crea los nuevos directorios y archivos de datos con acceso restringido al propietario. El acceso desde un iPad físico requiere definir el alcance de red del despliegue, según RNF02 y RNF03. [Evidencia y límites operacionales](evidence/iteration-5/mvp-validation.md)

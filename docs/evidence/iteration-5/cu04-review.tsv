@@ -1,0 +1,15 @@
+perfil_sintetico	etiqueta	arasaac_id	revision_tecnica	observacion
+higiene	burbuja	8389	utilizable	Representa el juego con burbujas
+higiene	manos	9830	utilizable	Representa las manos en el contexto de higiene
+higiene	cepillo	2694	utilizable	Se ve un cepillo de dientes
+higiene	dormir	6479	utilizable	Representa la acción de dormir
+higiene	baño	6929	revisar	Muestra la puerta de un aseo y el contexto incluye bañarse
+escuela	dibujar	8088	utilizable	Representa dibujar con lápiz
+escuela	leer	7141	utilizable	Representa leer un libro
+escuela	jugar al fútbol	16743	utilizable	Representa el juego con balón
+juego	rompecabezas	26403	revisar	Representa un cubo de piezas con colores; conviene verificar qué tipo reconoce la persona usuaria
+juego	perro	7202	utilizable	Representa al perro de la rutina de paseo
+juego	bloques	4935	utilizable	Representa bloques de construcción
+juego	ordenar	2872	utilizable	Ordenar bloques es coherente con ordenar juguetes
+juego	merendar	4694	utilizable	Representa una merienda
+juego	pasear	29951	revisar	El paseo se entiende pero no aparece el perro de la rutina

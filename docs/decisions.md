@@ -71,3 +71,8 @@ En iOS, Speech transcribe únicamente cuando se puede exigir reconocimiento en d
 ## ADR-027 · Habilitar generación de imágenes mediante adaptador optativo
 
 El backend acepta únicamente un `sd-server` local explícitamente configurado y usa su contrato de trabajos cancelables. Cada propuesta pasa por el editor de CU02. La aprobación valida la prueba de origen emitida por el backend para esos bytes y guarda la imagen con su proveedor. La prueba de origen vive durante el proceso de FastAPI. La activación requiere modelo y licencia revisados, más evidencia de memoria, latencia y pertinencia visual en el hardware objetivo. [API oficial de stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp/blob/master/examples/server/api.md)
+
+
+## ADR-028 · Restringir el acceso a nuevos datos locales
+
+Crear los directorios de entorno y de imágenes con modo máximo `0700` y los archivos nuevos de SQLite e imágenes con modo máximo `0600` en macOS. Mantener las transacciones, las claves foráneas y la unidad de escritura de catálogo y rutinas. Verificar los permisos de directorios existentes como procedimiento de despliegue. El acceso HTTP fuera de loopback requiere protección de red acorde al entorno. [Pruebas y procedimiento](evidence/iteration-5/mvp-validation.md#requisitos-no-funcionales)

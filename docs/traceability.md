@@ -27,7 +27,7 @@
 | RF03.6 | CU03 | CA03.8–CA03.9, CA03.13, CA03.15 | P0 | `RoutineApproval`, `RoutineRepository.save` | Confirmación, rollback y recuperación | Pruebas automáticas aprobadas. Escenarios manuales aprobados según la persona usuaria · [Iteración 3](evidence/iteration-3/results.md) |
 | RF03.7 | CU03 | CA03.10, CA03.12 | P1 | `RoutineRepository`, `RoutinesScreen` | Editar, borrar, conservar imágenes | Pruebas automáticas aprobadas. Escenarios manuales aprobados según la persona usuaria · [Iteración 3](evidence/iteration-3/results.md) |
 | RF03.8 | CU03 | CA03.11 | P1 | `routine_api.propose`, editor manual de `RoutinesScreen` | IA indisponible → edición manual | Pruebas automáticas aprobadas. Escenarios manuales aprobados según la persona usuaria · [Iteración 3](evidence/iteration-3/results.md) |
-| RF04.1–RF04.3 | CU04 | CA04.1–CA04.3 | P2 | `recommendations.recommend`, `RecommendationsScreen`, `PictogramEditor` | API, widgets, ARASAAC real con vocabulario fijo | Regresión aprobada. Inferencia real de CU04 y OE3 pendientes |
+| RF04.1–RF04.3 | CU04 | CA04.1–CA04.3 | P2 | `recommendations.recommend`, `RecommendationsScreen`, `PictogramEditor` | API, widgets, ARASAAC real con vocabulario fijo | Regresión aprobada y Ollama real por CPU con ARASAAC para tres perfiles. Recorrido UI y OE3 pendientes. [Validación](evidence/iteration-5/mvp-validation.md) |
 | RF05.1–RF05.2 | CU05 | CA05.1–CA05.2, CA-I4.2–CA-I4.3 | P2 | `PictogramScreen`, `RoutineViewer`, `SpeakLabel`, `SpeechOutput` | Widgets y API nativa | Consulta verificada. Audio en dispositivo pendiente |
 
 ## Refinamientos de la Iteración 4
@@ -82,3 +82,6 @@ La [regresión del rango 3–5 y revisión de candidatos](evidence/iteration-4/r
 ## Cobertura de la Iteración 5
 
 El [registro de la iteración](evidence/iteration-5/README.md) enlaza commits y resultados por criterio. El [protocolo OE1–OE4](quality-evaluation.md) define medición, referencia y umbrales. La validación manual y la evaluación con participantes se conservan como estados independientes.
+
+
+La [validación integral del MVP](evidence/iteration-5/mvp-validation.md#requisitos-no-funcionales) registra también el estado de RNF01–RNF05, el tipo de evidencia y las condiciones pendientes. Las aprobaciones de incrementos anteriores se mantienen en sus registros.
