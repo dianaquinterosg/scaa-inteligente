@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../backend_client.dart';
 import '../design/scaa_components.dart';
 import '../design/scaa_theme.dart';
+import '../voice/speech_output.dart';
 import 'catalog_api.dart';
 import 'catalog_controls.dart';
 import 'category_screen.dart';
@@ -342,6 +343,7 @@ class _PictogramScreenState extends State<PictogramScreen> {
                       items: _local,
                       store: widget.store,
                       action: widget.administration ? 'Abrir' : null,
+                      speak: !widget.administration,
                       onSelect: enabled && widget.administration
                           ? (item) => _review(item: item)
                           : null,
@@ -421,11 +423,13 @@ class _PictogramGrid extends StatelessWidget {
     required this.store,
     required this.action,
     required this.onSelect,
+    this.speak = false,
   });
 
   final List<Pictogram> items;
   final CatalogStore store;
   final String? action;
+  final bool speak;
   final ValueChanged<Pictogram>? onSelect;
 
   @override
@@ -453,6 +457,7 @@ class _PictogramGrid extends StatelessWidget {
                       ),
                       const SizedBox(height: ScaaLayout.small),
                       Text(item.label, textAlign: TextAlign.center),
+                      if (speak) Center(child: SpeakLabel(label: item.label)),
                       if (action != null) ...[
                         const SizedBox(height: ScaaLayout.small),
                         OutlinedButton(

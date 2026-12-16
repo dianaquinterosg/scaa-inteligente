@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaa_inteligente/main.dart';
 import 'package:scaa_inteligente/pictograms/catalog_api.dart';
@@ -36,6 +37,21 @@ Future<void> press(WidgetTester tester, String text) async {
 }
 
 void main() {
+  final speech = <String>[];
+  const channel = MethodChannel('scaa/speech_output');
+  setUp(() {
+    speech.clear();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async {
+          expect(call.method, 'speak');
+          speech.add(call.arguments as String);
+          return null;
+        });
+  });
+  tearDown(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, null);
+  });
   for (final size in [
     const Size(1180, 820),
     const Size(820, 1180),
@@ -163,6 +179,9 @@ void main() {
       expect(catalog.lastFilter, 1);
       expect(find.text('Jabón'), findsOneWidget);
       expect(find.text('Mesa'), findsNothing);
+      await tester.tap(find.byTooltip('Escuchar Jabón'));
+      await tester.pumpAndSettle();
+      expect(speech, ['Jabón']);
       expect(catalog.searchCalls, 0);
       await tester.pageBack();
       await tester.pumpAndSettle();
@@ -170,6 +189,7 @@ void main() {
       await press(tester, 'Cancelar');
       await press(tester, 'Pictogramas');
       expect(find.text('Abrir'), findsWidgets);
+      expect(find.byTooltip('Escuchar Jabón'), findsNothing);
       expect(find.text('Importar imagen'), findsOneWidget);
       expect(find.text('Administrar categorías'), findsOneWidget);
       await tester.tap(find.byTooltip('Volver a visualización'));
@@ -223,6 +243,11 @@ void main() {
           } else {
             expect(scroll.controller!.position.maxScrollExtent, 0);
           }
+          final play = find.byTooltip('Escuchar Acción $count');
+          await tester.ensureVisible(play);
+          await tester.tap(play);
+          await tester.pumpAndSettle();
+          expect(speech, ['Acción $count']);
           expect(tester.takeException(), isNull);
           expect(
             routines.generateCalls + routines.saveCalls + routines.deleted,

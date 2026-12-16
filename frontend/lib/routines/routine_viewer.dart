@@ -4,6 +4,7 @@ import '../design/scaa_components.dart';
 import '../design/scaa_theme.dart';
 import '../pictograms/catalog_api.dart';
 import '../pictograms/pictogram_image.dart';
+import '../voice/speech_output.dart';
 import 'routine_api.dart';
 
 class RoutineViewer extends StatefulWidget {
@@ -118,6 +119,7 @@ class _RoutineViewerState extends State<RoutineViewer> {
                                         textAlign: TextAlign.center,
                                         style: theme.textTheme.titleLarge,
                                       ),
+                                      SpeakLabel(label: step.label),
                                     ],
                                   ),
                                 ),
