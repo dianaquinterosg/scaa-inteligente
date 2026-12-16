@@ -34,3 +34,9 @@ Las metas se conservan según el [SRS v0.2](SRS.md). Los resultados se registran
 - Calcular `100 × tareas completadas sin asistencia / tareas válidamente intentadas` y desglosar por perfil, tarea y orientación. **Meta:** ≥80 % de tareas completadas sin asistencia.
 
 Registrar duración como métrica de tarea, junto con todas las observaciones que expliquen diferencias. Las pruebas automatizadas del producto verifican comportamiento y estructura. Esta evaluación mide resultados con personas y tareas comparables.
+
+## Evaluación preliminar del incremento funcional
+
+La [evaluación cuantitativa](evidence/iteration-5/quality/README.md) conserva los objetivos y añade un contraste externo mediante rutas nativas de TD Snap v1.42. Los recorridos internos del instrumento se informan por separado. La [matriz por escenario](evidence/iteration-5/quality/comparison.tsv) distingue análisis lógico, evidencia real de API, tiempos técnicos y casos excluidos. El [resumen ejecutivo](evidence/iteration-5/quality/executive-summary.md) recoge los resultados y condiciones de interpretación.
+
+Para completar la medición, usar el [protocolo de recorridos](evidence/iteration-5/quality/procedures.md), la ficha general y las [tareas OE4](evidence/iteration-5/quality/oe4-tasks.md). Mantener la mediana y el rango de reducciones pareadas por dimensión. La validez de interfaz, la clasificación técnica de recomendaciones y las latencias del backend complementan la evaluación con personas.

@@ -1,0 +1,40 @@
+{
+  "pictograms": {
+    "P1": [2462, "manzana"],
+    "P2": [2694, "cepillo"],
+    "P3": [2475, "mochila"],
+    "P4": [2522, "pijama"]
+  },
+  "routines": {
+    "R1": [
+      ["echar el jabón", 37409, "echar jabón", "echar jabón"],
+      ["lavar las manos", 8975, "lavar las manos", "lavar las manos"],
+      ["aclarar las manos", 8975, "lavar las manos", "lavar las manos"],
+      ["secar las manos", 30520, "secar", "secar las manos"]
+    ],
+    "R2": [
+      ["echar la pasta de dientes", 30087, "echar pasta de dientes", "echar pasta de dientes"],
+      ["lavar los dientes", 27489, "cepillar los dientes", "cepillar los dientes"],
+      ["enjuagar la boca", 8560, "enjuagar la boca", "enjuagar la boca"],
+      ["guardar el cepillo", 36542, "guardar el cepillo", "guardar el cepillo"]
+    ],
+    "R3": [
+      ["poner el pijama", 2522, "pijama", "pijama"],
+      ["cepillar los dientes", 27489, "cepillar los dientes", "cepillar los dientes"],
+      ["acostar", 6027, "acostar", "acostar"],
+      ["apagar la luz", 8027, "apagar la luz", "apagar la luz"]
+    ],
+    "R4": [
+      ["sentar en el váter", 10177, "sentar en el váter", "sentar en el váter"],
+      ["orinar", 35211, "hacer pis sentado", "orinar sentado"],
+      ["tirar de la cadena", 10184, "tirar de la cadena", "tirar de la cadena"],
+      ["lavar las manos", 8975, "lavar las manos", "lavar las manos"]
+    ],
+    "R5": [
+      ["recoger los juguetes", 8680, "recoger los juguetes", "recoger los juguetes"],
+      ["clasificar los juguetes", 37361, "clasificar", "clasificar"],
+      ["guardar los juguetes", 8680, "recoger los juguetes", "guardar los juguetes"],
+      ["cerrar la caja", 5935, "caja", "caja"]
+    ]
+  }
+}

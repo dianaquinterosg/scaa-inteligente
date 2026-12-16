@@ -1,0 +1,6 @@
+caso	propuesta_http	pasos_validos	pasos_finales	correccion_semantica	correccion_visual	agregar	eliminar	movimientos	unitarios_con_correccion	evidencia
+R1	200	3	4	Agregar aclarado entre lavado y secado	Asignar 8975 al aclarado; es compartido con el lavado y la etiqueta distingue	1	0	1	16	4 entrada + 3 aprobar + 6 crear/elegir + 1 mover + 2 guardar
+R2	200	4	4	Las cuatro acciones cumplen el guion	Conservar las cuatro preselecciones después de revisarlas	0	0	0	10	4 entrada + 4 aprobar + 2 guardar
+R3	200	3	4	Agregar cepillado y colocar pijama y cepillado antes de acostarse	Elegir 2522 para pijama y 27489 para el nuevo paso	1	0	3	20	4 entrada + 2 aprobar + 3 resolver + 6 crear/elegir + 3 mover + 2 guardar
+R4	200	3	4	Retirar defecar como segundo uso; agregar descarga y lavado	Sustituir orinar de pie 3429 por 35211 sentado y elegir las imágenes de los dos pasos nuevos	2	1	0	23	4 entrada + 1 aprobar + 3 sustituir + 12 crear/elegir + 1 eliminar + 2 guardar
+R5	502	0	4	cierra la caja incumplió el infinitivo; se usó la alternativa manual	Selecciones manuales; al cerrar la caja se usa la imagen del resultado 5935	4	0	0	32	29 manual + 3 de intento; se excluye como propuesta asistida válida

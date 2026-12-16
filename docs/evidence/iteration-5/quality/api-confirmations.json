@@ -1,0 +1,267 @@
+{
+  "pictograms": {
+    "P1": {
+      "approval_status": 201,
+      "source": "ARASAAC",
+      "external_id": 2462,
+      "label": "manzana",
+      "listed_in_category": true,
+      "image_sha256": "320b54372948ac71526f891cf88ef9481b60a24245f393aa69c5d92a700c377b"
+    },
+    "P2": {
+      "approval_status": 201,
+      "source": "ARASAAC",
+      "external_id": 2694,
+      "label": "cepillo de dientes",
+      "listed_in_category": true,
+      "image_sha256": "c428637fc254c74bd3e561321232f39fb1b34b7952704a24fa84cd22bdc2fbf8"
+    },
+    "P3": {
+      "approval_status": 201,
+      "source": "ARASAAC",
+      "external_id": 2475,
+      "label": "mochila",
+      "listed_in_category": true,
+      "image_sha256": "064d15c18e296355ded13b17f3585595dd42b45d389529eba65a1b5d8cc67ac1"
+    },
+    "P4": {
+      "approval_status": 201,
+      "source": "ARASAAC",
+      "external_id": 2522,
+      "label": "pijama",
+      "listed_in_category": true,
+      "image_sha256": "1d95c7aaba5313e7235e3fe0bae69c26f713d0ad6fb94cbefcb59cc9198c56ca"
+    },
+    "P5": {
+      "approval_status": 201,
+      "source": "CUSTOM",
+      "external_id": null,
+      "label": "vaso de prueba",
+      "listed_in_category": true,
+      "image_sha256": "38a63574d55ed81762ed7105db0e97c9efdf1424992cf379cb22540c999e69cd"
+    }
+  },
+  "routines": {
+    "R1": {
+      "confirmation_status": 201,
+      "retrieval_status": 200,
+      "steps": [
+        {
+          "order": 1,
+          "label": "echar el jabón",
+          "external_id": 37409
+        },
+        {
+          "order": 2,
+          "label": "lavar las manos",
+          "external_id": 8975
+        },
+        {
+          "order": 3,
+          "label": "aclarar las manos",
+          "external_id": 8975
+        },
+        {
+          "order": 4,
+          "label": "secar las manos",
+          "external_id": 30520
+        }
+      ],
+      "manual_search": {
+        "echar el jabón": {
+          "external_id": 37409,
+          "initial_literal_found": true
+        },
+        "lavar las manos": {
+          "external_id": 8975,
+          "initial_literal_found": true
+        },
+        "aclarar las manos": {
+          "external_id": 8975,
+          "initial_literal_found": true
+        },
+        "secar las manos": {
+          "external_id": 30520,
+          "initial_literal_found": true
+        }
+      }
+    },
+    "R2": {
+      "confirmation_status": 201,
+      "retrieval_status": 200,
+      "steps": [
+        {
+          "order": 1,
+          "label": "echar la pasta de dientes",
+          "external_id": 30087
+        },
+        {
+          "order": 2,
+          "label": "lavar los dientes",
+          "external_id": 27489
+        },
+        {
+          "order": 3,
+          "label": "enjuagar la boca",
+          "external_id": 8560
+        },
+        {
+          "order": 4,
+          "label": "guardar el cepillo",
+          "external_id": 36542
+        }
+      ],
+      "manual_search": {
+        "echar la pasta de dientes": {
+          "external_id": 30087,
+          "initial_literal_found": true
+        },
+        "lavar los dientes": {
+          "external_id": 27489,
+          "initial_literal_found": true
+        },
+        "enjuagar la boca": {
+          "external_id": 8560,
+          "initial_literal_found": true
+        },
+        "guardar el cepillo": {
+          "external_id": 36542,
+          "initial_literal_found": true
+        }
+      }
+    },
+    "R3": {
+      "confirmation_status": 201,
+      "retrieval_status": 200,
+      "steps": [
+        {
+          "order": 1,
+          "label": "poner el pijama",
+          "external_id": 2522
+        },
+        {
+          "order": 2,
+          "label": "cepillar los dientes",
+          "external_id": 27489
+        },
+        {
+          "order": 3,
+          "label": "acostar",
+          "external_id": 6027
+        },
+        {
+          "order": 4,
+          "label": "apagar la luz",
+          "external_id": 8027
+        }
+      ],
+      "manual_search": {
+        "poner el pijama": {
+          "external_id": 2522,
+          "initial_literal_found": true
+        },
+        "cepillar los dientes": {
+          "external_id": 27489,
+          "initial_literal_found": true
+        },
+        "acostar": {
+          "external_id": 6027,
+          "initial_literal_found": true
+        },
+        "apagar la luz": {
+          "external_id": 8027,
+          "initial_literal_found": true
+        }
+      }
+    },
+    "R4": {
+      "confirmation_status": 201,
+      "retrieval_status": 200,
+      "steps": [
+        {
+          "order": 1,
+          "label": "sentar en el váter",
+          "external_id": 10177
+        },
+        {
+          "order": 2,
+          "label": "orinar",
+          "external_id": 35211
+        },
+        {
+          "order": 3,
+          "label": "tirar de la cadena",
+          "external_id": 10184
+        },
+        {
+          "order": 4,
+          "label": "lavar las manos",
+          "external_id": 8975
+        }
+      ],
+      "manual_search": {
+        "sentar en el váter": {
+          "external_id": 10177,
+          "initial_literal_found": true
+        },
+        "orinar": {
+          "external_id": 35211,
+          "initial_literal_found": true
+        },
+        "tirar de la cadena": {
+          "external_id": 10184,
+          "initial_literal_found": true
+        },
+        "lavar las manos": {
+          "external_id": 8975,
+          "initial_literal_found": true
+        }
+      }
+    },
+    "R5": {
+      "confirmation_status": 201,
+      "retrieval_status": 200,
+      "steps": [
+        {
+          "order": 1,
+          "label": "recoger los juguetes",
+          "external_id": 8680
+        },
+        {
+          "order": 2,
+          "label": "clasificar los juguetes",
+          "external_id": 37361
+        },
+        {
+          "order": 3,
+          "label": "guardar los juguetes",
+          "external_id": 8680
+        },
+        {
+          "order": 4,
+          "label": "cerrar la caja",
+          "external_id": 5935
+        }
+      ],
+      "manual_search": {
+        "recoger los juguetes": {
+          "external_id": 8680,
+          "initial_literal_found": true
+        },
+        "clasificar los juguetes": {
+          "external_id": 37361,
+          "initial_literal_found": true
+        },
+        "guardar los juguetes": {
+          "external_id": 8680,
+          "initial_literal_found": true
+        },
+        "cerrar la caja": {
+          "external_id": 5935,
+          "initial_literal_found": true
+        }
+      }
+    }
+  },
+  "scope": "Confirmación técnica por API, sin interacción de iPad"
+}

@@ -1,0 +1,2198 @@
+{
+  "model": "qwen3:4b-instruct",
+  "profile": "linguistic",
+  "ollama_version": "0.40.17",
+  "model_preloaded": true,
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "vram_bytes": 0,
+  "pictograms": {
+    "P1": {
+      "http_status": 200,
+      "seconds": 0.864,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 2462,
+            "label": "manzana"
+          },
+          {
+            "external_id": 13645,
+            "label": "manzana"
+          },
+          {
+            "external_id": 13644,
+            "label": "manzana"
+          },
+          {
+            "external_id": 9057,
+            "label": "tarta"
+          },
+          {
+            "external_id": 11403,
+            "label": "zumo de manzana"
+          },
+          {
+            "external_id": 17010,
+            "label": "manzana de caramelo"
+          },
+          {
+            "external_id": 38529,
+            "label": "cuadraditos de manzana"
+          }
+        ],
+        "remote_status": "available"
+      }
+    },
+    "P2": {
+      "http_status": 200,
+      "seconds": 0.798,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 2694,
+            "label": "cepillo"
+          },
+          {
+            "external_id": 38813,
+            "label": "cepillo"
+          },
+          {
+            "external_id": 11961,
+            "label": "echar pasta de dientes"
+          },
+          {
+            "external_id": 30086,
+            "label": "echar pasta de dientes"
+          },
+          {
+            "external_id": 2326,
+            "label": "cepillar los dientes"
+          },
+          {
+            "external_id": 34959,
+            "label": "dientes de dinosaurio"
+          },
+          {
+            "external_id": 30087,
+            "label": "echar pasta de dientes"
+          },
+          {
+            "external_id": 36825,
+            "label": "limpia biberones"
+          },
+          {
+            "external_id": 9143,
+            "label": "cepillo eléctrico"
+          },
+          {
+            "external_id": 36542,
+            "label": "guardar el cepillo"
+          },
+          {
+            "external_id": 34086,
+            "label": "dientes de ajo"
+          },
+          {
+            "external_id": 5953,
+            "label": "cepillo"
+          },
+          {
+            "external_id": 26744,
+            "label": "cepillo eléctrico"
+          },
+          {
+            "external_id": 5609,
+            "label": "cepillo de mano"
+          },
+          {
+            "external_id": 2695,
+            "label": "cepillo"
+          },
+          {
+            "external_id": 6971,
+            "label": "cepillar los dientes"
+          },
+          {
+            "external_id": 36511,
+            "label": "sacar el cepillo"
+          },
+          {
+            "external_id": 11744,
+            "label": "poner el cepillo"
+          },
+          {
+            "external_id": 29036,
+            "label": "cepillo de uñas"
+          },
+          {
+            "external_id": 34310,
+            "label": "dientes de sable"
+          },
+          {
+            "external_id": 30614,
+            "label": "cepillo y pasta de dientes"
+          },
+          {
+            "external_id": 2693,
+            "label": "cepillo"
+          },
+          {
+            "external_id": 11963,
+            "label": "limpiar el cepillo de dientes"
+          },
+          {
+            "external_id": 31880,
+            "label": "cepillar los dientes"
+          }
+        ],
+        "remote_status": "available"
+      }
+    },
+    "P3": {
+      "http_status": 200,
+      "seconds": 0.782,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 2475,
+            "label": "mochila"
+          },
+          {
+            "external_id": 4696,
+            "label": "mochila"
+          },
+          {
+            "external_id": 34743,
+            "label": "mochila"
+          },
+          {
+            "external_id": 37519,
+            "label": "llevar la mochila de forma incorrecta"
+          },
+          {
+            "external_id": 8166,
+            "label": "meter en la mochila"
+          },
+          {
+            "external_id": 37518,
+            "label": "llevar la mochila correctamente"
+          },
+          {
+            "external_id": 38612,
+            "label": "mochila pulverizadora"
+          },
+          {
+            "external_id": 38700,
+            "label": "abrir la mochila"
+          },
+          {
+            "external_id": 8216,
+            "label": "sacar de la mochila"
+          },
+          {
+            "external_id": 39688,
+            "label": "mochila con ruedas"
+          },
+          {
+            "external_id": 39115,
+            "label": "quitar la mochila"
+          },
+          {
+            "external_id": 38695,
+            "label": "cerrar la mochila"
+          },
+          {
+            "external_id": 38265,
+            "label": "poner la mochila"
+          },
+          {
+            "external_id": 37896,
+            "label": "colgar"
+          }
+        ],
+        "remote_status": "available"
+      }
+    },
+    "P4": {
+      "http_status": 200,
+      "seconds": 0.84,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 2522,
+            "label": "pijama"
+          },
+          {
+            "external_id": 35333,
+            "label": "pijama hospitalario"
+          }
+        ],
+        "remote_status": "available"
+      }
+    }
+  },
+  "routines": {
+    "R1": {
+      "http_status": 200,
+      "seconds": 8.246,
+      "result": {
+        "description": "Lavarse las manos",
+        "name": "Lavar las manos",
+        "steps": [
+          {
+            "order": 1,
+            "label": "echar el jabón",
+            "search_term": "echar el jabón",
+            "association": "arasaac",
+            "candidates": [
+              {
+                "external_id": 37409,
+                "label": "echar jabón",
+                "image_url": "/api/v1/pictograms/arasaac/37409/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              },
+              {
+                "external_id": 39211,
+                "label": "echar jabón",
+                "image_url": "/api/v1/pictograms/arasaac/39211/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              },
+              {
+                "external_id": 35729,
+                "label": "echar jabón",
+                "image_url": "/api/v1/pictograms/arasaac/35729/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              }
+            ],
+            "selected": {
+              "external_id": 37409,
+              "label": "echar jabón",
+              "image_url": "/api/v1/pictograms/arasaac/37409/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+            },
+            "approved": false
+          },
+          {
+            "order": 2,
+            "label": "lavar las manos",
+            "search_term": "lavar las manos",
+            "association": "arasaac",
+            "candidates": [
+              {
+                "external_id": 8975,
+                "label": "lavar las manos",
+                "image_url": "/api/v1/pictograms/arasaac/8975/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              }
+            ],
+            "selected": {
+              "external_id": 8975,
+              "label": "lavar las manos",
+              "image_url": "/api/v1/pictograms/arasaac/8975/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+            },
+            "approved": false
+          },
+          {
+            "order": 3,
+            "label": "secar las manos",
+            "search_term": "secar las manos",
+            "association": "arasaac",
+            "candidates": [
+              {
+                "external_id": 30520,
+                "label": "secar",
+                "image_url": "/api/v1/pictograms/arasaac/30520/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              },
+              {
+                "external_id": 37049,
+                "label": "secar",
+                "image_url": "/api/v1/pictograms/arasaac/37049/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              }
+            ],
+            "selected": {
+              "external_id": 30520,
+              "label": "secar",
+              "image_url": "/api/v1/pictograms/arasaac/30520/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+            },
+            "approved": false
+          }
+        ]
+      },
+      "ollama": {
+        "input": {
+          "description": "Lavarse las manos",
+          "context": {}
+        },
+        "http_status": 200,
+        "done": true,
+        "output": "{\"name\":\"Lavar las manos\",\"steps\":[{\"label\":\"echar el jabón\",\"order\":1},{\"label\":\"lavar las manos\",\"order\":2},{\"label\":\"secar las manos\",\"order\":3}]}",
+        "total_duration_seconds": 7.43,
+        "load_duration_seconds": 0.001,
+        "eval_duration_seconds": 2.601
+      }
+    },
+    "R2": {
+      "http_status": 200,
+      "seconds": 5.512,
+      "result": {
+        "description": "Cepillarse los dientes",
+        "name": "Lavar los dientes",
+        "steps": [
+          {
+            "order": 1,
+            "label": "echar la pasta de dientes",
+            "search_term": "echar la pasta de dientes",
+            "association": "arasaac",
+            "candidates": [
+              {
+                "external_id": 30087,
+                "label": "echar pasta de dientes",
+                "image_url": "/api/v1/pictograms/arasaac/30087/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              }
+            ],
+            "selected": {
+              "external_id": 30087,
+              "label": "echar pasta de dientes",
+              "image_url": "/api/v1/pictograms/arasaac/30087/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+            },
+            "approved": false
+          },
+          {
+            "order": 2,
+            "label": "lavar los dientes",
+            "search_term": "lavar los dientes",
+            "association": "arasaac",
+            "candidates": [
+              {
+                "external_id": 27489,
+                "label": "cepillar los dientes",
+                "image_url": "/api/v1/pictograms/arasaac/27489/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              },
+              {
+                "external_id": 31880,
+                "label": "cepillar los dientes",
+                "image_url": "/api/v1/pictograms/arasaac/31880/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              }
+            ],
+            "selected": {
+              "external_id": 27489,
+              "label": "cepillar los dientes",
+              "image_url": "/api/v1/pictograms/arasaac/27489/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+            },
+            "approved": false
+          },
+          {
+            "order": 3,
+            "label": "enjuagar la boca",
+            "search_term": "enjuagar la boca",
+            "association": "arasaac",
+            "candidates": [
+              {
+                "external_id": 8560,
+                "label": "enjuagar la boca",
+                "image_url": "/api/v1/pictograms/arasaac/8560/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              },
+              {
+                "external_id": 8559,
+                "label": "enjuagar la boca",
+                "image_url": "/api/v1/pictograms/arasaac/8559/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              },
+              {
+                "external_id": 30032,
+                "label": "enjuagar la boca",
+                "image_url": "/api/v1/pictograms/arasaac/30032/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              }
+            ],
+            "selected": {
+              "external_id": 8560,
+              "label": "enjuagar la boca",
+              "image_url": "/api/v1/pictograms/arasaac/8560/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+            },
+            "approved": false
+          },
+          {
+            "order": 4,
+            "label": "guardar el cepillo",
+            "search_term": "guardar el cepillo",
+            "association": "arasaac",
+            "candidates": [
+              {
+                "external_id": 36542,
+                "label": "guardar el cepillo",
+                "image_url": "/api/v1/pictograms/arasaac/36542/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              }
+            ],
+            "selected": {
+              "external_id": 36542,
+              "label": "guardar el cepillo",
+              "image_url": "/api/v1/pictograms/arasaac/36542/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+            },
+            "approved": false
+          }
+        ]
+      },
+      "ollama": {
+        "input": {
+          "description": "Cepillarse los dientes",
+          "context": {}
+        },
+        "http_status": 200,
+        "done": true,
+        "output": "{\"name\":\"Lavar los dientes\",\"steps\":[{\"label\":\"echar la pasta de dientes\",\"order\":1},{\"label\":\"lavar los dientes\",\"order\":2},{\"label\":\"enjuagar la boca\",\"order\":3},{\"label\":\"guardar el cepillo\",\"order\":4}]}",
+        "total_duration_seconds": 3.785,
+        "load_duration_seconds": 0.001,
+        "eval_duration_seconds": 3.431
+      }
+    },
+    "R3": {
+      "http_status": 200,
+      "seconds": 3.798,
+      "result": {
+        "description": "Prepararse para dormir",
+        "name": "Prepararse para dormir",
+        "steps": [
+          {
+            "order": 1,
+            "label": "acostar",
+            "search_term": "acostar",
+            "association": "arasaac",
+            "candidates": [
+              {
+                "external_id": 6027,
+                "label": "acostar",
+                "image_url": "/api/v1/pictograms/arasaac/6027/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              },
+              {
+                "external_id": 4553,
+                "label": "acostar",
+                "image_url": "/api/v1/pictograms/arasaac/4553/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              },
+              {
+                "external_id": 37222,
+                "label": "acostar",
+                "image_url": "/api/v1/pictograms/arasaac/37222/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              }
+            ],
+            "selected": {
+              "external_id": 6027,
+              "label": "acostar",
+              "image_url": "/api/v1/pictograms/arasaac/6027/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+            },
+            "approved": false
+          },
+          {
+            "order": 2,
+            "label": "poner el pijama",
+            "search_term": "poner el pijama",
+            "association": "arasaac",
+            "candidates": [],
+            "selected": null,
+            "approved": false
+          },
+          {
+            "order": 3,
+            "label": "apagar la luz",
+            "search_term": "apagar la luz",
+            "association": "arasaac",
+            "candidates": [
+              {
+                "external_id": 8027,
+                "label": "apagar la luz",
+                "image_url": "/api/v1/pictograms/arasaac/8027/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              }
+            ],
+            "selected": {
+              "external_id": 8027,
+              "label": "apagar la luz",
+              "image_url": "/api/v1/pictograms/arasaac/8027/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+            },
+            "approved": false
+          }
+        ]
+      },
+      "ollama": {
+        "input": {
+          "description": "Prepararse para dormir",
+          "context": {}
+        },
+        "http_status": 200,
+        "done": true,
+        "output": "{\"name\":\"Prepararse para dormir\",\"steps\":[{\"label\":\"acostar\",\"order\":1},{\"label\":\"poner el pijama\",\"order\":2},{\"label\":\"apagar la luz\",\"order\":3}]}",
+        "total_duration_seconds": 2.826,
+        "load_duration_seconds": 0.002,
+        "eval_duration_seconds": 2.53
+      }
+    },
+    "R4": {
+      "http_status": 200,
+      "seconds": 3.382,
+      "result": {
+        "description": "Ir al baño",
+        "name": "Ir al baño",
+        "steps": [
+          {
+            "order": 1,
+            "label": "sentar en el váter",
+            "search_term": "sentar en el váter",
+            "association": "arasaac",
+            "candidates": [
+              {
+                "external_id": 10177,
+                "label": "sentar en el váter",
+                "image_url": "/api/v1/pictograms/arasaac/10177/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              },
+              {
+                "external_id": 16889,
+                "label": "sentar en el váter",
+                "image_url": "/api/v1/pictograms/arasaac/16889/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              },
+              {
+                "external_id": 38919,
+                "label": "sentar en el váter",
+                "image_url": "/api/v1/pictograms/arasaac/38919/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              }
+            ],
+            "selected": {
+              "external_id": 10177,
+              "label": "sentar en el váter",
+              "image_url": "/api/v1/pictograms/arasaac/10177/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+            },
+            "approved": false
+          },
+          {
+            "order": 2,
+            "label": "orinar",
+            "search_term": "orinar",
+            "association": "arasaac",
+            "candidates": [
+              {
+                "external_id": 3429,
+                "label": "hacer pis",
+                "image_url": "/api/v1/pictograms/arasaac/3429/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              },
+              {
+                "external_id": 4880,
+                "label": "hacer caca",
+                "image_url": "/api/v1/pictograms/arasaac/4880/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              },
+              {
+                "external_id": 31927,
+                "label": "hacer pis",
+                "image_url": "/api/v1/pictograms/arasaac/31927/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              },
+              {
+                "external_id": 32264,
+                "label": "hacer pis",
+                "image_url": "/api/v1/pictograms/arasaac/32264/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              },
+              {
+                "external_id": 34141,
+                "label": "hacer pis",
+                "image_url": "/api/v1/pictograms/arasaac/34141/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              },
+              {
+                "external_id": 36640,
+                "label": "hacer pis",
+                "image_url": "/api/v1/pictograms/arasaac/36640/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              },
+              {
+                "external_id": 37457,
+                "label": "hacer pis",
+                "image_url": "/api/v1/pictograms/arasaac/37457/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              },
+              {
+                "external_id": 37458,
+                "label": "hacer pis",
+                "image_url": "/api/v1/pictograms/arasaac/37458/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              }
+            ],
+            "selected": {
+              "external_id": 3429,
+              "label": "hacer pis",
+              "image_url": "/api/v1/pictograms/arasaac/3429/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+            },
+            "approved": false
+          },
+          {
+            "order": 3,
+            "label": "defecar",
+            "search_term": "defecar",
+            "association": "arasaac",
+            "candidates": [
+              {
+                "external_id": 39599,
+                "label": "defecar",
+                "image_url": "/api/v1/pictograms/arasaac/39599/image",
+                "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+              }
+            ],
+            "selected": {
+              "external_id": 39599,
+              "label": "defecar",
+              "image_url": "/api/v1/pictograms/arasaac/39599/image",
+              "attribution": "Sergio Palao · Gobierno de Aragón · ARASAAC · CC BY-NC-SA"
+            },
+            "approved": false
+          }
+        ]
+      },
+      "ollama": {
+        "input": {
+          "description": "Ir al baño",
+          "context": {}
+        },
+        "http_status": 200,
+        "done": true,
+        "output": "{\"name\":\"Ir al baño\",\"steps\":[{\"label\":\"sentar en el váter\",\"order\":1},{\"label\":\"orinar\",\"order\":2},{\"label\":\"defecar\",\"order\":3}]}",
+        "total_duration_seconds": 2.563,
+        "load_duration_seconds": 0.001,
+        "eval_duration_seconds": 2.302
+      }
+    },
+    "R5": {
+      "http_status": 502,
+      "seconds": 3.417,
+      "result": {
+        "detail": "La IA devolvió una propuesta con estructura inválida. Puedes crear la rutina manualmente."
+      },
+      "ollama": {
+        "input": {
+          "description": "Guardar los juguetes",
+          "context": {}
+        },
+        "http_status": 200,
+        "done": true,
+        "output": "{\"name\":\"Guardar los juguetes\",\"steps\":[{\"label\":\"guardar los juguetes\",\"order\":1}, {\"label\":\"cierra la caja\",\"order\":2}, {\"label\":\"poner la caja en el armario\",\"order\":3}]}",
+        "total_duration_seconds": 3.41,
+        "load_duration_seconds": 0.001,
+        "eval_duration_seconds": 3.137
+      }
+    }
+  },
+  "lookup_for_manual_corrections": {
+    "echar jabón": {
+      "http_status": 200,
+      "seconds": 0.779,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 29034,
+            "label": "echar jabón"
+          },
+          {
+            "external_id": 35729,
+            "label": "echar jabón"
+          },
+          {
+            "external_id": 36525,
+            "label": "echar jabón"
+          },
+          {
+            "external_id": 37409,
+            "label": "echar jabón"
+          },
+          {
+            "external_id": 39211,
+            "label": "echar jabón"
+          },
+          {
+            "external_id": 8389,
+            "label": "burbuja"
+          },
+          {
+            "external_id": 36524,
+            "label": "dispensador de jabón"
+          },
+          {
+            "external_id": 37033,
+            "label": "extender el jabón"
+          },
+          {
+            "external_id": 36860,
+            "label": "extender jabón"
+          },
+          {
+            "external_id": 11961,
+            "label": "echar pasta de dientes"
+          },
+          {
+            "external_id": 8094,
+            "label": "jabón"
+          },
+          {
+            "external_id": 34615,
+            "label": "echar sirope de chocolate"
+          },
+          {
+            "external_id": 5447,
+            "label": "echar"
+          },
+          {
+            "external_id": 37030,
+            "label": "extender jabón"
+          },
+          {
+            "external_id": 8997,
+            "label": "expulsar"
+          },
+          {
+            "external_id": 37032,
+            "label": "extender jabón"
+          },
+          {
+            "external_id": 8998,
+            "label": "expulsar"
+          },
+          {
+            "external_id": 25171,
+            "label": "jabón"
+          },
+          {
+            "external_id": 2964,
+            "label": "jabón"
+          },
+          {
+            "external_id": 36235,
+            "label": "echar lavavajillas"
+          },
+          {
+            "external_id": 6945,
+            "label": "burbujas"
+          },
+          {
+            "external_id": 36909,
+            "label": "echar de menos"
+          },
+          {
+            "external_id": 36918,
+            "label": "extender jabón"
+          },
+          {
+            "external_id": 30087,
+            "label": "echar pasta de dientes"
+          }
+        ],
+        "remote_status": "available"
+      }
+    },
+    "lavar las manos": {
+      "http_status": 200,
+      "seconds": 0.77,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 8975,
+            "label": "lavar las manos"
+          },
+          {
+            "external_id": 10384,
+            "label": "educación física"
+          },
+          {
+            "external_id": 13066,
+            "label": "educación física"
+          },
+          {
+            "external_id": 13068,
+            "label": "educación física"
+          },
+          {
+            "external_id": 10372,
+            "label": "educación física"
+          },
+          {
+            "external_id": 10373,
+            "label": "educación física"
+          },
+          {
+            "external_id": 10374,
+            "label": "educación física"
+          },
+          {
+            "external_id": 10375,
+            "label": "educación física"
+          },
+          {
+            "external_id": 10376,
+            "label": "educación física"
+          },
+          {
+            "external_id": 10378,
+            "label": "educación física"
+          },
+          {
+            "external_id": 10386,
+            "label": "educación física"
+          },
+          {
+            "external_id": 10385,
+            "label": "educación física"
+          },
+          {
+            "external_id": 13042,
+            "label": "educación física"
+          },
+          {
+            "external_id": 13048,
+            "label": "educación física"
+          },
+          {
+            "external_id": 13052,
+            "label": "educación física"
+          },
+          {
+            "external_id": 10379,
+            "label": "educación física"
+          },
+          {
+            "external_id": 13054,
+            "label": "educación física"
+          },
+          {
+            "external_id": 13044,
+            "label": "educación física"
+          },
+          {
+            "external_id": 13050,
+            "label": "educación física"
+          },
+          {
+            "external_id": 13070,
+            "label": "educación física"
+          },
+          {
+            "external_id": 13072,
+            "label": "educación física"
+          },
+          {
+            "external_id": 10381,
+            "label": "educación física"
+          },
+          {
+            "external_id": 13060,
+            "label": "educación física"
+          },
+          {
+            "external_id": 29210,
+            "label": "enjabonar las manos"
+          }
+        ],
+        "remote_status": "available"
+      }
+    },
+    "aclarar": {
+      "http_status": 200,
+      "seconds": 0.801,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 34824,
+            "label": "aclarar"
+          },
+          {
+            "external_id": 21345,
+            "label": "aclarar"
+          },
+          {
+            "external_id": 21347,
+            "label": "aclarar"
+          },
+          {
+            "external_id": 21343,
+            "label": "aclarar"
+          },
+          {
+            "external_id": 8978,
+            "label": "aclarar el pelo"
+          },
+          {
+            "external_id": 39766,
+            "label": "aclarar el pelo"
+          },
+          {
+            "external_id": 28505,
+            "label": "aclarar el pelo"
+          }
+        ],
+        "remote_status": "available"
+      }
+    },
+    "secar las manos": {
+      "http_status": 200,
+      "seconds": 0.871,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 2566,
+            "label": "secar"
+          },
+          {
+            "external_id": 30520,
+            "label": "secar"
+          },
+          {
+            "external_id": 37049,
+            "label": "secar"
+          },
+          {
+            "external_id": 38469,
+            "label": "secar el pie"
+          },
+          {
+            "external_id": 25437,
+            "label": "secar"
+          },
+          {
+            "external_id": 8688,
+            "label": "secar"
+          },
+          {
+            "external_id": 9035,
+            "label": "secar"
+          },
+          {
+            "external_id": 16887,
+            "label": "secar"
+          },
+          {
+            "external_id": 27486,
+            "label": "secar"
+          },
+          {
+            "external_id": 28503,
+            "label": "secar"
+          },
+          {
+            "external_id": 22106,
+            "label": "secar"
+          },
+          {
+            "external_id": 38471,
+            "label": "secar"
+          },
+          {
+            "external_id": 10384,
+            "label": "educación física"
+          },
+          {
+            "external_id": 13066,
+            "label": "educación física"
+          },
+          {
+            "external_id": 34715,
+            "label": "secar"
+          },
+          {
+            "external_id": 27485,
+            "label": "secar"
+          },
+          {
+            "external_id": 13068,
+            "label": "educación física"
+          },
+          {
+            "external_id": 7239,
+            "label": "secar"
+          },
+          {
+            "external_id": 10372,
+            "label": "educación física"
+          },
+          {
+            "external_id": 10373,
+            "label": "educación física"
+          },
+          {
+            "external_id": 10374,
+            "label": "educación física"
+          },
+          {
+            "external_id": 10375,
+            "label": "educación física"
+          },
+          {
+            "external_id": 10376,
+            "label": "educación física"
+          },
+          {
+            "external_id": 10378,
+            "label": "educación física"
+          }
+        ],
+        "remote_status": "available"
+      }
+    },
+    "echar pasta de dientes": {
+      "http_status": 200,
+      "seconds": 0.923,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 11961,
+            "label": "echar pasta de dientes"
+          },
+          {
+            "external_id": 30086,
+            "label": "echar pasta de dientes"
+          },
+          {
+            "external_id": 30087,
+            "label": "echar pasta de dientes"
+          },
+          {
+            "external_id": 37204,
+            "label": "ensalada de pasta"
+          },
+          {
+            "external_id": 2858,
+            "label": "dentífrico"
+          },
+          {
+            "external_id": 37410,
+            "label": "desinfectar"
+          },
+          {
+            "external_id": 37978,
+            "label": "echar encima"
+          },
+          {
+            "external_id": 38451,
+            "label": "echar agua oxigenada"
+          },
+          {
+            "external_id": 26744,
+            "label": "cepillo eléctrico"
+          },
+          {
+            "external_id": 36235,
+            "label": "echar lavavajillas"
+          },
+          {
+            "external_id": 35779,
+            "label": "echar salsa"
+          },
+          {
+            "external_id": 2694,
+            "label": "cepillo"
+          },
+          {
+            "external_id": 31880,
+            "label": "cepillar los dientes"
+          },
+          {
+            "external_id": 5448,
+            "label": "echar gasolina"
+          },
+          {
+            "external_id": 2737,
+            "label": "dientes"
+          },
+          {
+            "external_id": 6971,
+            "label": "cepillar los dientes"
+          },
+          {
+            "external_id": 39965,
+            "label": "limpieza dental"
+          },
+          {
+            "external_id": 9143,
+            "label": "cepillo eléctrico"
+          },
+          {
+            "external_id": 39893,
+            "label": "echar suero"
+          },
+          {
+            "external_id": 34603,
+            "label": "echar nata montada"
+          },
+          {
+            "external_id": 2326,
+            "label": "cepillar los dientes"
+          },
+          {
+            "external_id": 34086,
+            "label": "dientes de ajo"
+          },
+          {
+            "external_id": 34615,
+            "label": "echar sirope de chocolate"
+          },
+          {
+            "external_id": 11963,
+            "label": "limpiar el cepillo de dientes"
+          }
+        ],
+        "remote_status": "available"
+      }
+    },
+    "cepillar los dientes": {
+      "http_status": 200,
+      "seconds": 0.821,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 2326,
+            "label": "cepillar los dientes"
+          },
+          {
+            "external_id": 6971,
+            "label": "cepillar los dientes"
+          },
+          {
+            "external_id": 27489,
+            "label": "cepillar los dientes"
+          },
+          {
+            "external_id": 31880,
+            "label": "cepillar los dientes"
+          },
+          {
+            "external_id": 11963,
+            "label": "limpiar el cepillo de dientes"
+          },
+          {
+            "external_id": 9143,
+            "label": "cepillo eléctrico"
+          },
+          {
+            "external_id": 11961,
+            "label": "echar pasta de dientes"
+          },
+          {
+            "external_id": 38813,
+            "label": "cepillo"
+          },
+          {
+            "external_id": 34086,
+            "label": "dientes de ajo"
+          },
+          {
+            "external_id": 21529,
+            "label": "cepillar el pelo"
+          },
+          {
+            "external_id": 29040,
+            "label": "cepillar las uñas"
+          },
+          {
+            "external_id": 2737,
+            "label": "dientes"
+          },
+          {
+            "external_id": 10145,
+            "label": "cepillar al perro"
+          },
+          {
+            "external_id": 39427,
+            "label": "cepillar"
+          },
+          {
+            "external_id": 17212,
+            "label": "cepillar las uñas"
+          },
+          {
+            "external_id": 5425,
+            "label": "cepillar"
+          },
+          {
+            "external_id": 30087,
+            "label": "echar pasta de dientes"
+          },
+          {
+            "external_id": 39216,
+            "label": "limpieza dental"
+          },
+          {
+            "external_id": 39965,
+            "label": "limpieza dental"
+          },
+          {
+            "external_id": 37946,
+            "label": "portacepillo de dientes"
+          },
+          {
+            "external_id": 34959,
+            "label": "dientes de dinosaurio"
+          },
+          {
+            "external_id": 30614,
+            "label": "cepillo y pasta de dientes"
+          },
+          {
+            "external_id": 34310,
+            "label": "dientes de sable"
+          },
+          {
+            "external_id": 2694,
+            "label": "cepillo"
+          }
+        ],
+        "remote_status": "available"
+      }
+    },
+    "enjuagar la boca": {
+      "http_status": 200,
+      "seconds": 0.889,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 8560,
+            "label": "enjuagar la boca"
+          },
+          {
+            "external_id": 8559,
+            "label": "enjuagar la boca"
+          },
+          {
+            "external_id": 30032,
+            "label": "enjuagar la boca"
+          },
+          {
+            "external_id": 34848,
+            "label": "meter la mano en la boca"
+          },
+          {
+            "external_id": 33908,
+            "label": "inspirar por la boca"
+          },
+          {
+            "external_id": 37970,
+            "label": "reptar boca arriba"
+          },
+          {
+            "external_id": 31724,
+            "label": "boca arriba"
+          },
+          {
+            "external_id": 17271,
+            "label": "limpiar la boca"
+          },
+          {
+            "external_id": 2663,
+            "label": "boca"
+          },
+          {
+            "external_id": 36980,
+            "label": "boca llena"
+          },
+          {
+            "external_id": 31797,
+            "label": "tapar la boca"
+          },
+          {
+            "external_id": 7266,
+            "label": "tapar la boca"
+          }
+        ],
+        "remote_status": "available"
+      }
+    },
+    "guardar el cepillo": {
+      "http_status": 200,
+      "seconds": 0.951,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 36542,
+            "label": "guardar el cepillo"
+          },
+          {
+            "external_id": 37189,
+            "label": "guardar el cuaderno de comunicación"
+          },
+          {
+            "external_id": 8596,
+            "label": "guardar en el cajón"
+          },
+          {
+            "external_id": 21914,
+            "label": "guardar el peine"
+          },
+          {
+            "external_id": 36825,
+            "label": "limpia biberones"
+          },
+          {
+            "external_id": 5514,
+            "label": "guardar"
+          },
+          {
+            "external_id": 9143,
+            "label": "cepillo eléctrico"
+          },
+          {
+            "external_id": 34657,
+            "label": "guardar debajo del asiento delantero"
+          },
+          {
+            "external_id": 5953,
+            "label": "cepillo"
+          },
+          {
+            "external_id": 26744,
+            "label": "cepillo eléctrico"
+          },
+          {
+            "external_id": 34665,
+            "label": "guardar debajo del asiento"
+          },
+          {
+            "external_id": 5609,
+            "label": "cepillo de mano"
+          },
+          {
+            "external_id": 2695,
+            "label": "cepillo"
+          },
+          {
+            "external_id": 39842,
+            "label": "guardar un secreto"
+          },
+          {
+            "external_id": 36511,
+            "label": "sacar el cepillo"
+          },
+          {
+            "external_id": 11744,
+            "label": "poner el cepillo"
+          },
+          {
+            "external_id": 29036,
+            "label": "cepillo de uñas"
+          },
+          {
+            "external_id": 30614,
+            "label": "cepillo y pasta de dientes"
+          },
+          {
+            "external_id": 37938,
+            "label": "guardar ropa"
+          },
+          {
+            "external_id": 2693,
+            "label": "cepillo"
+          },
+          {
+            "external_id": 11963,
+            "label": "limpiar el cepillo de dientes"
+          },
+          {
+            "external_id": 25453,
+            "label": "silenciar"
+          },
+          {
+            "external_id": 37043,
+            "label": "guardar la mascarilla"
+          },
+          {
+            "external_id": 2694,
+            "label": "cepillo"
+          }
+        ],
+        "remote_status": "available"
+      }
+    },
+    "pijama": {
+      "http_status": 200,
+      "seconds": 0.825,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 2522,
+            "label": "pijama"
+          },
+          {
+            "external_id": 35333,
+            "label": "pijama hospitalario"
+          }
+        ],
+        "remote_status": "available"
+      }
+    },
+    "acostar": {
+      "http_status": 200,
+      "seconds": 0.764,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 6027,
+            "label": "acostar"
+          },
+          {
+            "external_id": 4553,
+            "label": "acostar"
+          },
+          {
+            "external_id": 37222,
+            "label": "acostar"
+          }
+        ],
+        "remote_status": "available"
+      }
+    },
+    "apagar la luz": {
+      "http_status": 200,
+      "seconds": 0.758,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 8027,
+            "label": "apagar la luz"
+          },
+          {
+            "external_id": 36455,
+            "label": "teatro de luz negra"
+          },
+          {
+            "external_id": 8103,
+            "label": "encender la luz"
+          },
+          {
+            "external_id": 8619,
+            "label": "luz"
+          },
+          {
+            "external_id": 34801,
+            "label": "mesa de luz"
+          },
+          {
+            "external_id": 5907,
+            "label": "apagar"
+          },
+          {
+            "external_id": 24559,
+            "label": "fibra óptica"
+          },
+          {
+            "external_id": 39424,
+            "label": "apagar la vela"
+          },
+          {
+            "external_id": 21365,
+            "label": "apagar"
+          },
+          {
+            "external_id": 37716,
+            "label": "extinguir"
+          },
+          {
+            "external_id": 4562,
+            "label": "apagar la vela"
+          },
+          {
+            "external_id": 20093,
+            "label": "apagar el monitor"
+          },
+          {
+            "external_id": 29140,
+            "label": "apagar el aire acondicionado"
+          },
+          {
+            "external_id": 8376,
+            "label": "luz de color"
+          },
+          {
+            "external_id": 39418,
+            "label": "luz negra"
+          },
+          {
+            "external_id": 6047,
+            "label": "apagar la vela"
+          }
+        ],
+        "remote_status": "available"
+      }
+    },
+    "sentar en el váter": {
+      "http_status": 200,
+      "seconds": 0.788,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 10177,
+            "label": "sentar en el váter"
+          },
+          {
+            "external_id": 16889,
+            "label": "sentar en el váter"
+          },
+          {
+            "external_id": 38919,
+            "label": "sentar en el váter"
+          },
+          {
+            "external_id": 37401,
+            "label": "limpiar el inodoro"
+          },
+          {
+            "external_id": 15927,
+            "label": "váter"
+          },
+          {
+            "external_id": 37104,
+            "label": "sentar en el asiento de seguridad"
+          },
+          {
+            "external_id": 2430,
+            "label": "váter"
+          },
+          {
+            "external_id": 11369,
+            "label": "sentar en el suelo"
+          },
+          {
+            "external_id": 27268,
+            "label": "sentar en el borde"
+          },
+          {
+            "external_id": 11374,
+            "label": "sentar en el banco"
+          },
+          {
+            "external_id": 27270,
+            "label": "sentar en el borde"
+          },
+          {
+            "external_id": 11373,
+            "label": "sentar en el banco"
+          },
+          {
+            "external_id": 30051,
+            "label": "sentar en la silla"
+          },
+          {
+            "external_id": 30052,
+            "label": "sentar en la silla"
+          },
+          {
+            "external_id": 36592,
+            "label": "sentar en semicírculo"
+          },
+          {
+            "external_id": 35031,
+            "label": "sentar en el suelo"
+          },
+          {
+            "external_id": 39993,
+            "label": "sentar en la camilla"
+          },
+          {
+            "external_id": 32270,
+            "label": "sentar correctamente"
+          },
+          {
+            "external_id": 39067,
+            "label": "sentar correctamente"
+          },
+          {
+            "external_id": 38706,
+            "label": "sentar en la mesa"
+          },
+          {
+            "external_id": 38603,
+            "label": "váter"
+          },
+          {
+            "external_id": 30826,
+            "label": "sentar en el banco"
+          },
+          {
+            "external_id": 38036,
+            "label": "pasar a la silla"
+          },
+          {
+            "external_id": 2801,
+            "label": "sentar en la silla"
+          }
+        ],
+        "remote_status": "available"
+      }
+    },
+    "hacer pis": {
+      "http_status": 200,
+      "seconds": 0.869,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 16713,
+            "label": "hacer pis"
+          },
+          {
+            "external_id": 3429,
+            "label": "hacer pis"
+          },
+          {
+            "external_id": 4880,
+            "label": "hacer caca"
+          },
+          {
+            "external_id": 31927,
+            "label": "hacer pis"
+          },
+          {
+            "external_id": 32264,
+            "label": "hacer pis"
+          },
+          {
+            "external_id": 34141,
+            "label": "hacer pis"
+          },
+          {
+            "external_id": 36640,
+            "label": "hacer pis"
+          },
+          {
+            "external_id": 37457,
+            "label": "hacer pis"
+          },
+          {
+            "external_id": 37458,
+            "label": "hacer pis"
+          },
+          {
+            "external_id": 37686,
+            "label": "orinar"
+          },
+          {
+            "external_id": 37687,
+            "label": "hacer pis"
+          },
+          {
+            "external_id": 32279,
+            "label": "no hace pis"
+          },
+          {
+            "external_id": 36653,
+            "label": "limpiar el pis"
+          },
+          {
+            "external_id": 38409,
+            "label": "limpiar el pis"
+          },
+          {
+            "external_id": 35211,
+            "label": "hacer pis sentado"
+          },
+          {
+            "external_id": 36400,
+            "label": "hacerse pis"
+          },
+          {
+            "external_id": 36652,
+            "label": "limpiar el pis"
+          },
+          {
+            "external_id": 36399,
+            "label": "hacerse pis"
+          },
+          {
+            "external_id": 28613,
+            "label": "tener ganas de hacer pis"
+          },
+          {
+            "external_id": 32278,
+            "label": "no hace pis"
+          },
+          {
+            "external_id": 28614,
+            "label": "tener ganas de hacer pis"
+          },
+          {
+            "external_id": 36555,
+            "label": "limpiar el pis"
+          }
+        ],
+        "remote_status": "available"
+      }
+    },
+    "tirar de la cadena": {
+      "http_status": 200,
+      "seconds": 0.789,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 10184,
+            "label": "tirar de la cadena"
+          },
+          {
+            "external_id": 36601,
+            "label": "tirar de la cadena"
+          },
+          {
+            "external_id": 38602,
+            "label": "tirar de la cadena"
+          },
+          {
+            "external_id": 39547,
+            "label": "tirar de la cadena"
+          },
+          {
+            "external_id": 25740,
+            "label": "tirar con manga pastelera"
+          },
+          {
+            "external_id": 39833,
+            "label": "tirar piedras"
+          },
+          {
+            "external_id": 36381,
+            "label": "derribar"
+          },
+          {
+            "external_id": 36673,
+            "label": "tirar"
+          },
+          {
+            "external_id": 39441,
+            "label": "empujar"
+          },
+          {
+            "external_id": 39832,
+            "label": "tirar"
+          },
+          {
+            "external_id": 38226,
+            "label": "tirar a la basura"
+          },
+          {
+            "external_id": 38129,
+            "label": "tirar a la basura"
+          },
+          {
+            "external_id": 8051,
+            "label": "cadena"
+          },
+          {
+            "external_id": 36495,
+            "label": "tirar a canasta"
+          },
+          {
+            "external_id": 6543,
+            "label": "tirar"
+          },
+          {
+            "external_id": 31421,
+            "label": "lanzar arena"
+          },
+          {
+            "external_id": 8708,
+            "label": "tirar con arco"
+          },
+          {
+            "external_id": 5934,
+            "label": "cadena"
+          },
+          {
+            "external_id": 36671,
+            "label": "tirar la compresa"
+          },
+          {
+            "external_id": 26493,
+            "label": "tirarse"
+          },
+          {
+            "external_id": 22137,
+            "label": "tirarse"
+          },
+          {
+            "external_id": 39263,
+            "label": "trabajo en cadena"
+          },
+          {
+            "external_id": 27208,
+            "label": "reciclar"
+          },
+          {
+            "external_id": 15375,
+            "label": "empujar"
+          }
+        ],
+        "remote_status": "available"
+      }
+    },
+    "recoger los juguetes": {
+      "http_status": 200,
+      "seconds": 0.772,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 8680,
+            "label": "recoger los juguetes"
+          },
+          {
+            "external_id": 32663,
+            "label": "recoger"
+          },
+          {
+            "external_id": 8679,
+            "label": "recoger la basura"
+          },
+          {
+            "external_id": 38459,
+            "label": "recoger residuos"
+          },
+          {
+            "external_id": 37156,
+            "label": "juguetes de baño"
+          },
+          {
+            "external_id": 39046,
+            "label": "recoger excrementos"
+          },
+          {
+            "external_id": 39799,
+            "label": "recoger la basura"
+          },
+          {
+            "external_id": 28721,
+            "label": "catálogo de juguetes"
+          },
+          {
+            "external_id": 36661,
+            "label": "recoger el equipaje"
+          },
+          {
+            "external_id": 11363,
+            "label": "saco de juguetes"
+          },
+          {
+            "external_id": 24595,
+            "label": "recoger sangre"
+          },
+          {
+            "external_id": 11385,
+            "label": "tienda de juguetes"
+          },
+          {
+            "external_id": 11386,
+            "label": "tienda de juguetes"
+          },
+          {
+            "external_id": 9813,
+            "label": "juguetes"
+          },
+          {
+            "external_id": 9025,
+            "label": "recoger el correo"
+          },
+          {
+            "external_id": 5514,
+            "label": "guardar"
+          },
+          {
+            "external_id": 39703,
+            "label": "recoger la silla"
+          },
+          {
+            "external_id": 37047,
+            "label": "recoger del colegio"
+          },
+          {
+            "external_id": 9072,
+            "label": "recoger un paquete"
+          },
+          {
+            "external_id": 37042,
+            "label": "recoger la silla"
+          },
+          {
+            "external_id": 32568,
+            "label": "juguetes"
+          },
+          {
+            "external_id": 17302,
+            "label": "recoger los cubiertos"
+          },
+          {
+            "external_id": 17300,
+            "label": "recoger los vasos"
+          },
+          {
+            "external_id": 17298,
+            "label": "recoger los platos"
+          }
+        ],
+        "remote_status": "available"
+      }
+    },
+    "clasificar": {
+      "http_status": 200,
+      "seconds": 0.786,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 37361,
+            "label": "clasificar"
+          },
+          {
+            "external_id": 8077,
+            "label": "clasificar"
+          }
+        ],
+        "remote_status": "available"
+      }
+    },
+    "guardar los juguetes": {
+      "http_status": 200,
+      "seconds": 0.812,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 11363,
+            "label": "saco de juguetes"
+          },
+          {
+            "external_id": 11385,
+            "label": "tienda de juguetes"
+          },
+          {
+            "external_id": 11386,
+            "label": "tienda de juguetes"
+          },
+          {
+            "external_id": 8680,
+            "label": "recoger los juguetes"
+          },
+          {
+            "external_id": 37156,
+            "label": "juguetes de baño"
+          },
+          {
+            "external_id": 9813,
+            "label": "juguetes"
+          },
+          {
+            "external_id": 34657,
+            "label": "guardar debajo del asiento delantero"
+          },
+          {
+            "external_id": 28721,
+            "label": "catálogo de juguetes"
+          },
+          {
+            "external_id": 34665,
+            "label": "guardar debajo del asiento"
+          },
+          {
+            "external_id": 37938,
+            "label": "guardar ropa"
+          },
+          {
+            "external_id": 37189,
+            "label": "guardar el cuaderno de comunicación"
+          },
+          {
+            "external_id": 36542,
+            "label": "guardar el cepillo"
+          },
+          {
+            "external_id": 6071,
+            "label": "silencio"
+          },
+          {
+            "external_id": 8596,
+            "label": "guardar en el cajón"
+          },
+          {
+            "external_id": 37043,
+            "label": "guardar la mascarilla"
+          },
+          {
+            "external_id": 25453,
+            "label": "silenciar"
+          },
+          {
+            "external_id": 5514,
+            "label": "guardar"
+          },
+          {
+            "external_id": 5936,
+            "label": "silencio"
+          },
+          {
+            "external_id": 36543,
+            "label": "guardar el peine"
+          },
+          {
+            "external_id": 32568,
+            "label": "juguetes"
+          },
+          {
+            "external_id": 21914,
+            "label": "guardar el peine"
+          },
+          {
+            "external_id": 39842,
+            "label": "guardar un secreto"
+          }
+        ],
+        "remote_status": "available"
+      }
+    },
+    "cerrar la caja": {
+      "http_status": 200,
+      "seconds": 0.791,
+      "result": {
+        "local": [],
+        "alternatives": [
+          {
+            "external_id": 37397,
+            "label": "cerrar bolsa de ostomía"
+          },
+          {
+            "external_id": 37398,
+            "label": "cerrar bolsa de ostomía"
+          },
+          {
+            "external_id": 11212,
+            "label": "cerrar la ventana"
+          },
+          {
+            "external_id": 24021,
+            "label": "cerrar la puerta"
+          },
+          {
+            "external_id": 28457,
+            "label": "cerrar la puerta"
+          },
+          {
+            "external_id": 24022,
+            "label": "cerrar la puerta"
+          },
+          {
+            "external_id": 37200,
+            "label": "cerrar con llave"
+          },
+          {
+            "external_id": 39265,
+            "label": "casa para pájaros"
+          },
+          {
+            "external_id": 37476,
+            "label": "cerrar las puertas"
+          },
+          {
+            "external_id": 37948,
+            "label": "caja"
+          },
+          {
+            "external_id": 10146,
+            "label": "cerrar"
+          },
+          {
+            "external_id": 2677,
+            "label": "caja registradora"
+          },
+          {
+            "external_id": 6068,
+            "label": "caja fuerte"
+          },
+          {
+            "external_id": 19528,
+            "label": "caja de ahorros"
+          },
+          {
+            "external_id": 7054,
+            "label": "cartón"
+          },
+          {
+            "external_id": 11739,
+            "label": "cerrar el grifo"
+          },
+          {
+            "external_id": 35787,
+            "label": "cerrar el pestillo"
+          },
+          {
+            "external_id": 39915,
+            "label": "caja de música"
+          },
+          {
+            "external_id": 5935,
+            "label": "caja"
+          },
+          {
+            "external_id": 4924,
+            "label": "caja china"
+          },
+          {
+            "external_id": 37390,
+            "label": "cerrar pinza de bolsa de ostomía"
+          },
+          {
+            "external_id": 37058,
+            "label": "caja de madera"
+          },
+          {
+            "external_id": 2637,
+            "label": "abrir la caja"
+          },
+          {
+            "external_id": 2676,
+            "label": "caja de herramientas"
+          }
+        ],
+        "remote_status": "available"
+      }
+    }
+  },
+  "retained_catalog_count": 0,
+  "retained_routine_count": 0
+}

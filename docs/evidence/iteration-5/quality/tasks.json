@@ -1,0 +1,41 @@
+{
+  "pictograms": [
+    {"id": "P1", "label": "manzana", "queries": ["manzana"]},
+    {"id": "P2", "label": "cepillo de dientes", "queries": ["cepillo de dientes"]},
+    {"id": "P3", "label": "mochila", "queries": ["mochila"]},
+    {"id": "P4", "label": "pijama", "queries": ["pijama"]},
+    {"id": "P5", "label": "vaso de prueba", "source": "imagen PNG propia"}
+  ],
+  "routines": [
+    {"id": "R1", "description": "Lavarse las manos", "setup": "Lavado junto al lavabo con jabón, agua y toalla.", "steps": [
+      {"label": "echar el jabón", "query": "echar jabón"},
+      {"label": "lavar las manos", "query": "lavar las manos"},
+      {"label": "aclarar las manos", "query": "aclarar"},
+      {"label": "secar las manos", "query": "secar las manos"}
+    ]},
+    {"id": "R2", "description": "Cepillarse los dientes", "setup": "Utensilios preparados; la secuencia de prueba termina al dejar el cepillo en su sitio.", "steps": [
+      {"label": "echar la pasta de dientes", "query": "echar pasta de dientes"},
+      {"label": "cepillar los dientes", "query": "cepillar los dientes"},
+      {"label": "enjuagar la boca", "query": "enjuagar la boca"},
+      {"label": "guardar el cepillo", "query": "guardar el cepillo"}
+    ]},
+    {"id": "R3", "description": "Prepararse para dormir", "setup": "Secuencia doméstica de cuatro pasos. El pijama y el cepillo están disponibles. Acostarse y apagar la luz pueden intercambiarse si la lámpara es alcanzable.", "steps": [
+      {"label": "poner el pijama", "query": "pijama"},
+      {"label": "cepillar los dientes", "query": "cepillar los dientes"},
+      {"label": "acostar", "query": "acostar"},
+      {"label": "apagar la luz", "query": "apagar la luz"}
+    ]},
+    {"id": "R4", "description": "Ir al baño", "setup": "Trayecto ya iniciado. Un solo paso de uso del váter admite orinar o defecar; se requiere descargar el agua y lavarse las manos.", "steps": [
+      {"label": "sentar en el váter", "query": "sentar en el váter"},
+      {"label": "orinar", "query": "hacer pis"},
+      {"label": "tirar de la cadena", "query": "tirar de la cadena"},
+      {"label": "lavar las manos", "query": "lavar las manos"}
+    ]},
+    {"id": "R5", "description": "Guardar los juguetes", "setup": "Juguetes dispersos y una caja con tapa. Separar por tipo es una condición explícita de la tarea de comparación.", "steps": [
+      {"label": "recoger los juguetes", "query": "recoger los juguetes"},
+      {"label": "clasificar los juguetes", "query": "clasificar"},
+      {"label": "guardar los juguetes", "query": "guardar los juguetes"},
+      {"label": "cerrar la caja", "query": "cerrar la caja"}
+    ]}
+  ]
+}
