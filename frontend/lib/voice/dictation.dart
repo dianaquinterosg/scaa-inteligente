@@ -86,11 +86,13 @@ class _DictationDialogState extends State<_DictationDialog> {
     try {
       await _channel.invokeMethod<void>('finish');
     } on PlatformException {
-      if (mounted && _active)
+      if (mounted && _active) {
         setState(() => _error = 'No pudimos completar el dictado.');
+      }
     } on MissingPluginException {
-      if (mounted && _active)
+      if (mounted && _active) {
         setState(() => _error = 'El dictado no está disponible.');
+      }
     }
   }
 
