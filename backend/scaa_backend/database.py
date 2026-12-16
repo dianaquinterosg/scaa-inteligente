@@ -1,6 +1,7 @@
 """Conexiones SQLite compartidas por la API y las migraciones versionadas."""
 
 from contextlib import contextmanager
+from os import getuid
 from pathlib import Path
 import sqlite3
 from typing import Iterator
@@ -29,6 +30,12 @@ class Database:
             self.path.touch(mode=0o600, exist_ok=False)
         except FileExistsError:
             pass
+
+    def require_private(self) -> None:
+        for path in (self.path.parent, self.path):
+            permissions = path.lstat()
+            if path.is_symlink() or permissions.st_uid != getuid() or permissions.st_mode & 0o077:
+                raise PermissionError(f"Protege el directorio del entorno y SQLite con modos 0700 y 0600: {path}")
 
     def check(self) -> None:
         with self.connection() as connection:

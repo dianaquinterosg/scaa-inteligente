@@ -1,7 +1,8 @@
 """Coordinación de propuestas en memoria y confirmación de rutinas."""
 
-from fastapi import APIRouter, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 
+from .administration import require_admin
 from .catalog import CatalogError, PreparedImage
 from .catalog_api import Identifier, remote_image
 from .routine_association import associate
@@ -11,7 +12,7 @@ from .routine_models import ProposalInput, RoutineApproval
 router = APIRouter(prefix="/api/v1/routines")
 
 
-@router.post("/proposals")
+@router.post("/proposals", dependencies=[Depends(require_admin)])
 def propose(payload: ProposalInput, request: Request):
     state = request.app.state
     profile = state.profiles.load()
@@ -36,12 +37,23 @@ def propose(payload: ProposalInput, request: Request):
 
 @router.get("")
 def routines(request: Request):
-    return request.app.state.routines.list()
+    items = request.app.state.routines.list()
+    if "authorization" in request.headers:
+        require_admin(request)
+    else:
+        for item in items:
+            item["description"] = ""
+    return items
 
 
 @router.get("/{identifier}")
 def routine(identifier: Identifier, request: Request):
-    return request.app.state.routines.get(identifier)
+    item = request.app.state.routines.get(identifier)
+    if "authorization" in request.headers:
+        require_admin(request)
+    else:
+        item["description"] = ""
+    return item
 
 
 def confirm(payload, request, identifier=None):
@@ -57,17 +69,17 @@ def confirm(payload, request, identifier=None):
     return state.routines.save(payload, external_images, identifier)
 
 
-@router.post("", status_code=201)
+@router.post("", status_code=201, dependencies=[Depends(require_admin)])
 def create(payload: RoutineApproval, request: Request):
     return confirm(payload, request)
 
 
-@router.put("/{identifier}")
+@router.put("/{identifier}", dependencies=[Depends(require_admin)])
 def update(identifier: Identifier, payload: RoutineApproval, request: Request):
     return confirm(payload, request, identifier)
 
 
-@router.delete("/{identifier}", status_code=204)
+@router.delete("/{identifier}", status_code=204, dependencies=[Depends(require_admin)])
 def delete(identifier: Identifier, request: Request):
     request.app.state.routines.delete(identifier)
     return Response(status_code=204)

@@ -10,6 +10,7 @@ from fastapi.exceptions import RequestValidationError
 from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
+from .administration import require_admin
 from .arasaac import ArasaacNotFound, ArasaacUnavailable, MAX_IMAGE_BYTES
 from .catalog import CatalogError, image_format
 from .image_generation import ImageGenerationError, PROVIDER
@@ -87,17 +88,17 @@ def categories(request: Request):
     return request.app.state.catalog.categories()
 
 
-@router.post("/categories", status_code=201)
+@router.post("/categories", status_code=201, dependencies=[Depends(require_admin)])
 def create_category(payload: CategoryInput, request: Request):
     return request.app.state.catalog.save_category(payload.name)
 
 
-@router.put("/categories/{identifier}")
+@router.put("/categories/{identifier}", dependencies=[Depends(require_admin)])
 def rename_category(identifier: Identifier, payload: CategoryInput, request: Request):
     return request.app.state.catalog.save_category(payload.name, identifier)
 
 
-@router.delete("/categories/{identifier}", status_code=204)
+@router.delete("/categories/{identifier}", status_code=204, dependencies=[Depends(require_admin)])
 def delete_category(identifier: Identifier, request: Request):
     request.app.state.catalog.delete_category(identifier)
     return Response(status_code=204)
@@ -110,7 +111,7 @@ def list_pictograms(request: Request, category_id: int | None = None):
     return request.app.state.catalog.list(category_id=category_id)
 
 
-@router.get("/pictograms/search")
+@router.get("/pictograms/search", dependencies=[Depends(require_admin)])
 def search(request: Request, q: str, category_id: int | None = None, alternatives: bool = False):
     try:
         q = clean(q, 100)
@@ -141,7 +142,7 @@ class ImagePrompt(BaseModel):
         return clean(label, 100)
 
 
-@router.post("/pictograms/generate")
+@router.post("/pictograms/generate", dependencies=[Depends(require_admin)])
 async def generate_pictogram(payload: ImagePrompt, request: Request):
     generator = request.app.state.image_generator
     if generator is None:
@@ -172,7 +173,7 @@ def image_response(data, media_type):
     })
 
 
-@router.get("/pictograms/arasaac/{identifier}/image")
+@router.get("/pictograms/arasaac/{identifier}/image", dependencies=[Depends(require_admin)])
 def preview_arasaac(identifier: Identifier, request: Request):
     data = remote_image(request, identifier)
     return image_response(data, image_format(data)[1])
@@ -190,7 +191,7 @@ async def read_approval(request: Request):
         raise RequestValidationError(error.errors()) from error
 
 
-@router.post("/pictograms", status_code=201)
+@router.post("/pictograms", status_code=201, dependencies=[Depends(require_admin)])
 def approve(request: Request, payload: Annotated[PictogramApproval, Depends(read_approval)]):
     catalog = request.app.state.catalog
     duplicate = "Esta referencia ARASAAC ya está guardada. Reutilízala desde Mis pictogramas."
@@ -219,7 +220,7 @@ def approve(request: Request, payload: Annotated[PictogramApproval, Depends(read
         raise
 
 
-@router.put("/pictograms/{identifier}")
+@router.put("/pictograms/{identifier}", dependencies=[Depends(require_admin)])
 def update(identifier: Identifier, payload: PictogramInput, request: Request):
     return request.app.state.catalog.update(identifier, payload.label, payload.category_ids)
 
@@ -229,7 +230,7 @@ def stored_image(identifier: Identifier, request: Request):
     return image_response(*request.app.state.catalog.image(identifier))
 
 
-@router.delete("/pictograms/{identifier}", status_code=204)
+@router.delete("/pictograms/{identifier}", status_code=204, dependencies=[Depends(require_admin)])
 def delete(identifier: Identifier, request: Request):
     try:
         request.app.state.catalog.delete(identifier)

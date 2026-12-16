@@ -1,8 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scaa_inteligente/backend_client.dart';
+import 'package:scaa_inteligente/admin_session.dart';
 import 'package:scaa_inteligente/main.dart';
 import 'package:scaa_inteligente/profile.dart';
+
+class FakeAdminAccess extends AdminAccess {
+  bool _active = false;
+
+  @override
+  bool get active => _active;
+
+  @override
+  Future<void> signIn(String password) async {
+    if (password != 'credencial de prueba') {
+      throw const ApiException(401, 'Credencial incorrecta.');
+    }
+    _active = true;
+    notifyListeners();
+  }
+
+  @override
+  Future<void> signOut() async {
+    _active = false;
+    notifyListeners();
+  }
+}
 
 class FakeStore implements ProfileStore {
   FakeStore([this.current]);
@@ -10,8 +33,10 @@ class FakeStore implements ProfileStore {
   bool failSave = false;
   bool failLoad = false;
   int saves = 0;
+  int loads = 0;
   @override
   Future<ProfileData?> load() async {
+    loads++;
     if (failLoad) throw const ApiException(503, 'Fallo controlado');
     return current;
   }
@@ -28,6 +53,10 @@ class FakeStore implements ProfileStore {
 Future<void> enterAdministration(WidgetTester tester) async {
   await tester.tap(find.text('Acceso de administración'));
   await tester.pumpAndSettle();
+  await tester.enterText(
+    find.byKey(const ValueKey('admin-password')),
+    'credencial de prueba',
+  );
   await tester.tap(find.text('Confirmar acceso'));
   await tester.pumpAndSettle();
 }
@@ -35,7 +64,13 @@ Future<void> enterAdministration(WidgetTester tester) async {
 Future<void> openApp(WidgetTester tester, FakeStore store) async {
   await tester.binding.setSurfaceSize(const Size(1000, 1800));
   addTearDown(() => tester.binding.setSurfaceSize(null));
-  await tester.pumpWidget(ScaaApp(key: UniqueKey(), profileStore: store));
+  await tester.pumpWidget(
+    ScaaApp(
+      key: UniqueKey(),
+      profileStore: store,
+      adminAccess: FakeAdminAccess(),
+    ),
+  );
   await tester.pumpAndSettle();
   await enterAdministration(tester);
 }
@@ -79,7 +114,9 @@ void main() {
         tester.platformDispatcher.clearTextScaleFactorTestValue();
         return tester.binding.setSurfaceSize(null);
       });
-      await tester.pumpWidget(ScaaApp(profileStore: store));
+      await tester.pumpWidget(
+        ScaaApp(profileStore: store, adminAccess: FakeAdminAccess()),
+      );
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       await enterAdministration(tester);
@@ -209,7 +246,13 @@ void main() {
       await tester.pump();
       await save(tester);
       expect(store.current!.interests, isEmpty);
-      await tester.pumpWidget(ScaaApp(key: UniqueKey(), profileStore: store));
+      await tester.pumpWidget(
+        ScaaApp(
+          key: UniqueKey(),
+          profileStore: store,
+          adminAccess: FakeAdminAccess(),
+        ),
+      );
       await tester.pumpAndSettle();
       await enterAdministration(tester);
       expect(find.text('Caminar'), findsOneWidget);

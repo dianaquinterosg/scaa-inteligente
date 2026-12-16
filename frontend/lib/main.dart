@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'admin_session.dart';
+import 'backend_client.dart';
 import 'design/scaa_theme.dart';
 import 'pictograms/catalog_api.dart';
 import 'profile.dart';
@@ -8,32 +10,50 @@ import 'routines/routine_api.dart';
 
 void main() => runApp(const ScaaApp());
 
-class ScaaApp extends StatelessWidget {
+class ScaaApp extends StatefulWidget {
   const ScaaApp({
     super.key,
     this.checkConnection,
     this.profileStore,
     this.catalogStore,
     this.routineStore,
+    this.adminAccess,
   });
 
   final Future<void> Function()? checkConnection;
   final ProfileStore? profileStore;
   final CatalogStore? catalogStore;
   final RoutineStore? routineStore;
+  final AdminAccess? adminAccess;
+
+  @override
+  State<ScaaApp> createState() => _ScaaAppState();
+}
+
+class _ScaaAppState extends State<ScaaApp> {
+  final _client = BackendClient();
+  late final _session = widget.adminAccess ?? AdminSession(_client);
+
+  @override
+  void dispose() {
+    if (widget.adminAccess == null) _session.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'SCAA Inteligente',
     debugShowCheckedModeBanner: false,
     theme: ScaaTheme.light,
-    home: checkConnection == null
+    home: widget.checkConnection == null
         ? ProfileGate(
-            store: profileStore ?? ProfileApi(),
-            catalog: catalogStore ?? CatalogApi(),
-            routines: routineStore ?? RoutineApi(),
+            store: widget.profileStore ?? ProfileApi(client: _client),
+            adminAccess: _session,
+            client: _client,
+            catalog: widget.catalogStore ?? CatalogApi(_client),
+            routines: widget.routineStore ?? RoutineApi(_client),
           )
-        : ConnectionScreen(check: checkConnection!),
+        : ConnectionScreen(check: widget.checkConnection!),
   );
 }
 

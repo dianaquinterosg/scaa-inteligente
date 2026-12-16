@@ -2,7 +2,7 @@ import base64
 import json
 import sqlite3
 
-from fastapi.testclient import TestClient
+from admin_support import admin_client
 import httpx
 import pytest
 
@@ -43,7 +43,7 @@ def app_context(tmp_path):
     settings = Settings("test", tmp_path)
     app = create_app(settings)
     app.state.arasaac = Remote(app.state.database)
-    with TestClient(app) as client:
+    with admin_client(app) as client:
         response = client.put(PROFILE, json={
             "alias": "Alias privado", "activities": ["Mochila azul", "Pescar"], "interests": ["Ajedrez"]
         })
@@ -154,7 +154,7 @@ def test_reuses_external_and_local_pictures_then_reopens_edits_and_deletes(app_c
     ]
     assert client.get(path).json() == routine
     assert client.get(routine["steps"][0]["pictogram"]["image_url"]).status_code == 200
-    with TestClient(create_app(settings)) as restarted:
+    with admin_client(create_app(settings)) as restarted:
         assert restarted.get(path).json() == routine
         edited = restarted.put(path, json=approval(
             local(1, own["id"], "Confirmar"), local(2, imported, "Abrir"), name="Mi mochila",
@@ -234,7 +234,7 @@ def test_linguistic_association_sends_the_exact_label_and_reuses_duplicate_queri
 
     app.state.generator = Generator()
     app.state.arasaac = remote = RemoteKeywords()
-    with TestClient(app) as client:
+    with admin_client(app) as client:
         assert client.put(PROFILE, json={"alias": "Perfil sintético"}).status_code == 200
         saved_picture = picture(client, "abrir la puerta")
         response = client.post(f"{R}/proposals", json={"description": "Higiene"})
@@ -253,7 +253,7 @@ def test_linguistic_association_sends_the_exact_label_and_reuses_duplicate_queri
 
 def test_linguistic_profile_keeps_twelve_manual_steps_for_creation_and_editing(tmp_path):
     app = create_app(Settings("test", tmp_path, ollama_prompt_profile="linguistic"))
-    with TestClient(app) as client:
+    with admin_client(app) as client:
         assert client.put(PROFILE, json={"alias": "Perfil sintético"}).status_code == 200
         item = picture(client)
         steps = [local(i, item["id"], f"Acción {i}") for i in range(1, 13)]

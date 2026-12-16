@@ -158,10 +158,7 @@ class ScaaExitAdministration extends StatelessWidget {
   @override
   Widget build(BuildContext context) => IconButton(
     tooltip: 'Volver a visualización',
-    onPressed: () {
-      onExit();
-      Navigator.pop(context);
-    },
+    onPressed: onExit,
     icon: const Icon(Icons.visibility_outlined),
   );
 }

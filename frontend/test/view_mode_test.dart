@@ -12,7 +12,7 @@ import 'package:scaa_inteligente/routines/routine_editor.dart';
 import 'package:scaa_inteligente/routines/routine_viewer.dart';
 
 import 'pictogram_test.dart' show FakeCatalog;
-import 'profile_test.dart' show FakeStore, enterAdministration;
+import 'profile_test.dart' show FakeAdminAccess, FakeStore, enterAdministration;
 import 'routine_test.dart' show FakeRoutines, savedPicture;
 
 RoutineData routine(int count) => RoutineData(
@@ -37,6 +37,40 @@ Future<void> press(WidgetTester tester, String text) async {
 }
 
 void main() {
+  testWidgets(
+    'La credencial errónea no carga perfil y perder sesión cierra la edición',
+    (tester) async {
+      final access = FakeAdminAccess();
+      final store = FakeStore(ProfileData(alias: 'Perfil privado'));
+      await tester.pumpWidget(
+        ScaaApp(adminAccess: access, profileStore: store),
+      );
+      await tester.pumpAndSettle();
+      expect(store.loads, 0);
+      await press(tester, 'Acceso de administración');
+      await tester.enterText(
+        find.byKey(const ValueKey('admin-password')),
+        'incorrecta',
+      );
+      await press(tester, 'Confirmar acceso');
+      expect(find.text('Credencial incorrecta.'), findsOneWidget);
+      expect(store.loads, 0);
+      await tester.enterText(
+        find.byKey(const ValueKey('admin-password')),
+        'credencial de prueba',
+      );
+      await press(tester, 'Confirmar acceso');
+      expect(find.text('¡Hola, Perfil privado!'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('edit-profile')));
+      await tester.pumpAndSettle();
+      await access.signOut();
+      await tester.pumpAndSettle();
+      expect(find.text('¡Hola!'), findsOneWidget);
+      expect(find.text('Perfil privado'), findsNothing);
+      expect(find.byKey(const ValueKey('save-profile')), findsNothing);
+    },
+  );
+
   final speech = <String>[];
   const channel = MethodChannel('scaa/speech_output');
   setUp(() {
@@ -68,13 +102,15 @@ void main() {
       });
       await tester.pumpWidget(
         ScaaApp(
+          adminAccess: FakeAdminAccess(),
           profileStore: FakeStore(ProfileData(alias: 'Sol del Valle')),
           catalogStore: FakeCatalog(),
           routineStore: FakeRoutines(),
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('¡Hola, Sol del Valle!'), findsOneWidget);
+      expect(find.text('¡Hola!'), findsOneWidget);
+      expect(find.text('¡Hola, Sol del Valle!'), findsNothing);
       expect(find.text('Tu espacio de comunicación'), findsOneWidget);
       expect(find.text('Perfil y contexto'), findsNothing);
 
@@ -116,6 +152,7 @@ void main() {
       final catalog = FakeCatalog();
       final routines = FakeRoutines();
       Widget app() => ScaaApp(
+        adminAccess: FakeAdminAccess(),
         key: UniqueKey(),
         profileStore: profile,
         catalogStore: catalog,
@@ -163,6 +200,7 @@ void main() {
         ]);
       await tester.pumpWidget(
         ScaaApp(
+          adminAccess: FakeAdminAccess(),
           profileStore: FakeStore(),
           catalogStore: catalog,
           routineStore: FakeRoutines(),
@@ -212,6 +250,7 @@ void main() {
           final routines = FakeRoutines()..saved.add(routine(count));
           await tester.pumpWidget(
             ScaaApp(
+              adminAccess: FakeAdminAccess(),
               profileStore: FakeStore(),
               catalogStore: FakeCatalog(),
               routineStore: routines,
@@ -264,6 +303,7 @@ void main() {
       final routines = SlowRoutines()..saved.add(routine(1));
       await tester.pumpWidget(
         ScaaApp(
+          adminAccess: FakeAdminAccess(),
           profileStore: FakeStore(),
           catalogStore: FakeCatalog(),
           routineStore: routines,

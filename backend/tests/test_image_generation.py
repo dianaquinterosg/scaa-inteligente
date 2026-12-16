@@ -2,7 +2,7 @@ import asyncio
 import base64
 import json
 
-from fastapi.testclient import TestClient
+from admin_support import admin_client
 import httpx
 import pytest
 
@@ -27,7 +27,7 @@ def test_proposal_is_opt_in_and_does_not_write_until_approval(tmp_path):
             "status": "completed", "result": {"images": [{"b64_json": base64.b64encode(picture()).decode()}]},
         })
 
-    with TestClient(app) as client:
+    with admin_client(app) as client:
         assert client.post(CATALOG + "/generate", json={"label": "botella"}).status_code == 503
         app.state.image_generator = LocalImageGenerator("http://127.0.0.1:1234", 5, httpx.MockTransport(provider))
         proposal = client.post(CATALOG + "/generate", json={"label": "botella"}).json()
@@ -78,7 +78,7 @@ def test_invalid_generated_bytes_are_rejected(tmp_path):
         return httpx.Response(200, json={"status": "completed", "result": {"images": [{"b64_json": "YQ=="}]}})
 
     app.state.image_generator = LocalImageGenerator("http://localhost:1234", 5, httpx.MockTransport(provider))
-    with TestClient(app) as client:
+    with admin_client(app) as client:
         assert client.post(CATALOG + "/generate", json={"label": "agua"}).status_code == 502
         assert client.get(CATALOG).json() == []
 

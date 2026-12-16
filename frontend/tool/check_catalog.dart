@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:scaa_inteligente/backend_client.dart';
+import 'package:scaa_inteligente/backend_client.dart' show ApiException;
 import 'package:scaa_inteligente/pictograms/catalog_api.dart';
+
+import 'probe_session.dart';
 
 void check(bool condition, String message) {
   if (!condition) throw StateError(message);
@@ -12,7 +14,7 @@ Future<void> main(List<String> args) async {
   if (args.length != 1) {
     throw ArgumentError('Indica la URL del servidor de prueba');
   }
-  final client = BackendClient(baseUrl: args.single);
+  final client = await connectProbe(args.single);
   final api = CatalogApi(client);
   final tests = <String>[];
   final health = await client.requestJson('GET', '/api/v1/health') as Map;
@@ -60,7 +62,7 @@ Future<void> main(List<String> args) async {
   );
   tests.add('I2-HTTP-02-arasaac-real-vista-previa');
   await api.save(candidate.label, selected, item: candidate);
-  final reopened = CatalogApi(BackendClient(baseUrl: args.single));
+  final reopened = CatalogApi(client);
   final remote = (await reopened.list()).singleWhere(
     (item) => item.externalId == candidate.externalId,
   );

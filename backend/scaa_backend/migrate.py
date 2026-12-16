@@ -10,6 +10,7 @@ MIGRATIONS = [
     (2, DIRECTORY / "002_pictograms.sql"),
     (3, DIRECTORY / "003_routines.sql"),
     (4, DIRECTORY / "004_generated_pictograms.sql"),
+    (5, DIRECTORY / "005_administration.sql"),
 ]
 
 

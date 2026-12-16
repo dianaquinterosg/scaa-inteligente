@@ -2,7 +2,7 @@ import base64
 from io import BytesIO
 
 import httpx
-from fastapi.testclient import TestClient
+from admin_support import admin_client
 from PIL import Image
 import pytest
 
@@ -30,7 +30,7 @@ def catalog(tmp_path):
     app = create_app(Settings("test", tmp_path))
     calls = []
     app.state.arasaac = ArasaacClient(httpx.MockTransport(lambda request: remote(request, calls)))
-    with TestClient(app) as client:
+    with admin_client(app) as client:
         yield client, app, calls
 
 
@@ -115,7 +115,7 @@ def test_arasaac_attribution_unique_reference_and_reopen(tmp_path):
     calls = []
     app.state.arasaac = ArasaacClient(httpx.MockTransport(lambda req: remote(req, calls)))
     payload = {"confirmed": True, "external_id": 123, "label": "Beber"}
-    with TestClient(app) as client:
+    with admin_client(app) as client:
         response = client.post(PICTOGRAMS, json=payload)
         assert response.status_code == 201
         item = response.json()
@@ -124,14 +124,14 @@ def test_arasaac_attribution_unique_reference_and_reopen(tmp_path):
         assert len(calls) == 1
         folder = app.state.catalog.directory
         assert len(list(folder.iterdir())) == 1
-    with TestClient(create_app(settings)) as restarted:
+    with admin_client(create_app(settings)) as restarted:
         assert restarted.get(PICTOGRAMS).json() == [item]
         assert restarted.get(item["image_url"]).content == picture()
 
 
 def test_category_lifecycle_relationships_filter_and_reopen(tmp_path):
     settings = Settings("test", tmp_path)
-    with TestClient(create_app(settings)) as client:
+    with admin_client(create_app(settings)) as client:
         assert client.post(CATEGORIES, json={"name": " "}).status_code == 422
         first = client.post(CATEGORIES, json={"name": " Higiene "}).json()
         second = client.post(CATEGORIES, json={"name": "Casa"}).json()
@@ -152,7 +152,7 @@ def test_category_lifecycle_relationships_filter_and_reopen(tmp_path):
         assert client.get(PICTOGRAMS, params={"category_id": a}).json() == []
         updated = client.put(path, json={"label": "Agua", "category_ids": [a, b]}).json()
         assert updated["id"] == item["id"]
-    with TestClient(create_app(settings)) as client:
+    with admin_client(create_app(settings)) as client:
         assert {row["name"] for row in client.get(CATEGORIES).json()} == {"Aseo", "Casa"}
         assert client.get(PICTOGRAMS, params={"category_id": a}).json() == [updated]
         assert client.delete(f"{CATEGORIES}/{a}").status_code == 204
@@ -187,7 +187,7 @@ def test_file_write_failure_rolls_back_approval(catalog):
 def test_reopen_recovers_interrupted_files_without_touching_foreign_files(tmp_path):
     settings = Settings("test", tmp_path)
     app = create_app(settings)
-    with TestClient(app) as client:
+    with admin_client(app) as client:
         saved = client.post(PICTOGRAMS, json=custom()).json()
         directory = app.state.catalog.directory
         original = next(directory.iterdir())
@@ -196,7 +196,7 @@ def test_reopen_recovers_interrupted_files_without_touching_foreign_files(tmp_pa
         orphan.write_bytes(picture())
         other = directory / "nota.txt"
         other.write_text("archivo ajeno")
-    with TestClient(create_app(settings)) as restarted:
+    with admin_client(create_app(settings)) as restarted:
         assert restarted.get(saved["image_url"]).content == picture()
         assert set(directory.iterdir()) == {other, original}
 

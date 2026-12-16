@@ -5,6 +5,7 @@ import '../design/scaa_theme.dart';
 import '../pictograms/catalog_api.dart';
 import '../pictograms/catalog_controls.dart';
 import '../pictograms/pictogram_screen.dart';
+import '../pictograms/pictogram_image.dart';
 
 class RoutinePicture extends StatelessWidget {
   const RoutinePicture(this.picture, {super.key, required this.catalog});
@@ -12,13 +13,9 @@ class RoutinePicture extends StatelessWidget {
   final CatalogStore catalog;
 
   @override
-  Widget build(BuildContext context) => Image.network(
-    catalog.imageUrl(picture).toString(),
+  Widget build(BuildContext context) => SizedBox(
     height: 84,
-    fit: BoxFit.contain,
-    cacheWidth: 240,
-    excludeFromSemantics: true,
-    errorBuilder: (_, _, _) => const Text('Vista previa no disponible'),
+    child: PictogramThumbnail(catalog: catalog, item: picture),
   );
 }
 

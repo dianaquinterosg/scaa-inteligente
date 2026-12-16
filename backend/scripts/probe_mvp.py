@@ -12,6 +12,7 @@ import httpx
 
 from scaa_backend.main import create_app
 from scaa_backend.settings import Settings
+from synthetic_admin import login, prepare
 
 API = "/api/v1"
 MODEL = "qwen3:4b-instruct"
@@ -179,15 +180,18 @@ def main():
             "test", Path(directory), ollama_base_url=args.ollama_url,
             ollama_model=MODEL, ollama_prompt_profile=PROFILE,
         )
+        password = prepare(settings)
         app = create_app(settings)
         app.state.generator.transport = trace
-        with TestClient(app) as client:
+        with TestClient(app, base_url="https://testserver") as client:
+            login(client, password)
             report = {"model": MODEL, "routine_prompt_profile": PROFILE, "ollama_url": args.ollama_url}
             report["initial_profile_status"] = client.get(API + "/profile").status_code
             report["cu04"] = exercise_recommendations(client, trace)
             report["cu01_cu02_cu03"] = exercise_routine(client)
 
-        with TestClient(create_app(settings)) as client:
+        with TestClient(create_app(settings), base_url="https://testserver") as client:
+            login(client, password)
             saved = report["cu01_cu02_cu03"].get("stored_routine")
             report["restart"] = {
                 "health_status": client.get(API + "/health").status_code,

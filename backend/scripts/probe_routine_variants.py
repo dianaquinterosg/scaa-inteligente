@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient
 from scaa_backend.main import create_app
 from scaa_backend.routine_generation import GeneratedRoutine
 from scaa_backend.settings import Settings
+from synthetic_admin import login, prepare
 
 
 class EmptyArasaac:
@@ -48,9 +49,12 @@ def main():
         for model in (candidate,) if args.candidate_only else (baseline, candidate):
             with TemporaryDirectory() as tmp:
                 profile = 'alternate' if model == candidate else 'baseline'
-                app = create_app(Settings('test', Path(tmp), ollama_model=model, ollama_prompt_profile=profile))
+                settings = Settings('test', Path(tmp), ollama_model=model, ollama_prompt_profile=profile)
+                password = prepare(settings)
+                app = create_app(settings)
                 app.state.arasaac = EmptyArasaac()
-                with TestClient(app) as api:
+                with TestClient(app, base_url="https://testserver") as api:
+                    login(api, password)
                     for case in reserved:
                         capture = {}
                         captured_calls = []

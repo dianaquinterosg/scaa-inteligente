@@ -10,7 +10,7 @@ from scaa_backend.settings import Settings
 
 def test_health_initializes_profile_schema(tmp_path):
     settings = Settings("test", tmp_path)
-    with TestClient(create_app(settings)) as client:
+    with TestClient(create_app(settings), client=("127.0.0.1", 50000)) as client:
         response = client.get("/api/v1/health")
         assert response.status_code == 200
         assert response.json() == {"status": "ok", "database": "ok", "environment": "test"}
@@ -19,8 +19,9 @@ def test_health_initializes_profile_schema(tmp_path):
         assert set(connection.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()) == {
             ("profile",), ("context_item",), ("pictogram",), ("category",),
             ("pictogram_category",), ("sqlite_sequence",), ("routine",), ("routine_step",),
+            ("administrator",),
         }
-        assert connection.execute("PRAGMA user_version").fetchone() == (4,)
+        assert connection.execute("PRAGMA user_version").fetchone() == (5,)
 
 
 def test_database_transactions_and_foreign_keys(tmp_path):
@@ -64,7 +65,7 @@ def test_settings_read_and_validate_environment(monkeypatch, tmp_path):
 
 def test_health_does_not_expose_storage_paths(tmp_path, monkeypatch):
     app = create_app(Settings("test", tmp_path))
-    with TestClient(app) as client:
+    with TestClient(app, base_url="https://testserver") as client:
         def fail():
             raise sqlite3.OperationalError(f"error interno: {tmp_path}")
         monkeypatch.setattr(app.state.database, "check", fail)

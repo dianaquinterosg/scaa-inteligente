@@ -139,7 +139,7 @@ class CatalogApi implements CatalogStore {
   }
 
   @override
-  Uri imageUrl(Pictogram item) => _client.baseUri.resolve(item.imagePath);
+  Uri imageUrl(Pictogram item) => _client.endpoint(item.imagePath);
 
   @override
   Future<Uint8List> preview(Pictogram item) async {
@@ -147,7 +147,15 @@ class CatalogApi implements CatalogStore {
     final client = HttpClient()..connectionTimeout = timeout;
     try {
       final request = await client.getUrl(imageUrl(item)).timeout(timeout);
+      request.followRedirects = false;
+      final token = _client.sessionToken;
+      if (item.id == null && token != null) {
+        request.headers.set(HttpHeaders.authorizationHeader, 'Bearer $token');
+      }
       final response = await request.close().timeout(timeout);
+      if (response.statusCode == HttpStatus.unauthorized) {
+        _client.rejectSession(token);
+      }
       if (response.statusCode != 200) {
         throw ApiException(
           response.statusCode,

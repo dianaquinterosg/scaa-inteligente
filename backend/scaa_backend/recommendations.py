@@ -2,9 +2,10 @@
 
 from concurrent.futures import ThreadPoolExecutor
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import Field, field_validator
 
+from .administration import require_admin
 from .arasaac import ArasaacUnavailable
 from .catalog_api import clean
 from .routine_generation import GenerationError, StrictInput, normalize
@@ -28,7 +29,7 @@ class Vocabulary(StrictInput):
         return [clean(label, 60) for label in labels]
 
 
-@router.post("/recommendations")
+@router.post("/recommendations", dependencies=[Depends(require_admin)])
 def recommend(request: Request):
     state = request.app.state
     profile = state.profiles.load()

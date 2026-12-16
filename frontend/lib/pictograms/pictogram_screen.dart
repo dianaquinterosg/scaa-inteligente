@@ -490,7 +490,7 @@ class _PictogramGrid extends StatelessWidget {
                     children: [
                       SizedBox(
                         height: 100,
-                        child: PictogramImage(url: store.imageUrl(item)),
+                        child: PictogramThumbnail(catalog: store, item: item),
                       ),
                       const SizedBox(height: ScaaLayout.small),
                       Text(item.label, textAlign: TextAlign.center),

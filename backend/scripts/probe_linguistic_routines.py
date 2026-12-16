@@ -17,6 +17,7 @@ from scaa_backend.arasaac import ArasaacClient, ArasaacUnavailable
 from scaa_backend.main import create_app
 from scaa_backend.routine_generation import LINGUISTIC_MAX_STEPS, LINGUISTIC_MIN_STEPS
 from scaa_backend.settings import Settings
+from synthetic_admin import login, prepare
 
 MODEL = "qwen3:4b-instruct"
 OLLAMA = "http://127.0.0.1:11434"
@@ -31,7 +32,9 @@ def run(output):
         preload = ollama.post(OLLAMA + "/api/generate", json={"model": MODEL, "keep_alive": "10m"})
         preload.raise_for_status()
         resident = next(row for row in ollama.get(OLLAMA + "/api/ps").json()["models"] if row["name"] == MODEL)
-        app = create_app(Settings("test", Path(storage), ollama_model=MODEL, ollama_prompt_profile="linguistic"))
+        settings = Settings("test", Path(storage), ollama_model=MODEL, ollama_prompt_profile="linguistic")
+        password = prepare(settings)
+        app = create_app(settings)
         catalog_list = app.state.catalog.list
         measurements = {}
         queries = {}
@@ -109,6 +112,7 @@ def run(output):
                 with httpx.Client(base_url=f"http://127.0.0.1:{port}/api/v1", timeout=70, trust_env=False) as api, patch.object(
                     routine_api, "associate", capture_association
                 ), patch.object(routine_association, "best_local", capture_local_match):
+                    login(api, password, "/admin/session")
                     assert api.put("/profile", json={"alias": "Perfil sintético"}).status_code == 200
                     report = {
                         "model": MODEL, "ollama_version": ollama.get(OLLAMA + "/api/version").json()["version"],

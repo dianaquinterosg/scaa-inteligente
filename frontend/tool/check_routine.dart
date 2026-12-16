@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:scaa_inteligente/backend_client.dart';
+import 'package:scaa_inteligente/backend_client.dart' show ApiException;
 import 'package:scaa_inteligente/pictograms/catalog_api.dart';
 import 'package:scaa_inteligente/profile.dart';
 import 'package:scaa_inteligente/routines/routine_api.dart';
+
+import 'probe_session.dart';
 
 Future<void> main(List<String> args) async {
   final events = <Map<String, String>>[];
@@ -19,7 +21,7 @@ Future<void> main(List<String> args) async {
     if (args.length != 1) {
       throw ArgumentError('Indica la URL del backend aislado');
     }
-    final client = BackendClient(baseUrl: args.single);
+    final client = await connectProbe(args.single);
     final health = await client.requestJson('GET', '/api/v1/health') as Map;
     final routines = RoutineApi(client);
     final profile = ProfileApi(client: client);
@@ -113,7 +115,7 @@ Future<void> main(List<String> args) async {
     } on ApiException catch (error) {
       check(error.statusCode == 409, 'I3-HTTP-CA02.12-rutina-real');
     }
-    final reopened = RoutineApi(BackendClient(baseUrl: args.single));
+    final reopened = RoutineApi(client);
     check(
       (await reopened.get(routine.id!)).steps.length == 2,
       'I3-HTTP-recuperacion',

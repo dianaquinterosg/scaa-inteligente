@@ -20,6 +20,29 @@ class BackendClient {
             ),
       );
   final Uri baseUri;
+  String? sessionToken;
+  void Function()? onSessionRejected;
+
+  Uri endpoint(String path) {
+    final uri = baseUri.resolve(path);
+    final loopback =
+        uri.host == 'localhost' ||
+        InternetAddress.tryParse(uri.host)?.isLoopback == true;
+    if (uri.host.isEmpty ||
+        uri.userInfo.isNotEmpty ||
+        (uri.scheme != 'https' && !(uri.scheme == 'http' && loopback)) ||
+        !['http', 'https'].contains(baseUri.scheme) ||
+        uri.origin != baseUri.origin) {
+      throw const FormatException(
+        'Usa HTTPS para acceder fuera de este dispositivo.',
+      );
+    }
+    return uri;
+  }
+
+  void rejectSession(String? token) {
+    if (token != null && token == sessionToken) onSessionRejected?.call();
+  }
 
   Future<Object?> requestJson(
     String method,
@@ -27,19 +50,24 @@ class BackendClient {
     Map<String, dynamic>? body,
     Duration responseTimeout = const Duration(seconds: 5),
     Future<void>? cancelled,
+    String? tokenOverride,
   }) async {
-    if (!['http', 'https'].contains(baseUri.scheme) || baseUri.host.isEmpty) {
-      throw const FormatException('API_BASE_URL debe ser una URL HTTP o HTTPS');
-    }
+    final uri = endpoint(path);
+    final token = tokenOverride ?? sessionToken;
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 5);
     Future<Object?> send() async {
-      final request = await client.openUrl(method, baseUri.resolve(path));
+      final request = await client.openUrl(method, uri);
+      request.followRedirects = false;
+      if (token != null) {
+        request.headers.set(HttpHeaders.authorizationHeader, 'Bearer $token');
+      }
       request.headers.set(HttpHeaders.acceptHeader, 'application/json');
       if (body != null) {
         request.headers.contentType = ContentType.json;
         request.write(jsonEncode(body));
       }
       final response = await request.close().timeout(responseTimeout);
+      if (response.statusCode == HttpStatus.unauthorized) rejectSession(token);
       final text = await utf8.decoder
           .bind(response)
           .join()

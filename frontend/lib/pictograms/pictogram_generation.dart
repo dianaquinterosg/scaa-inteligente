@@ -16,9 +16,10 @@ typedef PictogramGenerator = Future<GeneratedPictogram?> Function(
 
 Future<GeneratedPictogram?> requestGeneratedPictogram(
   String label,
-  Future<void> cancelled,
-) async {
-  final data = await BackendClient().requestJson(
+  Future<void> cancelled, {
+  BackendClient? client,
+}) async {
+  final data = await (client ?? BackendClient()).requestJson(
     'POST',
     '/api/v1/pictograms/generate',
     body: {'label': label},

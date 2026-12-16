@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:scaa_inteligente/backend_client.dart';
 import 'package:scaa_inteligente/profile.dart';
 
+import 'probe_session.dart';
+
 /// Sonda destructiva solo sobre el backend de prueba aislado del ejecutor Python.
 Future<void> main(List<String> args) async {
   final results = <Map<String, String>>[];
@@ -16,7 +18,23 @@ Future<void> main(List<String> args) async {
     if (args.length != 1) {
       throw ArgumentError('Se requiere la URL del backend de prueba aislado');
     }
-    final api = ProfileApi(client: BackendClient(baseUrl: args.single));
+    final public = BackendClient(baseUrl: args.single);
+    Future<int?> accessStatus(BackendClient client) async {
+      try {
+        await client.requestJson('GET', '/api/v1/profile');
+        return 200;
+      } on ApiException catch (error) {
+        return error.statusCode;
+      }
+    }
+
+    check(await accessStatus(public) == 401, 'SEC-LIVE-01-perfil-sin-sesion');
+    check(
+      await public.requestJson('GET', '/api/v1/pictograms') is List,
+      'SEC-LIVE-02-catalogo-sin-sesion',
+    );
+    final client = await connectProbe(args.single);
+    final api = ProfileApi(client: client);
     check(await api.load() == null, 'I1-LIVE-01-perfil-ausente');
     final saved = await api.save(
       ProfileData(
@@ -59,11 +77,16 @@ Future<void> main(List<String> args) async {
       jsonEncode((await api.load())!.toJson()) == jsonEncode(edited.toJson()),
       'I1-LIVE-06-estado-confirmado-intacto',
     );
-    final reopened = ProfileApi(client: BackendClient(baseUrl: args.single));
+    final reopened = ProfileApi(
+      client: BackendClient(baseUrl: args.single)
+        ..sessionToken = client.sessionToken,
+    );
     check(
       (await reopened.load())!.alias == 'Perfil editado',
       'I1-LIVE-07-cliente-nuevo',
     );
+    await client.requestJson('DELETE', '/api/v1/admin/session');
+    check(await accessStatus(client) == 401, 'SEC-LIVE-03-token-revocado');
     stdout.writeln(jsonEncode({'status': 'passed', 'tests': results}));
   } catch (error) {
     stdout.writeln(

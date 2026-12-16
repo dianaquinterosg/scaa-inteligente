@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 
 from scaa_backend.main import create_app
 from scaa_backend.settings import Settings
+from synthetic_admin import login, prepare
 
 
 class FixedVocabulary:
@@ -23,13 +24,16 @@ def main():
     parser.add_argument("--arasaac-only", action="store_true", help="Usar vocabulario fijo para aislar ARASAAC.")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="scaa-cu04-") as directory:
-        app = create_app(Settings(
+        settings = Settings(
             "test", Path(directory), ollama_base_url=args.ollama_url,
             ollama_model="qwen3:4b-instruct", ollama_prompt_profile="linguistic",
-        ))
+        )
+        password = prepare(settings)
+        app = create_app(settings)
         if args.arasaac_only:
             app.state.recommendation_generator = FixedVocabulary()
-        with TestClient(app) as client:
+        with TestClient(app, base_url="https://testserver") as client:
+            login(client, password)
             client.put("/api/v1/profile", json={
                 "alias": "Perfil de prueba",
                 "interests": ["dibujar", "leer"],

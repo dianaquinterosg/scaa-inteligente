@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
+import 'admin_dialog.dart';
+import 'admin_session.dart';
 import 'backend_client.dart';
+import 'pictograms/pictogram_generation.dart';
 import 'design/scaa_components.dart';
 import 'design/scaa_theme.dart';
 import 'profile.dart';
@@ -17,44 +20,88 @@ class ProfileGate extends StatefulWidget {
     required this.store,
     required this.catalog,
     required this.routines,
+    required this.adminAccess,
+    required this.client,
   });
   final ProfileStore store;
   final CatalogStore catalog;
   final RoutineStore routines;
+  final AdminAccess adminAccess;
+  final BackendClient client;
   @override
   State<ProfileGate> createState() => _ProfileGateState();
 }
 
-class _ProfileGateState extends State<ProfileGate> {
+class _ProfileGateState extends State<ProfileGate> with WidgetsBindingObserver {
   ProfileData? _profile;
-  bool _loading = true;
+  bool _loading = false;
   bool _failed = false;
   bool _administration = false;
   bool _editing = false;
   bool _saved = false;
 
+  int _loadRequest = 0;
+  bool _backgrounded = false;
+
   @override
   void initState() {
     super.initState();
-    _load();
+    widget.adminAccess.addListener(_sessionChanged);
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    widget.adminAccess.removeListener(_sessionChanged);
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _backgrounded = false;
+    if (state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.paused) {
+      _backgrounded = true;
+      if (widget.adminAccess.active) _exitAdministration();
+    }
+  }
+
+  void _sessionChanged() {
+    if (widget.adminAccess.active && _backgrounded) {
+      _exitAdministration();
+      return;
+    }
+    if (widget.adminAccess.active || !_administration) return;
+    _loadRequest++;
+    setState(() {
+      _profile = null;
+      _administration = false;
+      _editing = false;
+      _saved = false;
+      _loading = false;
+      _failed = false;
+    });
+    Navigator.of(context).popUntil((route) => route.isFirst);
   }
 
   Future<void> _load() async {
+    final request = ++_loadRequest;
     setState(() {
       _loading = true;
       _failed = false;
     });
     try {
       final profile = await widget.store.load();
-      if (mounted) {
+      if (mounted && request == _loadRequest) {
         setState(() {
           _profile = profile;
-          _editing = _administration && profile == null;
+          _editing = profile == null;
           _loading = false;
         });
       }
     } catch (_) {
-      if (mounted) {
+      if (mounted && request == _loadRequest) {
         setState(() {
           _loading = false;
           _failed = true;
@@ -66,36 +113,30 @@ class _ProfileGateState extends State<ProfileGate> {
   Future<void> _enterAdministration() async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Entrar a administración'),
-        content: const Text(
-          'Desde este modo se pueden modificar el perfil, los pictogramas y las rutinas.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancelar'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Confirmar acceso'),
-          ),
-        ],
-      ),
+      barrierDismissible: false,
+      builder: (_) => AdminDialog(access: widget.adminAccess),
     );
-    if (confirmed == true && mounted) {
-      setState(() {
-        _administration = true;
-        _editing = !_loading && !_failed && _profile == null;
-      });
+    if (confirmed == true && mounted && widget.adminAccess.active) {
+      setState(() => _administration = true);
+      await _load();
     }
   }
 
-  void _exitAdministration() => setState(() {
-    _administration = false;
-    _editing = false;
-    _saved = false;
-  });
+  Future<void> _exitAdministration() async {
+    try {
+      await widget.adminAccess.signOut();
+    } catch (_) {
+      if (mounted && !_administration) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Acceso local cerrado. El servidor no confirmó el cierre.',
+            ),
+          ),
+        );
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -107,11 +148,14 @@ class _ProfileGateState extends State<ProfileGate> {
           _editing = false;
           _saved = false;
         }),
-        onSaved: (profile) => setState(() {
-          _profile = profile;
-          _editing = false;
-          _saved = true;
-        }),
+        onSaved: (profile) {
+          if (!_administration) return;
+          setState(() {
+            _profile = profile;
+            _editing = false;
+            _saved = true;
+          });
+        },
       );
     }
     return LayoutBuilder(
@@ -262,6 +306,12 @@ class _ProfileGateState extends State<ProfileGate> {
                                 store: widget.catalog,
                                 administration: administration,
                                 onExitAdministration: _exitAdministration,
+                                generateImage: (label, cancelled) =>
+                                    requestGeneratedPictogram(
+                                      label,
+                                      cancelled,
+                                      client: widget.client,
+                                    ),
                               ),
                             ),
                           ),
@@ -306,7 +356,7 @@ class _ProfileGateState extends State<ProfileGate> {
                       MaterialPageRoute(
                         builder: (_) => RecommendationsScreen(
                           catalog: widget.catalog,
-                          load: RecommendationApi().load,
+                          load: RecommendationApi(widget.client).load,
                           onExitAdministration: _exitAdministration,
                         ),
                       ),

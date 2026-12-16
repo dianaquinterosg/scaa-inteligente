@@ -1,7 +1,7 @@
 import sqlite3
 import json
 
-from fastapi.testclient import TestClient
+from admin_support import admin_client
 import pytest
 
 from scaa_backend.main import create_app
@@ -12,7 +12,7 @@ from scaa_backend.settings import Settings
 def configured(tmp_path):
     settings = Settings("test", tmp_path)
     app = create_app(settings)
-    with TestClient(app) as client:
+    with admin_client(app) as client:
         yield client, settings
 
 
@@ -92,7 +92,7 @@ def test_database_failure_rolls_back_alias_deletion_and_partial_insert(configure
 def test_profile_persists_across_application_restart(configured):
     client, settings = configured
     saved = client.put("/api/v1/profile", json={"alias": "Persistente", "frequent_routines": ["Lectura"]}).json()
-    with TestClient(create_app(settings)) as restarted:
+    with admin_client(create_app(settings)) as restarted:
         assert restarted.get("/api/v1/profile").json() == saved
 
 

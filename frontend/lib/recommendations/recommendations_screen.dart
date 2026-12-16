@@ -11,8 +11,13 @@ import '../pictograms/pictogram_image.dart';
 typedef RecommendationBatch = ({List<Pictogram> suggestions, String status});
 
 class RecommendationApi {
+  RecommendationApi([BackendClient? client])
+    : _client = client ?? BackendClient();
+
+  final BackendClient _client;
+
   Future<RecommendationBatch> load() async {
-    final result = await BackendClient().requestJson(
+    final result = await _client.requestJson(
       'POST',
       '/api/v1/recommendations',
       responseTimeout: const Duration(seconds: 155),
@@ -167,8 +172,9 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                               SizedBox(
                                 height: 112,
                                 width: 112,
-                                child: PictogramImage(
-                                  url: widget.catalog.imageUrl(item),
+                                child: PictogramThumbnail(
+                                  catalog: widget.catalog,
+                                  item: item,
                                 ),
                               ),
                               Text(

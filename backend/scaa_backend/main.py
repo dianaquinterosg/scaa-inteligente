@@ -1,14 +1,16 @@
 """API SCAA: perfil, catálogo y rutinas."""
 
 from contextlib import asynccontextmanager
+from ipaddress import ip_address
 import logging
 import sqlite3
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
+from .administration import Administration, require_admin, router as admin_router
 from .arasaac import ArasaacClient
 from .catalog import Catalog, CatalogError
 from .catalog_api import router as catalog_router
@@ -40,11 +42,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         database.initialize()
+        database.require_private()
         migrate(database)
         catalog.recover_files()
         yield
 
     app = FastAPI(title="SCAA Inteligente", version="0.3.0", lifespan=lifespan)
+    app.state.administration = Administration(database)
     app.state.database = database
     app.state.profiles = profiles
     app.state.catalog = catalog
@@ -61,9 +65,28 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.recommendation_generator = app.state.generator
     app.state.routines = RoutineRepository(database, catalog)
+    app.include_router(admin_router)
     app.include_router(catalog_router)
     app.include_router(routine_router)
     app.include_router(recommendations_router)
+
+    @app.middleware("http")
+    async def require_secure_transport(request: Request, call_next):
+        if request.scope["scheme"] != "https":
+            try:
+                local = request.client is not None and ip_address(request.client.host).is_loopback
+            except ValueError:
+                local = False
+            if not local:
+                return JSONResponse(
+                    status_code=403, content={"detail": "Usa HTTPS fuera de loopback."}
+                )
+        response = await call_next(request)
+        if "authorization" in request.headers or request.url.path.startswith(
+            ("/api/v1/admin/", "/api/v1/profile", "/api/v1/routines")
+        ):
+            response.headers["Cache-Control"] = "no-store"
+        return response
 
     @app.exception_handler(CatalogError)
     async def catalog_error(request, error: CatalogError):
@@ -84,7 +107,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                   for item in error.errors()]
         return JSONResponse(status_code=422, content={"detail": detail})
 
-    @app.get("/api/v1/profile", response_model=ProfileResponse)
+    @app.get("/api/v1/profile", response_model=ProfileResponse, dependencies=[Depends(require_admin)])
     def load_profile() -> ProfileResponse:
         try:
             profile = profiles.load()
@@ -94,7 +117,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise HTTPException(status_code=404, detail="Perfil no configurado")
         return profile
 
-    @app.put("/api/v1/profile", response_model=ProfileResponse)
+    @app.put("/api/v1/profile", response_model=ProfileResponse, dependencies=[Depends(require_admin)])
     def save_profile(payload: ProfilePayload) -> ProfileResponse:
         try:
             return profiles.save(payload)

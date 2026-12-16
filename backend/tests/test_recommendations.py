@@ -2,7 +2,7 @@
 
 import json
 
-from fastapi.testclient import TestClient
+from admin_support import admin_client
 import httpx
 import pytest
 
@@ -18,7 +18,7 @@ BASE = "/api/v1"
 @pytest.fixture
 def setup(tmp_path):
     app = create_app(Settings("test", tmp_path))
-    with TestClient(app) as client:
+    with admin_client(app) as client:
         yield client, app
 
 
