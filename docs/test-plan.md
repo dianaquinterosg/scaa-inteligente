@@ -92,3 +92,16 @@ OE1/OE2 requieren comparar tareas equivalentes del proceso de referencia y del p
 ## 8. Resultados de validación integral
 
 La [sonda real del MVP](evidence/iteration-5/mvp-validation.md) cubre la generación de CU03 y CU04, confirmación explícita, persistencia, recuperación y conflicto referencial con SQLite temporal. Complementa las pruebas controladas de fallos y los resultados previos. I5-03 e I5-04 requieren ejecución nativa en el dispositivo, e I5-05 requiere un proveedor real. Registrar la condición de cada escenario con el [checklist](evidence/iteration-5/manual-check.md). OE1–OE4 se miden con el [protocolo de evaluación](quality-evaluation.md).
+
+## 9. Cobertura por tipo de prueba
+
+| Tipo | Casos y criterios | Evidencia y alcance |
+|---|---|---|
+| Unitarias e integración controlada | T01–T07, T09–T14, regresión de I4, I5-01–I5-05 | Validaciones, transacciones y fallos con SQLite temporal, fixtures, mocks o transporte controlado según el caso. I5-05 verifica contrato del adaptador de imágenes, cancelación, timeout y origen. [Iteración 5](evidence/iteration-5/README.md) |
+| Widgets y análisis | I5-03, I5-04 e I5-06; RNF01 y RNF03 | Orientación, navegación, texto ampliado y canal nativo controlado. [Regresión integral](evidence/iteration-5/mvp-validation.md#regresión-de-cierre) |
+| Integración real | T08, T15, T16 por API, I5-01 e I5-02 | Ollama y ARASAAC reales, recuperación de SQLite y 409 con dependencias. [Sonda integral](evidence/iteration-5/mvp-validation.md) |
+| Aceptación funcional manual | CU01–CU03 e Iteración 4; I5-03 a I5-06 para el incremento | Aprobaciones previas conservadas. Para Iteración 5 quedan la validación integrada en iPad, voz, accesibilidad y generación de imágenes real. [Checklist](evidence/iteration-5/manual-check.md) |
+| Usabilidad y participantes | RNF01 y OE1–OE4 | Widgets y evaluación técnica preliminar disponibles. Faltan recorridos con participantes y observación de tiempos y autonomía. [Instrumentos](quality-evaluation.md) |
+| Integridad, errores y recuperación | T03, T12–T15, I5-01–I5-05 y RNF05 | Rollback y compensación controlados. La sonda real confirma integridad, recuperación y bloqueo referencial. [RNF](evidence/iteration-5/mvp-validation.md#requisitos-no-funcionales) |
+
+La [matriz](traceability.md) conserva los vínculos por requisito y criterio. Las 147 pruebas backend y 43 Flutter corresponden a la regresión integral registrada. Las 18 pruebas de widgets de OE4 constituyen una ejecución focalizada y se registran por separado.

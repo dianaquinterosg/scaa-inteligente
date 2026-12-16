@@ -40,3 +40,14 @@ Registrar duración como métrica de tarea, junto con todas las observaciones qu
 La [evaluación cuantitativa](evidence/iteration-5/quality/README.md) conserva los objetivos y añade un contraste externo mediante rutas nativas de TD Snap v1.42. Los recorridos internos del instrumento se informan por separado. La [matriz por escenario](evidence/iteration-5/quality/comparison.tsv) distingue análisis lógico, evidencia real de API, tiempos técnicos y casos excluidos. El [resumen ejecutivo](evidence/iteration-5/quality/executive-summary.md) recoge los resultados y condiciones de interpretación.
 
 Para completar la medición, usar el [protocolo de recorridos](evidence/iteration-5/quality/procedures.md), la ficha general y las [tareas OE4](evidence/iteration-5/quality/oe4-tasks.md). Mantener la mediana y el rango de reducciones pareadas por dimensión. La validez de interfaz, la clasificación técnica de recomendaciones y las latencias del backend complementan la evaluación con personas.
+
+## Oportunidades de optimización
+
+| Objetivo | Oportunidad | Comparación propuesta |
+|---|---|---|
+| OE1 | Simplificar el paso entre búsqueda, vista previa y confirmación al incorporar y clasificar pictogramas. | Interacciones y tiempo desde el mismo punto inicial, incluidas correcciones y recuperación. |
+| OE2 | Mejorar la semántica, la selección inicial de pictogramas y el retorno al editor manual ante fallos. | Acciones esenciales, orden, sustituciones, pasos editados y recorrido completo de la alternativa manual. |
+| OE3 | Mejorar la pertinencia de sugerencias ambiguas para el contexto confirmado. | Acuerdo por sugerencia en una evaluación con participantes, conservando descartes y perfiles sin resultados. |
+| OE4 | Localizar controles que requieran ayuda, incluidas alternativas ante fallos y navegación asistida. | Finalización autónoma, ayuda solicitada y errores por tarea según el protocolo. |
+
+Los ensayos futuros conservan las metas y los instrumentos del SRS. [Resumen preliminar](evidence/iteration-5/quality/executive-summary.md) · [Datos comparativos](evidence/iteration-5/quality/comparison.tsv)

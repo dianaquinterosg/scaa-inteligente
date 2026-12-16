@@ -43,13 +43,13 @@ flutter run -d "<ID del simulador iPad>" \
   --dart-define=API_BASE_URL=http://localhost:8015
 ```
 
-La app abre en visualización. Para crear el perfil de demo y probar una rutina, confirma el acceso a administración, guarda un alias y entra en **Rutinas → Crear rutina → Generar propuesta**. Revisa la secuencia, selecciona los pictogramas pendientes y confirma antes de guardar. El [registro de Iteración 4](evidence/iteration-4/README.md) reúne el recorrido y su aprobación final en Device Hub. La instalación en iPad físico queda para la siguiente iteración.
+La app abre en visualización. Para crear el perfil de demo y probar una rutina, confirma el acceso a administración, guarda un alias y entra en **Rutinas → Crear rutina → Generar propuesta**. Revisa la secuencia, selecciona los pictogramas pendientes y confirma antes de guardar. El [registro de Iteración 4](evidence/iteration-4/README.md) reúne el recorrido y su aprobación final en Device Hub. La instalación en iPad físico queda pendiente.
 
 ## Estructura
 
 ```text
 backend/
-  scaa_backend/   # configuración, migraciones, perfil, catálogo, rutinas y salud
+  scaa_backend/   # configuración, API, persistencia e integraciones
   tests/         # pruebas de la base técnica
   scripts/       # sondas reales de ARASAAC y Ollama
 frontend/        # cliente Flutter con destino iOS
@@ -320,3 +320,49 @@ En una terminal dedicada, arrancar el proveedor con el modelo local. Comenzar po
 Confirmar que `curl -fsS http://127.0.0.1:1234/sdcpp/v1/models/status` devuelve un modelo configurado. Añadir `SCAA_IMAGE_PROVIDER_URL=http://127.0.0.1:1234` y `SCAA_IMAGE_TIMEOUT=120` a las variables del backend temporal de pruebas. Ejecutar I5-M05 con conceptos sintéticos, por ejemplo «taza azul con asa amarilla». Medir primero con Ollama sin un modelo residente y luego con Qwen3 residente. Registrar modelo, dispositivo, carga, latencia, pertinencia, defectos visuales y resultado de cancelar o aprobar. Usar una prueba independiente con `SCAA_IMAGE_TIMEOUT=1` para comprobar expiración y recuperación.
 
 [Distribución estable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1248-c48ce01) · [Guía del servidor](https://github.com/leejet/stable-diffusion.cpp/blob/master/examples/server/README.md)
+
+
+## Referencia operacional del incremento
+
+Consultar la [topología implementada](architecture.md#despliegue-implementado) para ubicar procesos, cliente iPad y datos. Para reproducir la Iteración 5, usar el [arranque aislado del incremento](#validar-la-iteración-5-en-el-simulador) con un checkout de la implementación actual. El arranque de la sección inicial corresponde a la etiqueta histórica v0.3.0. Instalar primero las dependencias de backend y Flutter desde los archivos fijados en el checkout elegido.
+
+`SCAA_ENV` y `SCAA_DATA_ROOT` identifican los datos de ejecución. `API_BASE_URL` configura el cliente Flutter. `OLLAMA_BASE_URL`, `OLLAMA_MODEL`, `OLLAMA_PROMPT_PROFILE` y `OLLAMA_TIMEOUT` configuran la inferencia de texto. `SCAA_IMAGE_PROVIDER_URL` y `SCAA_IMAGE_TIMEOUT` habilitan y limitan la integración optativa de imágenes. El adaptador ARASAAC usa sus endpoints HTTPS declarados en `ArasaacClient`.
+
+## Instalación reproducible del incremento
+
+La aplicación vigente incluye Iteración 5. El tag v0.3.0 identifica la demo histórica. El entorno observado para la validación integral fue macOS ARM64 sobre Apple M1 con 16 GB, Python 3.13.7, Flutter 3.47.1, Dart 3.13.1, Xcode 27.2 y Ollama 0.40.17. Son versiones comprobadas en el entorno registrado. Los mínimos de capacidad para otros equipos quedan por determinar. Se requiere espacio para Xcode y el runtime de iPad, los modelos y los datos. [Entorno y limitaciones comprobadas](evidence/iteration-5/mvp-validation.md)
+
+### Preparar repositorio y servicios
+
+Desde un directorio de trabajo, clonar el repositorio si aún no existe una copia. Para reproducir la misma implementación en otro equipo, fijar el SHA que se va a verificar y conservarlo junto al resultado. Desde la raíz del checkout:
+
+```sh
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r backend/requirements-lock.txt
+.venv/bin/python -m pip check
+(cd frontend && flutter pub get)
+flutter doctor -v
+```
+
+Las versiones exactas de paquetes Python y Flutter se conservan en [requirements-lock.txt](../backend/requirements-lock.txt) y [pubspec.lock](../frontend/pubspec.lock). Usar una distribución oficial de Ollama compatible, iniciar el servidor y comprobar `ollama list`. Si falta el modelo, `ollama pull qwen3:4b-instruct` lo obtiene del catálogo de Ollama. La ruta por GPU requiere acceso a Metal desde macOS. [Alternativa CPU comprobada](#validación-integral-del-mvp)
+
+| Ajuste | Valor de ensayo o función |
+|---|---|
+| `SCAA_ENV`, `SCAA_DATA_ROOT` | Usar `test` con raíz temporal para verificar e introducir datos sintéticos. Para operar la demo persistente, comprobar explícitamente ruta y entorno antes de arrancar. |
+| `OLLAMA_BASE_URL` | Loopback en `11434`. Para el proceso CPU de ensayo, apuntar al puerto separado `11445`. |
+| `OLLAMA_MODEL`, `OLLAMA_PROMPT_PROFILE` | `qwen3:4b-instruct` y `linguistic` reproducen la configuración validada. Los valores de muestra generales se mantienen en [backend/.env.example](../backend/.env.example). |
+| `OLLAMA_TIMEOUT`, `SCAA_ROUTINE_EXTERNAL_MATCH` | El ejemplo general conserva 60 s y `provider`. Mantener el perfil lingüístico y consultar su [criterio de asociación](traceability.md#ensayo-lingüístico-de-cu03). |
+| `SCAA_IMAGE_PROVIDER_URL`, `SCAA_IMAGE_TIMEOUT` | URL vacía deja deshabilitada la opción. Un servidor local compatible y un modelo configurado habilitan el ensayo. El ejemplo general usa 90 s. [Configuración y aceptación](#proveedor-optativo-de-imágenes-ia) |
+| `API_BASE_URL` | Definición de compilación de Flutter. Usar `http://localhost:8015` en el simulador del mismo Mac o la IP privada del anfitrión para un iPad físico. |
+
+El [arranque aislado](#validar-la-iteración-5-en-el-simulador) inicia FastAPI y aplica migraciones automáticamente, incluida 004. Comprueba `curl -fsS http://127.0.0.1:8015/api/v1/health`. Para preparar datos sintéticos, registra un alias de ensayo y contexto ficticio, incorpora recursos de ejemplo y crea una rutina siguiendo el [checklist](evidence/iteration-5/manual-check.md). La sonda de API también genera datos temporales. Mantener copias de la demo conforme al [procedimiento de copia y restauración](operating-procedures.md#copia-y-restauración).
+
+### Simulador, Device Hub e iPad físico
+
+1. En macOS, comprueba `xcode-select -p`, `xcodebuild -version` y `xcrun simctl list devices available`. Selecciona un iPad con runtime instalado mediante Device Hub o abre Simulator con `open -a Simulator`. Confirma el identificador con `flutter devices`.
+2. Inicia Flutter con el [comando del incremento](#validar-la-iteración-5-en-el-simulador). Si quieres comprobar solo compilación, ejecuta `flutter build ios --simulator --debug --no-pub --dart-define=API_BASE_URL=http://localhost:8015` desde `frontend`. Abre la interfaz y verifica la conexión y el modo inicial.
+3. Si CoreSimulator pierde conexión, comprueba la lista y abre el simulador desde una Terminal normal de macOS. Si SwiftPM falla al aplicar su sandbox en una sesión restringida, ejecuta la compilación desde esa Terminal con acceso a Xcode y a Simulator. Revisa la salida antes de ejecutar las comprobaciones nativas de voz. [Resultados y bloqueos observados](evidence/iteration-5/mvp-validation.md#regresión-de-cierre)
+4. Para iPad físico, confirmar firma y equipo de desarrollo en Xcode, emparejar el dispositivo y comprobar que aparece en `flutter devices`. Conectar el Mac y el iPad a una LAN controlada. Configurar FastAPI para escuchar en la IP privada del Mac y restringir el puerto al entorno de verificación. Desde el iPad, comprobar acceso a `/api/v1/health` antes de compilar con `flutter run -d ID_IPAD --dart-define=API_BASE_URL=http://IP_DEL_MAC:8015`. Mantener Ollama y el proveedor de imágenes en loopback y evitar exponer FastAPI públicamente.
+5. Al probar dictado, concede permisos de micrófono y reconocimiento, comprueba que el idioma admita reconocimiento local y verifica que el texto quede editable. Comprueba síntesis y VoiceOver con el checklist. Si el iPad no conecta, revisar la red local, firewall, dirección y restricciones aplicables al tráfico HTTP de desarrollo.
+
+La comprobación integral desde Flutter y la instalación física siguen pendientes para el incremento. [Checklist de aceptación](evidence/iteration-5/manual-check.md) · [Diagnóstico y monitorización](monitoring-maintenance.md)

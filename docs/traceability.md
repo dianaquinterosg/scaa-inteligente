@@ -85,3 +85,22 @@ El [registro de la iteración](evidence/iteration-5/README.md) enlaza commits y 
 
 
 La [validación integral del MVP](evidence/iteration-5/mvp-validation.md#requisitos-no-funcionales) registra también el estado de RNF01–RNF05, el tipo de evidencia y las condiciones pendientes. Las aprobaciones de incrementos anteriores se mantienen en sus registros.
+
+## Objetivos de calidad y vínculo con la implementación
+
+| Objetivo → caso | RF y CA relacionados | Componente | Casos de prueba y evidencia | Estado |
+|---|---|---|---|---|
+| OE1 → CU02 | RF02.1–RF02.9; CA02.1–CA02.19 y CA02.21–CA02.22 según origen | Catálogo, adaptador ARASAAC, editor y proveedor de imágenes | T04–T07 e I5-05. [Validación](evidence/iteration-5/mvp-validation.md#estado-de-cobertura) · [Comparación](evidence/iteration-5/quality/README.md) | Catálogo verificado y comparación preliminar de controles. Pendientes tiempos y ensayo real de imágenes. |
+| OE2 → CU03 | RF03.1–RF03.8 y CA03.1–CA03.15; RF-I4.5–RF-I4.6 y CA-I4.6–CA-I4.8 | Generador Ollama, asociación, repositorio y editor de rutinas | T08–T16 y sonda de Iteración 4. [Sonda real](evidence/iteration-5/mvp-validation.md#cu01cu03--persistencia-y-recuperación) · [Comparación](evidence/iteration-5/quality/README.md) | Generación y persistencia comprobadas. Faltan tiempos con personas y comparación externa completa. |
+| OE3 → CU04 | RF04.1–RF04.3 y CA04.1–CA04.3 | Generador de recomendaciones, repositorio de perfil, catálogo y pantalla de recomendaciones | I5-01 e I5-02. [Sonda y revisión](evidence/iteration-5/mvp-validation.md#cu04--evidencia-real-y-revisión-inicial) | Evidencia real con tres perfiles sintéticos. Pertinencia en contexto de uso pendiente. |
+| OE4 → CU01–CU05 | Flujos base, CA02.20, CA04.1–CA04.3, CA05.1–CA05.2 y RNF01 | Flutter, modos, visor y voz nativa | I5-03, I5-04 e I5-06. [Widgets y protocolo](evidence/iteration-5/quality/README.md) | Interacción controlada y código nativo comprobado. Autonomía con participantes y voz real pendientes. |
+
+## Cobertura transversal de requisitos no funcionales
+
+| RNF | Componentes y pruebas relacionadas | Evidencia y estado |
+|---|---|---|
+| RNF01 · Usabilidad y accesibilidad | CU01–CU05. Modos, formularios, visor y voz. I4-01–I4-06, I5-03, I5-04 e I5-06. | [Validación](evidence/iteration-5/mvp-validation.md#requisitos-no-funcionales). Pendientes VoiceOver, iPad físico y tareas con participantes. |
+| RNF02 · Privacidad | CU01–CU05. Repositorio y adaptadores, contexto mínimo, voz en dispositivo y permisos de archivos. CA02.20, I5-01, I5-04. | [Controles y límites](evidence/iteration-5/mvp-validation.md#requisitos-no-funcionales). Verificar permisos existentes y red en cada despliegue. |
+| RNF03 · Compatibilidad | CU01–CU05. Flutter, API y módulos iOS. I5-03, I5-04 e I5-06. | [Swift y análisis](evidence/iteration-5/mvp-validation.md#regresión-de-cierre). Pendientes simulador e instalación física para el incremento. |
+| RNF04 · Mantenibilidad | CU01–CU05. Capas, repositorios y adaptadores. T01–T14 e I5-06. | [Arquitectura](architecture.md) · [Regresión](evidence/iteration-5/mvp-validation.md#regresión-de-cierre). Diseño y pruebas aislables verificables. |
+| RNF05 · Integridad | CU01–CU04. Transacciones y compensación. CA01.9, CA02.12, CA03.15, T03, T12–T15 e I5-02. | [Sonda, 409 y regresión de rollback](evidence/iteration-5/mvp-validation.md#requisitos-no-funcionales). Restauración operativa completa pendiente. |
