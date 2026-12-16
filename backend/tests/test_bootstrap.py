@@ -72,3 +72,13 @@ def test_health_does_not_expose_storage_paths(tmp_path, monkeypatch):
         assert response.status_code == 503
         assert response.json() == {"detail": "Almacenamiento no disponible"}
         assert str(tmp_path) not in response.text
+
+
+def test_new_database_has_private_permissions_and_existing_mode_is_preserved(tmp_path):
+    database = Database(tmp_path / "isolated" / "scaa.sqlite3")
+    database.initialize()
+    assert database.path.parent.stat().st_mode & 0o077 == 0
+    assert database.path.stat().st_mode & 0o077 == 0
+    database.path.chmod(0o640)
+    database.initialize()
+    assert database.path.stat().st_mode & 0o777 == 0o640

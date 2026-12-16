@@ -24,13 +24,11 @@ class Database:
             connection.close()
 
     def initialize(self) -> None:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        empty = not self.path.exists() or self.path.stat().st_size == 0
-        with self.connection() as connection:
-            # Inicializa el archivo SQLite sin crear tablas de dominio.
-            # 0 significa que todavía no se aplicó una migración funcional.
-            if empty:
-                connection.execute("PRAGMA user_version = 0")
+        self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        try:
+            self.path.touch(mode=0o600, exist_ok=False)
+        except FileExistsError:
+            pass
 
     def check(self) -> None:
         with self.connection() as connection:

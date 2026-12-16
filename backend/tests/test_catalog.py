@@ -199,3 +199,12 @@ def test_reopen_recovers_interrupted_files_without_touching_foreign_files(tmp_pa
     with TestClient(create_app(settings)) as restarted:
         assert restarted.get(saved["image_url"]).content == picture()
         assert set(directory.iterdir()) == {other, original}
+
+
+def test_new_approved_image_and_image_directory_are_private(catalog):
+    client, app, _ = catalog
+    assert client.post(PICTOGRAMS, json=custom()).status_code == 201
+    directory = app.state.catalog.directory
+    [image] = directory.iterdir()
+    assert directory.stat().st_mode & 0o077 == 0
+    assert image.stat().st_mode & 0o077 == 0

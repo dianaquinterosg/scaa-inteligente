@@ -187,9 +187,9 @@ class Catalog:
             (label, label.casefold(), source, external_id, basename, image.media_type, attribution, generation_provider),
         ).lastrowid
         self._assign(connection, identifier, category_ids)
-        self.directory.mkdir(exist_ok=True)
+        self.directory.mkdir(mode=0o700, exist_ok=True)
         path = self.directory / basename
-        with path.open("xb") as file:
+        with open(path, "xb", opener=lambda name, flags: os.open(name, flags, 0o600)) as file:
             created.append(path)
             file.write(image.data)
             file.flush()
