@@ -71,6 +71,10 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Usar el micrófono cuando eliges dictar una descripción.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Convertir tu dictado en una descripción editable en este dispositivo.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Conectar con el servidor local de SCAA para acceder a tus recursos.</string>
 </dict>

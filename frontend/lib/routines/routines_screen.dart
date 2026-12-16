@@ -4,6 +4,7 @@ import '../design/scaa_components.dart';
 import '../design/scaa_theme.dart';
 import '../pictograms/catalog_api.dart';
 import '../pictograms/catalog_controls.dart';
+import '../voice/dictation.dart';
 import 'routine_api.dart';
 import 'routine_editor.dart';
 import 'routine_viewer.dart';
@@ -253,7 +254,11 @@ class _RoutineStartState extends State<_RoutineStart> {
                       enabled: !_loading,
                       minLines: 2,
                       maxLines: 4,
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
+                        suffixIcon: DictationButton(
+                          controller: _description,
+                          enabled: !_loading,
+                        ),
                         labelText: 'Descripción',
                         hintText: 'Por ejemplo, prepararse para ir al colegio',
                       ),

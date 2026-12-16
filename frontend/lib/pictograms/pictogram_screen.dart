@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../backend_client.dart';
 import '../design/scaa_components.dart';
 import '../design/scaa_theme.dart';
+import '../voice/dictation.dart';
 import '../voice/speech_output.dart';
 import 'catalog_api.dart';
 import 'catalog_controls.dart';
@@ -236,7 +237,11 @@ class _PictogramScreenState extends State<PictogramScreen> {
                           enabled: enabled,
                           textInputAction: TextInputAction.search,
                           onFieldSubmitted: (_) => _search(),
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
+                            suffixIcon: DictationButton(
+                              controller: _query,
+                              enabled: enabled,
+                            ),
                             labelText: 'Descripción',
                             hintText: 'Por ejemplo, lavarse los dientes',
                           ),
