@@ -14,6 +14,7 @@ from .catalog import Catalog, CatalogError
 from .catalog_api import router as catalog_router
 from .database import Database
 from .settings import Settings
+from .recommendations import router as recommendations_router
 from .routine_api import router as routine_router
 from .routine_generation import OllamaGenerator
 from .routine_repository import RoutineRepository
@@ -53,9 +54,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         settings.ollama_base_url, settings.ollama_model, settings.ollama_timeout,
         prompt_profile=settings.ollama_prompt_profile,
     )
+    app.state.recommendation_generator = app.state.generator
     app.state.routines = RoutineRepository(database, catalog)
     app.include_router(catalog_router)
     app.include_router(routine_router)
+    app.include_router(recommendations_router)
 
     @app.exception_handler(CatalogError)
     async def catalog_error(request, error: CatalogError):

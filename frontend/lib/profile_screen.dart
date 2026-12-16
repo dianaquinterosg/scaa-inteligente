@@ -7,6 +7,7 @@ import 'profile.dart';
 import 'pictograms/catalog_api.dart';
 import 'pictograms/pictogram_screen.dart';
 
+import 'recommendations/recommendations_screen.dart';
 import 'routines/routine_api.dart';
 import 'routines/routines_screen.dart';
 
@@ -297,6 +298,23 @@ class _ProfileGateState extends State<ProfileGate> {
                 ),
               ),
               const SizedBox(height: ScaaLayout.section),
+              if (administration && !_loading && !_failed)
+                Center(
+                  child: OutlinedButton.icon(
+                    onPressed: () => Navigator.push<void>(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => RecommendationsScreen(
+                          catalog: widget.catalog,
+                          load: RecommendationApi().load,
+                          onExitAdministration: _exitAdministration,
+                        ),
+                      ),
+                    ),
+                    icon: const Icon(Icons.lightbulb_outline),
+                    label: const Text('Recomendaciones'),
+                  ),
+                ),
               if (_administration && profile != null)
                 LayoutBuilder(
                   builder: (context, constraints) {

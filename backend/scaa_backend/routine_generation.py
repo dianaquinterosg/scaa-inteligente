@@ -163,15 +163,22 @@ class OllamaGenerator:
         }.get(prompt_profile, GeneratedRoutine)
 
     def generate(self, description: str, context: dict) -> GeneratedRoutine:
+        generated = self.generate_structured(
+            self.prompt, {"description": description, "context": context},
+            self.response_model, 800,
+        )
+        return generated.to_proposal() if isinstance(generated, LinguisticGeneratedRoutine) else generated
+
+    def generate_structured(self, prompt, inputs, response_model, num_predict):
         payload = {
             "model": self.model,
             "stream": False,
-            "format": self.response_model.model_json_schema(),
-            "options": {"temperature": 0, "num_predict": 800},
+            "format": response_model.model_json_schema(),
+            "options": {"temperature": 0, "num_predict": num_predict},
             "messages": [
-                {"role": "system", "content": self.prompt},
+                {"role": "system", "content": prompt},
                 {"role": "user", "content": json.dumps(
-                    {"description": description, "context": context}, ensure_ascii=False
+                    inputs, ensure_ascii=False
                 )},
             ],
         }
@@ -192,7 +199,6 @@ class OllamaGenerator:
             data = response.json()
             if data.get("done") is not True or data.get("done_reason") == "length":
                 raise ValueError
-            routine = self.response_model.model_validate_json(data["message"]["content"])
-            return routine.to_proposal() if isinstance(routine, LinguisticGeneratedRoutine) else routine
+            return response_model.model_validate_json(data["message"]["content"])
         except (ValueError, ValidationError, KeyError, TypeError, AttributeError) as error:
             raise GenerationError("invalid_output") from error
