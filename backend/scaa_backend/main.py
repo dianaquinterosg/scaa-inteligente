@@ -13,6 +13,7 @@ from .arasaac import ArasaacClient
 from .catalog import Catalog, CatalogError
 from .catalog_api import router as catalog_router
 from .database import Database
+from .image_generation import LocalImageGenerator
 from .settings import Settings
 from .recommendations import router as recommendations_router
 from .routine_api import router as routine_router
@@ -47,6 +48,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.database = database
     app.state.profiles = profiles
     app.state.catalog = catalog
+    app.state.image_generator = (
+        LocalImageGenerator(settings.image_provider_url, settings.image_timeout)
+        if settings.image_provider_url else None
+    )
     app.state.arasaac = ArasaacClient()
     app.state.exact_label_lookup = settings.ollama_prompt_profile == "linguistic"
     app.state.contextual_external_match = settings.routine_external_match == "contextual"

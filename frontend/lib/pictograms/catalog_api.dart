@@ -22,6 +22,8 @@ class Pictogram {
     required this.imagePath,
     this.categoryIds = const [],
     this.attribution,
+    this.generationProof,
+    this.generationProvider,
   });
 
   factory Pictogram.fromJson(Map<String, dynamic> json) => Pictogram(
@@ -31,6 +33,7 @@ class Pictogram {
     imagePath: json['image_url'] as String,
     categoryIds: (json['category_ids'] as List?)?.cast<int>() ?? const [],
     attribution: json['attribution'] as String?,
+    generationProvider: json['generation_provider'] as String?,
   );
 
   final int? id;
@@ -39,13 +42,21 @@ class Pictogram {
   final String imagePath;
   final List<int> categoryIds;
   final String? attribution;
+  final String? generationProof;
+  final String? generationProvider;
 }
 
 class CatalogSearch {
-  const CatalogSearch(this.local, this.remote, this.remoteStatus);
+  const CatalogSearch(
+    this.local,
+    this.remote,
+    this.remoteStatus, {
+    this.generationAvailable = false,
+  });
   final List<Pictogram> local;
   final List<Pictogram> remote;
   final String remoteStatus;
+  final bool generationAvailable;
 }
 
 class PictogramInUse implements Exception {
@@ -123,6 +134,7 @@ class CatalogApi implements CatalogStore {
       _items(data['local']),
       _items(data['alternatives']),
       data['remote_status'] as String,
+      generationAvailable: data['generation_available'] == true,
     );
   }
 
@@ -163,6 +175,7 @@ class CatalogApi implements CatalogStore {
     Uint8List? image,
   }) async {
     final id = item?.id;
+    final proof = item?.generationProof;
     await _client.requestJson(
       id == null ? 'POST' : 'PUT',
       id == null ? _catalog : '$_catalog/$id',
@@ -171,6 +184,7 @@ class CatalogApi implements CatalogStore {
         'category_ids': categories,
         if (id == null) ...{
           'confirmed': true,
+          'generation_proof': ?proof,
           if (image != null)
             'image_base64': base64Encode(image)
           else

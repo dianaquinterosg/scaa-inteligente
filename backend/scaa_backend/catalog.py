@@ -89,9 +89,11 @@ class Catalog:
 
     @staticmethod
     def _view(connection, row):
-        identifier, label, source, external_id, attribution = row
+        identifier, label, source, external_id, attribution, generation_provider = row
         return {
-            "id": identifier, "label": label, "source": source, "external_id": external_id,
+            "id": identifier, "label": label, "source": "AI" if generation_provider else source,
+            "external_id": external_id,
+            **({"generation_provider": generation_provider} if generation_provider else {}),
             "attribution": attribution, "category_ids": Catalog._category_ids(connection, identifier),
             "image_url": f"/api/v1/pictograms/{identifier}/image",
         }
@@ -100,7 +102,7 @@ class Catalog:
         with self.database.connection() as connection:
             connection.execute("BEGIN")
             rows = connection.execute(
-                "SELECT id,label,source,external_id,attribution FROM pictogram "
+                "SELECT id,label,source,external_id,attribution,generation_provider FROM pictogram "
                 "WHERE instr(label_key, ?) > 0 AND "
                 "(? IS NULL OR id IN (SELECT pictogram_id FROM pictogram_category WHERE category_id=?)) "
                 "ORDER BY label_key,id",
@@ -174,15 +176,15 @@ class Catalog:
                     logger.exception("No se pudo limpiar una imagen sin registro")
             raise
 
-    def insert(self, connection, created, label, category_ids, image, external_id=None):
+    def insert(self, connection, created, label, category_ids, image, external_id=None, *, generation_provider=None):
         """Inserta en la unidad de trabajo del llamador, sin confirmar ni hacer I/O remoto."""
         source = "ARASAAC" if external_id is not None else "CUSTOM"
         attribution = ATTRIBUTION if external_id is not None else None
         basename = f"{uuid4().hex}.{image.extension}"
         identifier = connection.execute(
-            "INSERT INTO pictogram(label,label_key,source,external_id,image_path,media_type,attribution) "
-            "VALUES (?,?,?,?,?,?,?)",
-            (label, label.casefold(), source, external_id, basename, image.media_type, attribution),
+            "INSERT INTO pictogram(label,label_key,source,external_id,image_path,media_type,attribution,generation_provider) "
+            "VALUES (?,?,?,?,?,?,?,?)",
+            (label, label.casefold(), source, external_id, basename, image.media_type, attribution, generation_provider),
         ).lastrowid
         self._assign(connection, identifier, category_ids)
         self.directory.mkdir(exist_ok=True)
@@ -192,12 +194,15 @@ class Catalog:
             file.write(image.data)
             file.flush()
             os.fsync(file.fileno())
-        return self._view(connection, (identifier, label, source, external_id, attribution))
+        return self._view(connection, (identifier, label, source, external_id, attribution, generation_provider))
 
-    def create(self, label, category_ids, data, external_id=None):
+    def create(self, label, category_ids, data, external_id=None, *, generation_provider=None):
         image = PreparedImage.validate(data)
         with self.write_transaction() as (connection, created):
-            return self.insert(connection, created, label, category_ids, image, external_id)
+            return self.insert(
+                connection, created, label, category_ids, image, external_id,
+                generation_provider=generation_provider,
+            )
 
     def update(self, identifier, label, category_ids):
         with self.database.connection() as connection:
@@ -208,7 +213,7 @@ class Catalog:
                 raise CatalogError(404, "No encontramos el pictograma.")
             self._assign(connection, identifier, category_ids)
             row = connection.execute(
-                "SELECT id,label,source,external_id,attribution FROM pictogram WHERE id=?",
+                "SELECT id,label,source,external_id,attribution,generation_provider FROM pictogram WHERE id=?",
                 (identifier,),
             ).fetchone()
             return self._view(connection, row)

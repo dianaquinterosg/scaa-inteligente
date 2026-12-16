@@ -192,7 +192,12 @@ class _PictogramEditorState extends State<PictogramEditor> {
                             semanticLabel: 'Vista previa del pictograma',
                           ),
                         const SizedBox(height: ScaaLayout.small),
-                        Text(widget.item?.attribution ?? 'Imagen propia'),
+                        Text(
+                          widget.item?.generationProof != null ||
+                                  widget.item?.generationProvider != null
+                              ? 'Imagen generada con IA'
+                              : widget.item?.attribution ?? 'Imagen propia',
+                        ),
                       ],
                     ),
                   ),

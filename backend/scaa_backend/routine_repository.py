@@ -11,7 +11,7 @@ class RoutineRepository:
     def _read(self, connection, row):
         identifier, name, description = row
         steps = connection.execute(
-            "SELECT s.position,s.label,p.id,p.label,p.source,p.external_id,p.attribution "
+            "SELECT s.position,s.label,p.id,p.label,p.source,p.external_id,p.attribution,p.generation_provider "
             "FROM routine_step s JOIN pictogram p ON p.id=s.pictogram_id "
             "WHERE s.routine_id=? ORDER BY s.position",
             (identifier,),

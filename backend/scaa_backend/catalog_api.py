@@ -7,10 +7,12 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Request, Response
 from fastapi.exceptions import RequestValidationError
+from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
 from .arasaac import ArasaacNotFound, ArasaacUnavailable, MAX_IMAGE_BYTES
 from .catalog import CatalogError, image_format
+from .image_generation import ImageGenerationError, PROVIDER
 
 router = APIRouter(prefix="/api/v1")
 MAX_BODY = ((MAX_IMAGE_BYTES + 2) // 3) * 4 + 8192
@@ -62,6 +64,7 @@ class PictogramApproval(PictogramInput):
     confirmed: Literal[True]
     external_id: BodyIdentifier | None = None
     image_base64: str | None = None
+    generation_proof: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")] | None = None
 
     @field_validator("confirmed", mode="before")
     @classmethod
@@ -74,6 +77,8 @@ class PictogramApproval(PictogramInput):
     def single_image_source(self):
         if (self.external_id is None) == (self.image_base64 is None):
             raise ValueError("Selecciona una referencia de ARASAAC o una imagen propia.")
+        if self.generation_proof is not None and self.image_base64 is None:
+            raise ValueError("La prueba de origen requiere la imagen generada.")
         return self
 
 
@@ -120,7 +125,36 @@ def search(request: Request, q: str, category_id: int | None = None, alternative
         remote = request.app.state.arasaac.search(q)
     except ArasaacUnavailable:
         return {"local": local, "alternatives": [], "remote_status": "unavailable"}
-    return {"local": local, "alternatives": remote, "remote_status": "available"}
+    return {
+        "local": local, "alternatives": remote, "remote_status": "available",
+        **({"generation_available": True} if request.app.state.image_generator else {}),
+    }
+
+
+class ImagePrompt(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+    label: str
+
+    @field_validator("label")
+    @classmethod
+    def valid_label(cls, label):
+        return clean(label, 100)
+
+
+@router.post("/pictograms/generate")
+async def generate_pictogram(payload: ImagePrompt, request: Request):
+    generator = request.app.state.image_generator
+    if generator is None:
+        raise HTTPException(503, "La generación de pictogramas no está configurada.")
+    try:
+        data = await generator.generate(payload.label, request.is_disconnected)
+        await run_in_threadpool(image_format, data)
+    except ImageGenerationError as error:
+        raise HTTPException(error.status, str(error)) from error
+    except CatalogError as error:
+        raise HTTPException(502, "El generador no devolvió una imagen válida.") from error
+    return {"label": payload.label, "image_base64": base64.b64encode(data).decode(),
+            "generation_proof": generator.proof(data)}
 
 
 def remote_image(request, identifier):
@@ -169,8 +203,16 @@ def approve(request: Request, payload: Annotated[PictogramApproval, Depends(read
             data = base64.b64decode(payload.image_base64, validate=True)
         except (binascii.Error, ValueError) as error:
             raise CatalogError(422, "No se pudo leer el archivo seleccionado.") from error
+    provider = None
+    if payload.generation_proof is not None:
+        generator = request.app.state.image_generator
+        if generator is None or not generator.verifies(data, payload.generation_proof):
+            raise CatalogError(422, "La propuesta generada ya no es válida. Vuelve a generarla.")
+        provider = PROVIDER
     try:
-        return catalog.create(payload.label, payload.category_ids, data, payload.external_id)
+        return catalog.create(
+            payload.label, payload.category_ids, data, payload.external_id, generation_provider=provider,
+        )
     except sqlite3.IntegrityError as error:
         if payload.external_id is not None and error.sqlite_errorcode == sqlite3.SQLITE_CONSTRAINT_UNIQUE:
             raise CatalogError(409, duplicate) from error

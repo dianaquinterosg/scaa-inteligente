@@ -16,6 +16,7 @@ class ConflictClient extends BackendClient {
     String path, {
     Map<String, dynamic>? body,
     Duration responseTimeout = const Duration(seconds: 5),
+    Future<void>? cancelled,
   }) async {
     expect(method, 'DELETE');
     expect(path, '/api/v1/pictograms/2');

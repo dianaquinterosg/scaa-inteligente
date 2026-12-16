@@ -17,6 +17,8 @@ class Settings:
     ollama_timeout: float = 60
     ollama_prompt_profile: str = "baseline"
     routine_external_match: str = "provider"
+    image_provider_url: str = ""
+    image_timeout: float = 90
 
     def __post_init__(self) -> None:
         if self.environment not in {"dev", "test", "demo"}:
@@ -27,6 +29,8 @@ class Settings:
             raise ValueError("OLLAMA_PROMPT_PROFILE debe ser baseline, alternate, concise o linguistic")
         if self.routine_external_match not in {"provider", "contextual"}:
             raise ValueError("SCAA_ROUTINE_EXTERNAL_MATCH debe ser provider o contextual")
+        if not 1 <= self.image_timeout <= 120:
+            raise ValueError("SCAA_IMAGE_TIMEOUT debe estar entre 1 y 120 segundos")
         root = self.data_root.expanduser()
         if not root.is_absolute():
             root = PROJECT_ROOT / root
@@ -42,6 +46,8 @@ class Settings:
             ollama_timeout=float(os.getenv("OLLAMA_TIMEOUT", "60")),
             ollama_prompt_profile=os.getenv("OLLAMA_PROMPT_PROFILE", "baseline"),
             routine_external_match=os.getenv("SCAA_ROUTINE_EXTERNAL_MATCH", "provider"),
+            image_provider_url=os.getenv("SCAA_IMAGE_PROVIDER_URL", ""),
+            image_timeout=float(os.getenv("SCAA_IMAGE_TIMEOUT", "90")),
         )
 
     @property

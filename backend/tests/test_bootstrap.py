@@ -20,7 +20,7 @@ def test_health_initializes_profile_schema(tmp_path):
             ("profile",), ("context_item",), ("pictogram",), ("category",),
             ("pictogram_category",), ("sqlite_sequence",), ("routine",), ("routine_step",),
         }
-        assert connection.execute("PRAGMA user_version").fetchone() == (3,)
+        assert connection.execute("PRAGMA user_version").fetchone() == (4,)
 
 
 def test_database_transactions_and_foreign_keys(tmp_path):

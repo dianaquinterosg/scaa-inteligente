@@ -26,12 +26,13 @@ class BackendClient {
     String path, {
     Map<String, dynamic>? body,
     Duration responseTimeout = const Duration(seconds: 5),
+    Future<void>? cancelled,
   }) async {
     if (!['http', 'https'].contains(baseUri.scheme) || baseUri.host.isEmpty) {
       throw const FormatException('API_BASE_URL debe ser una URL HTTP o HTTPS');
     }
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 5);
-    try {
+    Future<Object?> send() async {
       final request = await client.openUrl(method, baseUri.resolve(path));
       request.headers.set(HttpHeaders.acceptHeader, 'application/json');
       if (body != null) {
@@ -67,6 +68,12 @@ class BackendClient {
         );
       }
       return data;
+    }
+
+    try {
+      return await (cancelled == null
+          ? send()
+          : Future.any<Object?>([send(), cancelled.then((_) => null)]));
     } finally {
       client.close(force: true);
     }

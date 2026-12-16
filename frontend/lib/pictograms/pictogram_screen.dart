@@ -13,6 +13,7 @@ import 'catalog_controls.dart';
 import 'category_screen.dart';
 import 'pictogram_editor.dart';
 import 'pictogram_image.dart';
+import 'pictogram_generation.dart';
 
 Future<Uint8List?> choosePictogramFile() async {
   final file = await openFile(
@@ -49,12 +50,14 @@ class PictogramScreen extends StatefulWidget {
     required this.administration,
     this.onExitAdministration,
     this.chooseFile = choosePictogramFile,
+    this.generateImage = requestGeneratedPictogram,
   });
 
   final CatalogStore store;
   final bool administration;
   final VoidCallback? onExitAdministration;
   final Future<Uint8List?> Function() chooseFile;
+  final PictogramGenerator generateImage;
 
   @override
   State<PictogramScreen> createState() => _PictogramScreenState();
@@ -74,6 +77,7 @@ class _PictogramScreenState extends State<PictogramScreen> {
   String? _success;
   bool _busy = true;
   bool _picking = false;
+  bool _generationAvailable = false;
 
   @override
   void initState() {
@@ -116,6 +120,7 @@ class _PictogramScreenState extends State<PictogramScreen> {
           _local = result.local;
           _remote = result.remote;
           _remoteStatus = result.remoteStatus;
+          _generationAvailable = result.generationAvailable;
           _searched = query;
         });
       }
@@ -186,6 +191,18 @@ class _PictogramScreenState extends State<PictogramScreen> {
       }
     } finally {
       if (mounted) setState(() => _picking = false);
+    }
+  }
+
+  Future<void> _generate(String label) async {
+    if (!widget.administration || !_generationAvailable) return;
+    final generated = await showGeneratedPictogram(
+      context,
+      label,
+      widget.generateImage,
+    );
+    if (mounted && generated != null) {
+      await _review(item: generated.item, image: generated.image);
     }
   }
 
@@ -410,6 +427,21 @@ class _PictogramScreenState extends State<PictogramScreen> {
                             ? (item) => _review(item: item)
                             : null,
                       ),
+                      if (widget.administration &&
+                          _generationAvailable &&
+                          searched != null)
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: OutlinedButton.icon(
+                            onPressed: enabled
+                                ? () => _generate(searched)
+                                : null,
+                            icon: const Icon(Icons.auto_awesome_outlined),
+                            label: const Text(
+                              'Ningún resultado me sirve · Generar con IA',
+                            ),
+                          ),
+                        ),
                     ],
                   ),
                 ),
