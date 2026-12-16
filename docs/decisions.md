@@ -78,3 +78,7 @@ El backend acepta únicamente un `sd-server` local explícitamente configurado y
 ## ADR-028 · Restringir el acceso a nuevos datos locales
 
 Crear los directorios de entorno y de imágenes con modo máximo `0700` y los archivos nuevos de SQLite e imágenes con modo máximo `0600` en macOS. Mantener las transacciones, las claves foráneas y la unidad de escritura de catálogo y rutinas. Verificar los permisos de directorios existentes como procedimiento de despliegue. El acceso HTTP fuera de loopback requiere protección de red acorde al entorno. [Pruebas y procedimiento](evidence/iteration-5/mvp-validation.md#requisitos-no-funcionales)
+
+## ADR-029 · Autenticar la administración y conservar consulta comunicativa abierta
+
+Configurar una contraseña por entorno desde una terminal interactiva en el Mac. Elegir scrypt disponible en Python, salt independiente y una sesión opaca revocable con expiración absoluta. Aplicar autorización en FastAPI y mantener los estados de administración y visualización en Flutter. El acceso de consulta se limita al contenido aprobado. Proteger el archivo SQLite y el directorio con permisos de propietario y exigir HTTPS fuera de loopback. La cuenta única mantiene el alcance del MVP. [Diseño y límites](administration-security.md)

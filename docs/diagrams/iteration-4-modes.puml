@@ -1,5 +1,5 @@
 @startuml
-title CU05 — Modos locales y uso de una rutina
+title CU05 — Acceso administrativo y uso de una rutina
 actor "Persona usuaria" as U
 actor "Persona administradora" as Admin
 participant "Flutter" as F
@@ -10,19 +10,23 @@ U -> F : iniciar aplicación
 F --> U : mostrar modo visualización
 opt acceso deliberado a administración
   Admin -> F : abrir acceso de administración
-  F --> Admin : pedir confirmación
-  alt confirmar
-    Admin -> F : confirmar acceso
-    F --> Admin : mostrar administración y habilitar editores
+  F --> Admin : pedir contraseña
+  Admin -> F : introducir contraseña
+  F -> API : POST /api/v1/admin/session
+  alt credencial válida y acceso permitido
+    API --> F : token temporal
+    F --> Admin : mostrar editores y perfil
     Admin -> F : volver a visualización
-    F --> Admin : cerrar acceso de administración
-  else cancelar
-    F --> Admin : conservar visualización
+    F -> API : DELETE /api/v1/admin/session (Bearer)
+    F --> Admin : descartar token, perfil y editores
+  else credencial incorrecta o bloqueo
+    API --> F : 401 o 429
+    F --> Admin : mostrar el motivo y conservar el modo de consulta
   end
 end
 U -> F : seleccionar rutina guardada
 F -> API : GET /api/v1/routines/{id}
-API --> F : rutina y pasos en orden
+API --> F : rutina aprobada y pasos en orden, sin descripción privada
 F --> U : mostrar paso e imagen en secuencia horizontal
 opt Escuchar etiqueta de un paso
   U -> F : tocar Escuchar en el paso

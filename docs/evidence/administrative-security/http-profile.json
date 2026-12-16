@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "tests": [
+    {
+      "id": "SEC-LIVE-01-perfil-sin-sesion",
+      "result": "passed"
+    },
+    {
+      "id": "SEC-LIVE-02-catalogo-sin-sesion",
+      "result": "passed"
+    },
+    {
+      "id": "I1-LIVE-01-perfil-ausente",
+      "result": "passed"
+    },
+    {
+      "id": "I1-LIVE-02-creacion-normalizada",
+      "result": "passed"
+    },
+    {
+      "id": "I1-LIVE-03-recuperacion",
+      "result": "passed"
+    },
+    {
+      "id": "I1-LIVE-04-edicion-eliminacion",
+      "result": "passed"
+    },
+    {
+      "id": "I1-LIVE-05-rechazo-duplicados",
+      "result": "passed"
+    },
+    {
+      "id": "I1-LIVE-06-estado-confirmado-intacto",
+      "result": "passed"
+    },
+    {
+      "id": "I1-LIVE-07-cliente-nuevo",
+      "result": "passed"
+    },
+    {
+      "id": "SEC-LIVE-03-token-revocado",
+      "result": "passed"
+    }
+  ],
+  "exit_code": 0,
+  "isolation": "Proceso local y directorio temporal; datos dev/demo sin modificar",
+  "scope": "Cliente Dart real → API FastAPI → SQLite; interfaz visual separada"
+}

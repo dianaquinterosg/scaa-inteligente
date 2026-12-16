@@ -2,7 +2,7 @@
 
 **Proyecto:** Sistema inteligente para la personalización asistida de Sistemas de Comunicación Aumentativa y Alternativa mediante inteligencia artificial.
 
-**Estado en main:** Iteración 5. **Versión etiquetada de la demo:** [v0.3.0](docs/releases/v0.3.0.md). **Línea base de requisitos:** v0.2.
+**Estado en main:** MVP con seguridad administrativa. **Versión etiquetada de la demo:** [v0.3.0](docs/releases/v0.3.0.md). **Línea base de requisitos:** v0.2.
 
 La v0.2 es la primera línea base documental publicada en Git, consolidada tras revisiones locales que incluyeron una versión de trabajo v0.1.
 
@@ -31,6 +31,7 @@ Flutter (cliente) → FastAPI (API REST y reglas de negocio) → SQLite y archiv
 
 ## Documentación
 
+- [Seguridad administrativa y separación de accesos](docs/administration-security.md)
 - [Especificación de requisitos (SRS)](docs/SRS.md)
 - [Casos de uso](docs/use-cases.md)
 - [Catálogo de diagramas editables y SVG](docs/diagrams/README.md)

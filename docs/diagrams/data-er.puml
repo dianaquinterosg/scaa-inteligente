@@ -2,7 +2,7 @@
 !pragma layout smetana
 skinparam shadowing false
 hide circle
-title Modelo entidad-relación del MVP · SQLite 004
+title Modelo entidad-relación del MVP · SQLite 005
 entity profile {
   * id : INTEGER <<PK>>
   --
@@ -46,6 +46,14 @@ entity routine_step {
   pictogram_id <<FK>>
   position / label
 }
+entity administrator {
+  * id : INTEGER <<PK>>
+  --
+  password_hash / salt
+  failures / attempt_deadline
+  token_digest / session_expires_at
+}
+note right of administrator : Credencial por entorno, independiente del perfil
 profile ||--o{ context_item
 profile ||--o{ routine
 category ||--o{ pictogram_category

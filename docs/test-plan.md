@@ -105,3 +105,7 @@ La [sonda real del MVP](evidence/iteration-5/mvp-validation.md) cubre la generac
 | Integridad, errores y recuperación | T03, T12–T15, I5-01–I5-05 y RNF05 | Rollback y compensación controlados. La sonda real confirma integridad, recuperación y bloqueo referencial. [RNF](evidence/iteration-5/mvp-validation.md#requisitos-no-funcionales) |
 
 La [matriz](traceability.md) conserva los vínculos por requisito y criterio. Las 147 pruebas backend y 43 Flutter corresponden a la regresión integral registrada. Las 18 pruebas de widgets de OE4 constituyen una ejecución focalizada y se registran por separado.
+
+## 10. Comprobaciones de seguridad administrativa
+
+Usar un entorno sintético y comprobar el flujo de configuración inicial y reemplazo, el acceso directo a cada operación administrativa sin credencial, la privacidad de perfil y contexto, la proyección comunicativa, intentos fallidos, expiración, cierre de sesión y transporte seguro. Completar por separado el recorrido en iPad y confirmar que la consulta, la navegación y la síntesis continúen sin autenticación. [Criterios](SRS.md#requisitos-complementarios-de-seguridad-administrativa) · [Pruebas y checklist de despliegue](evidence/administrative-security/README.md)

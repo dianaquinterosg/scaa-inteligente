@@ -18,6 +18,8 @@ rectangle "SCAA Inteligente" {
   usecase "Dictar descripción de búsqueda" as Dictate
   usecase "Generar propuesta de pictograma\nRF02.3" as Generate
   usecase "Escuchar etiqueta" as Speak
+  usecase "Iniciar sesión administrativa" as Login
+  usecase "Cerrar sesión administrativa" as Logout
 }
 User -- CU05
 Admin -- CU01
@@ -25,6 +27,12 @@ Admin -- CU02
 Admin -- CU03
 Admin -- CU04
 Admin -- CU05
+Admin -- Login
+Admin -- Logout
+note bottom of Login
+CU01–CU04 requieren una sesión vigente.
+CU05 está disponible sin sesión.
+end note
 Arasaac -- Search
 Search ..> CU02 : <<extend>>\n[buscar fuera del catálogo]
 Search ..> CU03 : <<extend>>\n[falta candidato local]

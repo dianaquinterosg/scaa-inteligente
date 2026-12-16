@@ -1,5 +1,5 @@
 @startuml
-title CU01 — Perfil y contexto (implementación de Iteración 1)
+title CU01 — Perfil y contexto
 actor Administrador as U
 participant "Flutter / ProfileGate" as F
 participant "ProfileEditor" as E
@@ -8,7 +8,8 @@ participant "ProfilePayload" as V
 participant "ProfileRepository" as R
 database "SQLite" as DB
 
-F -> API : GET /api/v1/profile
+note over F, API : Precondición: sesión administrativa vigente
+F -> API : GET /api/v1/profile (Bearer)
 API -> R : load()
 R -> DB : consultar perfil único y contexto confirmado
 alt perfil ausente
@@ -34,7 +35,7 @@ else guardar
   alt validación local inválida
     E --> U : mostrar errores, sin enviar el borrador
   else validación local válida
-  E -> API : PUT /api/v1/profile
+  E -> API : PUT /api/v1/profile (Bearer)
   API -> V : trim, tipos, 1–50 caracteres y duplicados por tipo
   alt entrada inválida
     API --> E : 422, sin modificación persistida

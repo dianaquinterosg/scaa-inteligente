@@ -1,6 +1,6 @@
 # Diseño de datos del MVP
 
-El esquema implementado es SQLite 004. El [diagrama entidad-relación](diagrams/data-er.puml) muestra los registros persistentes. La [arquitectura](architecture.md) explica cómo se coordinan con Flutter y los adaptadores. La versión v0.2 conserva la línea base de requisitos.
+El esquema implementado es SQLite 005. El [diagrama entidad-relación](diagrams/data-er.puml) muestra los registros persistentes. La [arquitectura](architecture.md) explica cómo se coordinan con Flutter y los adaptadores. La versión v0.2 conserva la línea base de requisitos.
 
 ## Modelo conceptual y lógico
 
@@ -16,6 +16,7 @@ El esquema implementado es SQLite 004. El [diagrama entidad-relación](diagrams/
 | `pictogram` | `id INTEGER`, `label TEXT`, `label_key TEXT`, `source TEXT`, `external_id INTEGER?`, `image_path TEXT`, `media_type TEXT`, `attribution TEXT?`, `generation_provider TEXT?` | PK autoincremental · etiqueta de 1–100 · ruta única · par `(source,external_id)` único cuando la referencia existe. ARASAAC requiere ID positivo y atribución. Las imágenes propias o generadas se guardan con `source=CUSTOM` y referencia externa nula. |
 | `pictogram_category` | `pictogram_id INTEGER`, `category_id INTEGER` | PK compuesta y ambas FKs con cascada. Índice por categoría. Borrar una categoría disocia los recursos. |
 | `routine` | `id INTEGER`, `profile_id INTEGER`, `name TEXT`, `description TEXT`, `created_at TEXT`, `updated_at TEXT` | PK autoincremental · FK de perfil restringida · nombre de 1–100 y descripción de hasta 500, que admite cadena vacía. |
+| `administrator` | `id INTEGER`, `password_hash BLOB`, `salt BLOB`, `failures INTEGER`, `attempt_deadline REAL`, `token_digest BLOB?`, `session_expires_at REAL?` | PK fija en 1, contador entre 0 y 5, huella y expiración presentes o ausentes en conjunto. Sin FK a perfil. |
 | `routine_step` | `id INTEGER`, `routine_id INTEGER`, `pictogram_id INTEGER`, `position INTEGER`, `label TEXT` | PK `id` · FK de rutina con cascada y FK de pictograma restringida · índice por pictograma · posición de 1–12 única por rutina y etiqueta obligatoria de 1–100. |
 
 Por ejemplo, «Agua» puede asociarse con «Alimentación» e «Higiene» mediante dos filas de la tabla de unión y aparecer varias veces mediante referencias de pasos distintos. Borrar una categoría elimina solo sus asociaciones.
@@ -42,6 +43,7 @@ El signo `?` indica columnas que admiten `NULL`. El [DDL versionado](../backend/
 | 002 | Catálogo, categorías y asociación N:M. |
 | 003 | Rutinas, pasos, FKs e índice de dependencias. |
 | 004 | Proveedor de generación opcional sin reconstruir tablas. |
+| 005 | Credencial, limitación de intentos y sesión administrativa por entorno. |
 
 `migrate` aplica scripts en orden y registra la versión con `PRAGMA user_version` dentro de la transacción. Una base más reciente se rechaza. Cada conexión activa `PRAGMA foreign_keys = ON`. Los entornos tienen registros y archivos separados. El fichero SQLite es `<SCAA_DATA_ROOT>/<SCAA_ENV>/scaa.sqlite3` y las imágenes residen en `pictograms/` dentro del mismo entorno. Los nuevos directorios de entorno e imágenes se crean con modo máximo 0700 y sus archivos con 0600 en macOS. Revisar permisos de rutas existentes al desplegar.
 

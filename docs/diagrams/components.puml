@@ -18,12 +18,14 @@ package "Backend FastAPI" {
  component "Rutinas\nassociate / RoutineRepository" as R
  component "Recomendaciones" as Rec
  component "Adaptadores\nOllamaGenerator, ArasaacClient,\nLocalImageGenerator" as Ad
+ component "Autenticación administrativa" as Admission
  component "Database y migraciones" as DB
  API --> P
  API --> C
  API --> R
  API --> Rec
  API --> Ad
+ API --> Admission : verificar sesión
  R --> C : escritura compartida
  Rec --> P : contexto
  Rec --> C : deduplicación
@@ -32,6 +34,7 @@ package "Backend FastAPI" {
  R --> DB
 }
 HTTP --> API : HTTP/JSON
+Admission --> DB : credencial y sesión
 database SQLite as SQL
 folder "Imágenes locales" as Files
 component "Ollama / sd-server optativo" as Models

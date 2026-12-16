@@ -4,11 +4,11 @@ SCAA Inteligente ayuda a organizar pictogramas y rutinas visuales que se pueden 
 
 ## Inicio rápido
 
-1. Abre la aplicación. Si todavía no existe un perfil, solicita a la persona cuidadora que entre en **Acceso de administración**, confirme y complete el perfil.
+1. Abre la aplicación. Si todavía no existe un perfil, solicita a la persona cuidadora que entre en **Acceso de administración**, introduzca la contraseña administrativa y complete el perfil. La persona operadora del Mac configura primero esa contraseña.
 2. Desde el inicio, selecciona **Pictogramas** para consultar el catálogo o **Rutinas** para ver actividades guardadas.
-3. Para preparar materiales, usa **Acceso de administración** y confirma el cambio. Vuelve a **Modo visualización** al terminar. El aviso en pantalla indica el modo activo.
+3. Para preparar materiales, usa **Acceso de administración** e introduce la contraseña. Vuelve a **Modo visualización** al terminar. El aviso en pantalla indica el modo activo.
 
-El modo visualización oculta los controles de modificación. El acceso deliberado a administración es un control de la interfaz y no usa PIN. Consulta la [vista de navegación](diagrams/rendered/iteration-4-modes.svg).
+El modo visualización permite consultar y escuchar los recursos aprobados sin contraseña. En administración se muestra el alias del perfil. Al salir o si vence el acceso, la aplicación vuelve a visualización. Consulta la [vista de navegación](diagrams/rendered/iteration-4-modes.svg).
 
 ## CU01 · Preparar el perfil
 
@@ -44,6 +44,7 @@ En visualización, elige una categoría para encontrar pictogramas. Toca un pict
 
 | Situación | Qué hacer |
 |---|---|
+| La contraseña es incorrecta o el acceso se bloquea | Comprueba que usas la credencial del entorno correcto. Tras cinco fallos, espera cinco minutos. Si olvidaste la contraseña, pide a la persona operadora del Mac que la reemplace. |
 | El servidor aparece indisponible | Comprueba que el iPad tenga acceso al Mac anfitrión. Solicita a la persona operadora que revise el backend y la red. |
 | No aparece una imagen para importar | Guarda una copia en **Archivos**, confirma que su extensión sea PNG, JPG o WebP y vuelve a abrir el selector. |
 | La propuesta tarda, falla o tiene acciones incorrectas | Vuelve a intentar con una descripción breve o crea la rutina manualmente. Revisa siempre la secuencia y las imágenes antes de guardar. |

@@ -28,7 +28,7 @@ SCAA Inteligente permite que una persona administradora prepare vocabulario y ru
 
 ### Separación de modos y visor
 
-`ProfileGate` inicia en visualización y controla la transición local mediante un diálogo de confirmación. La consulta reutiliza `CatalogStore` y `RoutineStore`. `RoutineViewer` presenta los pasos en el orden devuelto por FastAPI y ajusta el ancho de tarjetas para tablet. El editor vertical y las operaciones de catálogo continúan disponibles desde administración. La distinción de modos protege de acciones accidentales en la interfaz. Las rutas REST mantienen sus contratos de acceso y la iteración excluye PIN, autenticación y autorización de backend.
+`ProfileGate` inicia en visualización, que reutiliza `CatalogStore` y `RoutineStore` para consumir recursos aprobados. `RoutineViewer` muestra los pasos en orden con tarjetas ajustadas para tablet. El diálogo de contraseña abre la sesión de administración. Flutter usa un cliente compartido y elimina token y datos privados al cerrar o perder la sesión. FastAPI autoriza cada operación administrativa y mantiene separadas sus respuestas de las de consulta. [Contrato de seguridad administrativa](administration-security.md)
 
 [Flujo de modos y consulta](diagrams/iteration-4-modes.puml).
 
@@ -144,7 +144,7 @@ El [diagrama de contexto](diagrams/system-context.puml) representa el sistema in
 
 ## Validación operacional del MVP
 
-Qwen3 4B Instruct ejecutó CU04 y CU03 con el motor Ollama en un proceso de prueba por CPU. Una sonda Swift independiente confirmó que la sesión de ejecución no obtuvo un dispositivo Metal. La configuración de proceso de la sonda se documenta por separado de los parámetros funcionales del modelo. El backend crea los nuevos directorios y archivos de datos con acceso restringido al propietario. El acceso desde un iPad físico requiere definir el alcance de red del despliegue, según RNF02 y RNF03. [Evidencia y límites operacionales](evidence/iteration-5/mvp-validation.md)
+Qwen3 4B Instruct ejecutó CU04 y CU03 con el motor Ollama en un proceso de prueba por CPU. Una sonda Swift independiente confirmó que la sesión de ejecución no obtuvo un dispositivo Metal. La configuración de proceso de la sonda se documenta por separado de los parámetros funcionales del modelo. El backend crea los nuevos directorios y archivos de datos con acceso restringido al propietario. El acceso desde un iPad físico requiere HTTPS y una red privada controlada, según RNF02 y RNF03. [Evidencia y límites operacionales](evidence/iteration-5/mvp-validation.md)
 
 
 ## Despliegue implementado
@@ -156,6 +156,6 @@ Qwen3 4B Instruct ejecutó CU04 y CU03 con el motor Ollama en un proceso de prue
 | API y datos | Uvicorn/FastAPI en loopback en la demo. Por defecto, cliente en puerto 8000. El recorrido de demo usa 8015. SQLite y archivos en el directorio del entorno en el Mac. |
 | Inferencia y red | Ollama en loopback, normalmente 11434. Qwen3 4B Instruct con perfil `linguistic` es la configuración de la demo y de las pruebas reales por CPU. `sd-server` en loopback es opcional. ARASAAC usa HTTPS por Internet desde FastAPI. |
 | Operación y fallos | Si falla Ollama, CU03 ofrece crear manualmente y CU04 informa el error. Si ARASAAC falla, se conservan catálogo e importación y puede haber recomendaciones parciales. Un fallo de imagen generada conserva la posibilidad de volver a buscar o importar. La consulta y síntesis del contenido aprobado conservan su flujo cuando cae la inferencia. |
-| iPad físico | Necesita backend accesible en la red local y URL del Mac, además de permisos y firma. La instalación física queda pendiente. Los modos de cliente evitan cambios accidentales. La exposición fuera de loopback requiere protección de red del entorno. |
+| iPad físico | Necesita HTTPS con certificado válido, red privada, permisos y firma. La instalación física queda pendiente. Los modos de cliente evitan cambios accidentales. Flutter y FastAPI requieren HTTPS fuera de loopback. |
 
 [Despliegue actual](diagrams/deployment-current.puml) · [Instalación reproducible](development-setup.md) · [Arquitectura objetivo](operational-target.md)

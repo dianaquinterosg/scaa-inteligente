@@ -166,3 +166,17 @@ La línea base v0.2 identifica CU04, CU05, dictado y RF02.3 como alcance posteri
 
 
 La [validación integral del MVP](evidence/iteration-5/mvp-validation.md) registra RF y RNF con evidencia real, controlada y de dispositivo. Los objetivos OE1–OE4 y sus metas permanecen en la sección 7.
+
+## Requisitos complementarios de seguridad administrativa
+
+Estos controles se añaden al incremento técnico. Las metas y criterios originales de la línea base v0.2 se conservan.
+
+| Requisito | Criterio de aceptación |
+|---|---|
+| RS-01 · Provisionar una credencial administrativa por entorno desde el anfitrión. | CA-S01 · Sin credencial inicial, el acceso administrativo queda bloqueado. Se configura desde terminal privada y se conserva hash con salt. Un reemplazo explícito invalida la sesión. |
+| RS-02 · Autorizar operaciones administrativas en el servidor y proteger perfil y contexto. | CA-S02 · La API devuelve 401 a peticiones administrativas directas sin una sesión válida. La consulta aprobada y la síntesis permanecen accesibles sin credencial. La descripción de creación y el perfil quedan restringidos. |
+| RS-03 · Expirar y revocar las sesiones y mantener el token en memoria en iOS. | CA-S03 · Una sesión expirada, revocada o reemplazada deja de autorizar. La interfaz abandona administración y descarta el perfil al cerrar o perder la sesión. |
+| RS-04 · Limitar intentos fallidos. | CA-S04 · Cinco intentos fallidos activan 429 y una espera de cinco minutos por entorno, incluso tras reiniciar el backend. |
+| RS-05 · Proteger datos y transporte. | CA-S05 · El backend comprueba propietario y permisos de los datos de autenticación. Flutter y FastAPI requieren HTTPS fuera de loopback. La prueba en iPad físico permanece como comprobación de despliegue. |
+
+[Diseño y contrato](administration-security.md) · [Trazabilidad](traceability.md#seguridad-administrativa)

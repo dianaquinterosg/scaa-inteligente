@@ -78,7 +78,7 @@ Desde la raíz:
 
 Durante la comprobación inicial se utilizó `backend/.env.example` directamente con `--env-file`; no se necesita información secreta. Se comprobó HTTP 200 en `http://127.0.0.1:8000/api/v1/health`, con estado y SQLite disponibles. La API expone GET y PUT `/api/v1/profile` para CU01; Para CU02, las rutas de pictogramas y categorías se describen en el [contrato](evidence/iteration-2/design.md).
 
-`SCAA_ENV` admite `dev`, `test` o `demo`. Bajo `SCAA_DATA_ROOT` se crea un directorio por entorno y una base `scaa.sqlite3` distinta. Por defecto se utiliza `.localdata/` en la raíz. Al iniciar se aplican las migraciones 001 de perfil, 002 de catálogo, 003 de rutinas y 004 de procedencia de imágenes, según la versión de la base. Las conexiones activan claves foráneas y cierran la transacción con commit o rollback.
+`SCAA_ENV` admite `dev`, `test` o `demo`. Bajo `SCAA_DATA_ROOT` se crea un directorio por entorno y una base `scaa.sqlite3` distinta. Por defecto se utiliza `.localdata/` en la raíz. Al iniciar se aplican las migraciones 001 de perfil, 002 de catálogo, 003 de rutinas 004 de procedencia de imágenes y 005 de administración, según la versión de la base. Las conexiones activan claves foráneas y cierran la transacción con commit o rollback.
 
 La demo usa `SCAA_ENV=demo` y las pruebas utilizan directorios temporales aislados.
 
@@ -113,7 +113,7 @@ flutter build ios --simulator --debug --no-codesign
 flutter run -d A8EF03DC-81E7-4B9A-AD7E-F9E4235468FC --dart-define=API_BASE_URL=http://localhost:8000
 ```
 
-La compilación iOS encontró bloqueos de cachés y CoreSimulatorService dentro de la sesión restringida. La persona usuaria ejecutó después `flutter run` desde Terminal normal y confirmó mediante su salida el build y el arranque, junto con HTTP 200 en el backend. Consultar los [resultados](evidence/iteration-0/test-results.md). La persona usuaria confirmó «Servidor disponible» en la pantalla de salud de Iteración 0. La aplicación inicia en visualización. Para configurar el perfil por primera vez, abre «Acceso de administración» y pulsa «Confirmar acceso». Consulta el [recorrido de Iteración 4](evidence/iteration-4/manual-check.md) para validar el incremento.
+La compilación iOS encontró bloqueos de cachés y CoreSimulatorService dentro de la sesión restringida. La persona usuaria ejecutó después `flutter run` desde Terminal normal y confirmó mediante su salida el build y el arranque, junto con HTTP 200 en el backend. Consultar los [resultados](evidence/iteration-0/test-results.md). La persona usuaria confirmó «Servidor disponible» en la pantalla de salud de Iteración 0. La aplicación inicia en visualización. Para configurar el perfil por primera vez, configura la [credencial administrativa](#configurar-la-credencial-administrativa) e inicia sesión desde «Acceso de administración». Consulta el [recorrido de Iteración 4](evidence/iteration-4/manual-check.md) para validar el incremento.
 
 El identificador `com.example.scaaInteligente` es el valor provisional del generador Flutter; debe definirse el identificador definitivo antes de distribución. Los iconos son los del esqueleto generado, no una identidad gráfica final.
 
@@ -121,7 +121,7 @@ El identificador `com.example.scaaInteligente` es el valor provisional del gener
 
 Por defecto, el cliente consulta `http://localhost:8000`. En el simulador iOS corresponde al Mac anfitrión. Para otro servidor se utiliza `--dart-define=API_BASE_URL=...`.
 
-En un iPad físico, localhost corresponde al propio iPad. Ese escenario requiere un backend accesible en la red local, la dirección del Mac, confianza/firma y los permisos del dispositivo; no se ha verificado todavía. No utilizar una IP inventada ni exponer el servidor a Internet para resolver esta conexión.
+En un iPad físico, localhost corresponde al propio iPad. Ese escenario requiere un backend accesible en la red local, una URL HTTPS del Mac con certificado válido, firma y permisos del dispositivo; no se ha verificado todavía. No utilizar una IP inventada ni exponer el servidor a Internet para resolver esta conexión.
 
 El cliente declara acceso a red local y `NSAllowsLocalNetworking`; no se habilitó una excepción general para todas las conexiones HTTP. El arranque comprobado del backend se limita a `127.0.0.1`.
 
@@ -225,6 +225,8 @@ Desde la raíz del repositorio, ejecutar con un directorio de datos separado. Ol
 
 ```sh
 SCAA_I5_DATA=$(mktemp -d)
+SCAA_ENV=test SCAA_DATA_ROOT="$SCAA_I5_DATA" PYTHONPATH=backend \
+  .venv/bin/python -m scaa_backend.admin_cli
 SCAA_ENV=test SCAA_DATA_ROOT="$SCAA_I5_DATA" \
   OLLAMA_BASE_URL=http://127.0.0.1:11434 \
   OLLAMA_MODEL=qwen3:4b-instruct OLLAMA_PROMPT_PROFILE=linguistic \
@@ -252,7 +254,7 @@ export SCAA_IMAGE_TIMEOUT=90
 curl -fsS "$SCAA_IMAGE_PROVIDER_URL/sdcpp/v1/models/status"
 ```
 
-La base aplica la migración 004 al arrancar. Antes de usar un directorio existente, conservar copia de la base y sus imágenes si se necesita volver a un backend anterior. Desde Pictogramas, abrir resultados de ARASAAC después de revisar el catálogo local y seleccionar **Ningún resultado me sirve · Generar con IA**. La opción aparece cuando se configuró el proveedor y la búsqueda externa respondió. Revisar la imagen, etiqueta y categorías y confirmar la incorporación al catálogo.
+Al arrancar se aplican las migraciones pendientes, incluida 005 para administración. Antes de usar un directorio existente, conservar copia de la base y sus imágenes si se necesita volver a un backend anterior. Desde Pictogramas, abrir resultados de ARASAAC después de revisar el catálogo local y seleccionar **Ningún resultado me sirve · Generar con IA**. La opción aparece cuando se configuró el proveedor y la búsqueda externa respondió. Revisar la imagen, etiqueta y categorías y confirmar la incorporación al catálogo.
 
 ## Validación integral del MVP
 
@@ -353,16 +355,35 @@ Las versiones exactas de paquetes Python y Flutter se conservan en [requirements
 | `OLLAMA_MODEL`, `OLLAMA_PROMPT_PROFILE` | `qwen3:4b-instruct` y `linguistic` reproducen la configuración validada. Los valores de muestra generales se mantienen en [backend/.env.example](../backend/.env.example). |
 | `OLLAMA_TIMEOUT`, `SCAA_ROUTINE_EXTERNAL_MATCH` | El ejemplo general conserva 60 s y `provider`. Mantener el perfil lingüístico y consultar su [criterio de asociación](traceability.md#ensayo-lingüístico-de-cu03). |
 | `SCAA_IMAGE_PROVIDER_URL`, `SCAA_IMAGE_TIMEOUT` | URL vacía deja deshabilitada la opción. Un servidor local compatible y un modelo configurado habilitan el ensayo. El ejemplo general usa 90 s. [Configuración y aceptación](#proveedor-optativo-de-imágenes-ia) |
-| `API_BASE_URL` | Definición de compilación de Flutter. Usar `http://localhost:8015` en el simulador del mismo Mac o la IP privada del anfitrión para un iPad físico. |
+| `API_BASE_URL` | Definición de compilación de Flutter. Usar `http://localhost:8015` en el simulador del mismo Mac o la URL HTTPS del anfitrión para un iPad físico. |
 
-El [arranque aislado](#validar-la-iteración-5-en-el-simulador) inicia FastAPI y aplica migraciones automáticamente, incluida 004. Comprueba `curl -fsS http://127.0.0.1:8015/api/v1/health`. Para preparar datos sintéticos, registra un alias de ensayo y contexto ficticio, incorpora recursos de ejemplo y crea una rutina siguiendo el [checklist](evidence/iteration-5/manual-check.md). La sonda de API también genera datos temporales. Mantener copias de la demo conforme al [procedimiento de copia y restauración](operating-procedures.md#copia-y-restauración).
+El [arranque aislado](#validar-la-iteración-5-en-el-simulador) inicia FastAPI y aplica migraciones automáticamente, incluida 005. Comprueba `curl -fsS http://127.0.0.1:8015/api/v1/health`. Para preparar datos sintéticos, registra un alias de ensayo y contexto ficticio, incorpora recursos de ejemplo y crea una rutina siguiendo el [checklist](evidence/iteration-5/manual-check.md). La sonda de API también genera datos temporales. Mantener copias de la demo conforme al [procedimiento de copia y restauración](operating-procedures.md#copia-y-restauración).
 
 ### Simulador, Device Hub e iPad físico
 
 1. En macOS, comprueba `xcode-select -p`, `xcodebuild -version` y `xcrun simctl list devices available`. Selecciona un iPad con runtime instalado mediante Device Hub o abre Simulator con `open -a Simulator`. Confirma el identificador con `flutter devices`.
 2. Inicia Flutter con el [comando del incremento](#validar-la-iteración-5-en-el-simulador). Si quieres comprobar solo compilación, ejecuta `flutter build ios --simulator --debug --no-pub --dart-define=API_BASE_URL=http://localhost:8015` desde `frontend`. Abre la interfaz y verifica la conexión y el modo inicial.
 3. Si CoreSimulator pierde conexión, comprueba la lista y abre el simulador desde una Terminal normal de macOS. Si SwiftPM falla al aplicar su sandbox en una sesión restringida, ejecuta la compilación desde esa Terminal con acceso a Xcode y a Simulator. Revisa la salida antes de ejecutar las comprobaciones nativas de voz. [Resultados y bloqueos observados](evidence/iteration-5/mvp-validation.md#regresión-de-cierre)
-4. Para iPad físico, confirmar firma y equipo de desarrollo en Xcode, emparejar el dispositivo y comprobar que aparece en `flutter devices`. Conectar el Mac y el iPad a una LAN controlada. Configurar FastAPI para escuchar en la IP privada del Mac y restringir el puerto al entorno de verificación. Desde el iPad, comprobar acceso a `/api/v1/health` antes de compilar con `flutter run -d ID_IPAD --dart-define=API_BASE_URL=http://IP_DEL_MAC:8015`. Mantener Ollama y el proveedor de imágenes en loopback y evitar exponer FastAPI públicamente.
+4. Para iPad físico, confirmar firma y equipo de desarrollo en Xcode, emparejar el dispositivo y comprobar que aparece en `flutter devices`. Conectar el Mac y el iPad a una LAN controlada. Configurar [HTTPS en la red privada](#https-para-ipad-físico). Desde el iPad, comprobar `/api/v1/health` antes de compilar con `flutter run -d ID_IPAD --dart-define=API_BASE_URL=https://NOMBRE_DEL_MAC:8443`. Mantener Ollama y el proveedor de imágenes en loopback y evitar exponer FastAPI públicamente.
 5. Al probar dictado, concede permisos de micrófono y reconocimiento, comprueba que el idioma admita reconocimiento local y verifica que el texto quede editable. Comprueba síntesis y VoiceOver con el checklist. Si el iPad no conecta, revisar la red local, firewall, dirección y restricciones aplicables al tráfico HTTP de desarrollo.
 
 La comprobación integral desde Flutter y la instalación física siguen pendientes para el incremento. [Checklist de aceptación](evidence/iteration-5/manual-check.md) · [Diagnóstico y monitorización](monitoring-maintenance.md)
+
+## Configurar la credencial administrativa
+
+Desde la raíz, con dependencias instaladas y una terminal privada, selecciona un entorno. Este ejemplo crea datos sintéticos separados de la demo. Usa la misma raíz y entorno para los dos comandos.
+
+```sh
+SCAA_AUTH_DATA=$(mktemp -d)
+SCAA_ENV=test SCAA_DATA_ROOT="$SCAA_AUTH_DATA" PYTHONPATH=backend \
+  .venv/bin/python -m scaa_backend.admin_cli
+SCAA_ENV=test SCAA_DATA_ROOT="$SCAA_AUTH_DATA" \
+  .venv/bin/python -m uvicorn scaa_backend.main:app --app-dir backend \
+  --env-file backend/.env.example --host 127.0.0.1 --port 8015
+```
+
+Para un entorno existente, respalda primero SQLite y sus imágenes. Con el backend detenido, comprueba propietario y ACL con `ls -lde` y verifica el directorio del entorno (0700) y SQLite (0600). El backend rechaza permisos amplios sobre esas dos rutas. Configura la contraseña desde la terminal. Usa `--replace` únicamente para cambiar una credencial existente y revocar su sesión. No copies la contraseña a `.env`. [Control de intentos y sesiones](administration-security.md)
+
+### HTTPS para iPad físico
+
+Usa una LAN controlada y un nombre de anfitrión resoluble desde el iPad. El certificado debe ser válido, incluir ese nombre y ser de confianza en iPadOS. El archivo de clave debe pertenecer a la persona operadora y tener modo 0600. Con un certificado y una clave ya provisionados, configura las opciones de Uvicorn `--host IP_PRIVADA_DEL_MAC --port 8443 --ssl-certfile RUTA_CERT --ssl-keyfile RUTA_CLAVE` en lugar de las opciones de escucha local. Restringe el puerto a la LAN autorizada. Si se emplea un terminador TLS, limita Uvicorn a loopback y confía cabeceras reenviadas únicamente desde ese intermediario. Mantén Ollama y el proveedor de imágenes en loopback. La conexión con un iPad físico se verifica según el [checklist de seguridad](evidence/administrative-security/README.md#validación-manual-pendiente).

@@ -104,3 +104,15 @@ La [validación integral del MVP](evidence/iteration-5/mvp-validation.md#requisi
 | RNF03 · Compatibilidad | CU01–CU05. Flutter, API y módulos iOS. I5-03, I5-04 e I5-06. | [Swift y análisis](evidence/iteration-5/mvp-validation.md#regresión-de-cierre). Pendientes simulador e instalación física para el incremento. |
 | RNF04 · Mantenibilidad | CU01–CU05. Capas, repositorios y adaptadores. T01–T14 e I5-06. | [Arquitectura](architecture.md) · [Regresión](evidence/iteration-5/mvp-validation.md#regresión-de-cierre). Diseño y pruebas aislables verificables. |
 | RNF05 · Integridad | CU01–CU04. Transacciones y compensación. CA01.9, CA02.12, CA03.15, T03, T12–T15 e I5-02. | [Sonda, 409 y regresión de rollback](evidence/iteration-5/mvp-validation.md#requisitos-no-funcionales). Restauración operativa completa pendiente. |
+
+## Seguridad administrativa
+
+| Requisito y criterio | Casos y componentes | Prueba y estado |
+|---|---|---|
+| RS-01 · CA-S01 | CU01–CU04. `admin_cli`, `Administration.configure`, migración 005. | Configuración inicial, hash/salt y reemplazo verificados con almacenamiento sintético. |
+| RS-02 · CA-S02 | CU01–CU04 protegidos y CU05 disponible. Guardas FastAPI, proyección de rutinas y `ProfileGate`. | Peticiones directas sin Bearer, privacidad de perfil, rutas públicas y widgets. |
+| RS-03 · CA-S03 | CU01–CU05. `Administration`, `AdminSession`, `AdminDialog` y `ProfileGate`. | Expiración, revocación, reemplazo y retorno en pruebas. Cierre real en iPad pendiente. |
+| RS-04 · CA-S04 | CU01–CU04. Contador y bloqueo almacenados por entorno. | 429, `Retry-After`, reinicio y desbloqueo verificados. |
+| RS-05 · CA-S05 | Todos. `Database.require_private`, middleware de transporte y cliente HTTP. | Rechazo de permisos abiertos y HTTP no local comprobado. TLS, confianza y red en iPad físico pendientes. |
+
+[Pruebas y checklist](evidence/administrative-security/README.md)

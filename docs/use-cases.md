@@ -9,8 +9,8 @@
 - **RF:** RF01.1–RF01.3.
 - **Objetivo:** Registrar información mínima para personalización posterior.
 - **Diseño de Iteración 1:** [Secuencia de CU01](diagrams/cu01-sequence.puml), con contrato y evidencias en [Iteración 1](evidence/iteration-1/README.md).
-- **Disparador:** Primer inicio sin perfil o acceso a «Perfil y contexto» desde Inicio.
-- **Precondiciones:** Aplicación y backend disponibles. Primer inicio permite configurar el perfil sin autenticación.
+- **Disparador:** Primer acceso administrativo sin perfil o acceso a «Perfil y contexto» desde Inicio.
+- **Precondiciones:** Aplicación y backend disponibles y sesión administrativa vigente. El primer perfil se configura después de habilitar la credencial en el Mac.
 - **Datos:** Alias obligatorio (1–50 caracteres); intereses, actividades y rutinas frecuentes opcionales, como tags individuales (máx. 50 caracteres por tag).
 
 ### Flujo principal
@@ -52,7 +52,7 @@
 - **RF del 60 %:** RF02.1, RF02.2, RF02.4–RF02.9. **RF02.3 generación de imágenes por IA:** posterior.
 - **Objetivo:** Buscar/reutilizar, incorporar, categorizar y administrar pictogramas aprobados.
 - **Disparador:** «Agregar pictograma» / «Mis pictogramas».
-- **Precondiciones:** Perfil inicial configurado; backend disponible. ARASAAC puede estar temporalmente inaccesible.
+- **Precondiciones:** Perfil inicial configurado, sesión administrativa vigente y backend disponible. ARASAAC puede estar temporalmente inaccesible.
 
 ### Flujo principal
 
@@ -119,7 +119,7 @@
 - **RF:** RF03.1–RF03.8.
 - **Objetivo:** Convertir una descripción escrita en una propuesta de rutina visual, con preselección automática de pictogramas, revisión y confirmación humanas.
 - **Disparador:** «Crear rutina».
-- **Precondiciones:** Perfil configurado; backend disponible. Puede faltar conexión a ARASAAC; un modelo local de IA requiere estar instalado/operativo para generación automática.
+- **Precondiciones:** Perfil configurado, sesión administrativa vigente y backend disponible. Puede faltar conexión a ARASAAC; un modelo local de IA requiere estar instalado/operativo para generación automática.
 
 ### Flujo principal
 
@@ -170,7 +170,7 @@
 
 ## CU04 — Gestionar recomendaciones contextuales
 
-**Actor principal:** Persona administradora. **Actores de apoyo:** ARASAAC como fuente de pictogramas. **Requisitos:** RF04.1–RF04.3. **Precondición:** administración activa. Para generar propuestas es necesario contar con contexto confirmado.
+**Actor principal:** Persona administradora. **Actores de apoyo:** ARASAAC como fuente de pictogramas. **Requisitos:** RF04.1–RF04.3. **Precondición:** sesión administrativa vigente. Para generar propuestas es necesario contar con contexto confirmado.
 
 1. Abrir Recomendaciones y solicitar vocabulario.
 2. SCAA genera expresiones con Ollama a partir de intereses, actividades y rutinas frecuentes confirmadas. Excluye coincidencias incorporadas y busca imágenes en ARASAAC.
@@ -241,3 +241,8 @@ La experiencia de visualización permite consultar secuencias guardadas. El alca
 | CA02.20 | RF02.10 | El dictado inserta texto editable. Envío explícito, cancelación, error y permisos mantienen disponible la entrada textual. |
 | CA02.21 | RF02.3 | La generación está disponible con proveedor configurado tras consultar recursos existentes. Muestra una propuesta visual con etiqueta y categorías editables y permite desistir o reintentar ante fallos. |
 | CA02.22 | RF02.3 | La confirmación incorpora la propuesta con su procedencia. Cancelación, timeout, fallo o prueba de origen inválida dejan intacto el catálogo. |
+
+
+## Control de entrada y salida de administración
+
+La persona operadora configura una credencial en el Mac. La persona administradora abre el diálogo, introduce la contraseña y obtiene una sesión temporal si FastAPI la valida. Un acceso incorrecto conserva la visualización y un bloqueo temporal limita los intentos. El cierre, expiración o revocación devuelven al modo visualización. En CU05, consultar y escuchar recursos aprobados sigue disponible desde el inicio sin una credencial. [Requisitos complementarios](SRS.md#requisitos-complementarios-de-seguridad-administrativa) · [Secuencia de acceso y consulta](diagrams/rendered/iteration-4-modes.svg)

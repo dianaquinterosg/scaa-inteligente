@@ -89,3 +89,9 @@ Usar `.venv/bin/python -m pip check` y `flutter doctor -v` para identificar inco
 ## Monitorización objetivo
 
 El MVP dispone de sondas y diagnósticos locales. En producción se propone añadir métricas de saturación y latencia p50/p95, errores por dependencia, presión de cola, trazas con identificadores sin datos personales, alertas, auditoría y verificación de copias. Los umbrales se derivarán de mediciones bajo carga y objetivos de recuperación aprobados. [Arquitectura operacional objetivo](operational-target.md)
+
+## Diagnóstico de acceso administrativo
+
+- Un 401 al consultar perfil o modificar recursos indica que falta un Bearer vigente. Vuelve a iniciar sesión en Flutter. Un 429 al iniciar sesión señala el bloqueo temporal. El catálogo aprobado sigue disponible.
+- Si el inicio de sesión devuelve 503, verificar credencial configurada y permisos del entorno con `ls -lde`. Si devuelve 403 desde otro dispositivo, verificar HTTPS y el certificado. No registrar contraseñas, Bearer ni cuerpos de autenticación en Uvicorn, el proxy o las trazas.
+- Si el cliente perdió conectividad al cerrar la sesión, revisa la red. La sesión anterior expira automáticamente o se revoca al iniciar otra. [Contrato y almacenamiento](administration-security.md#contrato-y-almacenamiento)

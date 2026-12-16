@@ -8,14 +8,14 @@ actor "Persona administradora" as Admin
 rectangle "SCAA Inteligente" {
   component "Aplicación Flutter\niPad o simulador" as App
   component "FastAPI\nMac anfitrión" as API
-  App --> API : consultar, generar y confirmar
+  App --> API : consultar aprobados y administrar con sesión
 }
 component "Speech y AVFoundation\nEn el dispositivo iOS" as Voice
 component "Ollama\nInferencia de texto en el Mac" as Ollama
 component "sd-server\nInferencia de imagen optativa en el Mac" as SD
 cloud "ARASAAC\nServicio externo" as Catalog
 User --> App : consultar y escuchar
-Admin --> App : configurar, revisar y aprobar
+Admin --> App : autenticarse, revisar y aprobar
 App --> Voice : transcribir y sintetizar
 API --> Ollama : contexto confirmado y propuestas
 API ..> SD : descripción e imagen temporal

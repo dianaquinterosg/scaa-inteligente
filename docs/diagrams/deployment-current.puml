@@ -21,11 +21,11 @@ node "Mac Apple Silicon" as Mac {
  API --> Files : acceso local
 }
 cloud "ARASAAC" as AR
-UI --> API : HTTP / API_BASE_URL
+UI --> API : HTTP loopback o HTTPS en LAN
 API --> AR : HTTPS
 note bottom of Client
 En el simulador, cliente y backend
 se ejecutan en el mismo Mac.
-iPad físico requiere conectividad LAN.
+iPad físico requiere LAN y certificado confiable.
 end note
 @enduml
